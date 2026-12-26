@@ -38,3 +38,7 @@ The film's Python side uses [uv](https://docs.astral.sh/uv/). Narration needs th
 ## Credits
 
 Built with [Claude Code](https://claude.com/claude-code). Fonts: Bodoni Moda and Atkinson Hyperlegible Next, both under the SIL Open Font License.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The fonts keep their own SIL Open Font License; the copies in `film/overlay/fonts/` have it beside them.
