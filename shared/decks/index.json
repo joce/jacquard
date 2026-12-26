@@ -1,0 +1,100 @@
+[
+ {
+  "file": "flowers-and-leaves.deck.json",
+  "name": "Flowers and leaves",
+  "about": "A furnishing silk in the Lyon manner: 480 cards draw one garden, and the cloth repeats it without a seam.",
+  "cards": 480,
+  "columns": 50
+ },
+ {
+  "file": "little-flower.deck.json",
+  "name": "Little flower",
+  "about": "Three columns of holes, 24 cards, one flower: small enough to follow every hole to its thread.",
+  "cards": 24,
+  "columns": 3
+ },
+ {
+  "file": "plain-weave.deck.json",
+  "name": "Plain weave",
+  "about": "Two cards, over and under: the oldest cloth there is.",
+  "cards": 2,
+  "columns": 1
+ },
+ {
+  "file": "twill.deck.json",
+  "name": "Twill",
+  "about": "Each card moves the same holes one thread to the right, so a diagonal line climbs the cloth.",
+  "cards": 4,
+  "columns": 1
+ },
+ {
+  "file": "satin.deck.json",
+  "name": "Satin",
+  "about": "One hole in eight, scattered so that no line shows: the long floats make silk shine.",
+  "cards": 8,
+  "columns": 1
+ },
+ {
+  "file": "herringbone.deck.json",
+  "name": "Herringbone",
+  "about": "A twill that turns back every eight threads. Still only four cards.",
+  "cards": 4,
+  "columns": 2
+ },
+ {
+  "file": "diamonds.deck.json",
+  "name": "Diamonds",
+  "about": "A point tie: the hooks count up and then back down, so half a diamond on the cards weaves a whole one.",
+  "cards": 46,
+  "columns": 3
+ },
+ {
+  "file": "checker-damask.deck.json",
+  "name": "Checker damask",
+  "about": "The same two threads everywhere. Only the satin turns over; colour and light do the rest.",
+  "cards": 32,
+  "columns": 4
+ },
+ {
+  "file": "hearts.deck.json",
+  "name": "Hearts",
+  "about": "A drawn shape needs tying down: look for the small stitches inside each heart.",
+  "cards": 48,
+  "columns": 5
+ },
+ {
+  "file": "ribbon-stripes.deck.json",
+  "name": "Four shuttles",
+  "about": "The cards never change the colour. The weaver does, by picking up another shuttle: here there are four.",
+  "cards": 136,
+  "columns": 6
+ },
+ {
+  "file": "letters.deck.json",
+  "name": "Alphabet",
+  "about": "Twenty-six capitals on 328 cards. Change the cards and you change the words.",
+  "cards": 328,
+  "columns": 30
+ },
+ {
+  "file": "birds.deck.json",
+  "name": "Two birds",
+  "about": "Only one bird is on the cards. The point tie weaves its twin, looking back at it.",
+  "cards": 256,
+  "columns": 20
+ },
+ {
+  "file": "portrait.deck.json",
+  "name": "The owl",
+  "about": "Thirteen greys from two threads: each tone is a satin with a little more or a little less warp on top.",
+  "cards": 496,
+  "columns": 50
+ },
+ {
+  "file": "long-ribbon.deck.json",
+  "name": "From the sea floor to the stars",
+  "about": "3,200 cards, one journey, no repeat. The loom sets a limit to the width of a picture, never to its length.",
+  "cards": 3200,
+  "columns": 30
+ }
+]

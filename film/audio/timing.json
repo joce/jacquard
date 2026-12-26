@@ -1,0 +1,8621 @@
+{
+ "_doc": "Seconds. start/end count from the start of the shot, filmStart/filmEnd from the start of the film. Shots start on whole frames. Play a wav wavLead seconds before the line's start. pauseAfter is silence after the line (the last one = tail of the shot).",
+ "fps": 24,
+ "voice": {
+  "name": "heart-emma-bella",
+  "blend": {
+   "af_heart": 4,
+   "bf_emma": 4,
+   "af_bella": 2
+  },
+  "speed": 0.88
+ },
+ "duration": 524.75,
+ "frames": 12594,
+ "wordsPerMinute": 151,
+ "shots": [
+  {
+   "id": "s01",
+   "name": "Cold open",
+   "start": 0.0,
+   "end": 29.5417,
+   "duration": 29.5417,
+   "startFrame": 0,
+   "frames": 709,
+   "lines": [
+    {
+     "id": "s01_1",
+     "text": "Twelve hundred threads of silk. One weaver. One pedal.",
+     "wav": "audio/narration/s01_1.wav",
+     "start": 4.67,
+     "end": 9.365,
+     "filmStart": 4.67,
+     "filmEnd": 9.365,
+     "wavLead": 0.05,
+     "pauseAfter": 1.45,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Twelve hundred threads of silk.",
+       "start": 4.67,
+       "end": 6.595,
+       "filmStart": 4.67,
+       "filmEnd": 6.595
+      },
+      {
+       "text": "One weaver.",
+       "start": 7.035,
+       "end": 7.945,
+       "filmStart": 7.035,
+       "filmEnd": 7.945
+      },
+      {
+       "text": "One pedal.",
+       "start": 8.385,
+       "end": 9.365,
+       "filmStart": 8.385,
+       "filmEnd": 9.365
+      }
+     ],
+     "words": [
+      {
+       "word": "Twelve",
+       "start": 4.67,
+       "end": 5.14,
+       "filmStart": 4.67,
+       "filmEnd": 5.14
+      },
+      {
+       "word": "hundred",
+       "start": 5.165,
+       "end": 5.49,
+       "filmStart": 5.165,
+       "filmEnd": 5.49
+      },
+      {
+       "word": "threads",
+       "start": 5.565,
+       "end": 5.94,
+       "filmStart": 5.565,
+       "filmEnd": 5.94
+      },
+      {
+       "word": "of",
+       "start": 5.965,
+       "end": 6.065,
+       "filmStart": 5.965,
+       "filmEnd": 6.065
+      },
+      {
+       "word": "silk",
+       "start": 6.165,
+       "end": 6.595,
+       "filmStart": 6.165,
+       "filmEnd": 6.595
+      },
+      {
+       "word": "One",
+       "start": 7.035,
+       "end": 7.405,
+       "filmStart": 7.035,
+       "filmEnd": 7.405
+      },
+      {
+       "word": "weaver",
+       "start": 7.48,
+       "end": 7.94,
+       "filmStart": 7.48,
+       "filmEnd": 7.94
+      },
+      {
+       "word": "One",
+       "start": 8.385,
+       "end": 8.785,
+       "filmStart": 8.385,
+       "filmEnd": 8.785
+      },
+      {
+       "word": "pedal",
+       "start": 8.86,
+       "end": 9.35,
+       "filmStart": 8.86,
+       "filmEnd": 9.35
+      }
+     ],
+     "syllablesPerSecond": 3.15,
+     "wpm": 115
+    },
+    {
+     "id": "s01_2",
+     "text": "And flowers, growing out of the loom one line at a time, with nobody choosing which thread goes where.",
+     "wav": "audio/narration/s01_2.wav",
+     "start": 10.815,
+     "end": 17.925,
+     "filmStart": 10.815,
+     "filmEnd": 17.925,
+     "wavLead": 0.05,
+     "pauseAfter": 1.35,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "And flowers, growing out of the loom one line at a time, with nobody choosing which thread goes where.",
+       "start": 10.815,
+       "end": 17.925,
+       "filmStart": 10.815,
+       "filmEnd": 17.925
+      }
+     ],
+     "words": [
+      {
+       "word": "And",
+       "start": 10.815,
+       "end": 11.065,
+       "filmStart": 10.815,
+       "filmEnd": 11.065
+      },
+      {
+       "word": "flowers",
+       "start": 11.165,
+       "end": 11.79,
+       "filmStart": 11.165,
+       "filmEnd": 11.79
+      },
+      {
+       "word": "growing",
+       "start": 11.94,
+       "end": 12.39,
+       "filmStart": 11.94,
+       "filmEnd": 12.39
+      },
+      {
+       "word": "out",
+       "start": 12.44,
+       "end": 12.59,
+       "filmStart": 12.44,
+       "filmEnd": 12.59
+      },
+      {
+       "word": "of",
+       "start": 12.615,
+       "end": 12.665,
+       "filmStart": 12.615,
+       "filmEnd": 12.665
+      },
+      {
+       "word": "the",
+       "start": 12.69,
+       "end": 12.765,
+       "filmStart": 12.69,
+       "filmEnd": 12.765
+      },
+      {
+       "word": "loom",
+       "start": 12.84,
+       "end": 13.165,
+       "filmStart": 12.84,
+       "filmEnd": 13.165
+      },
+      {
+       "word": "one",
+       "start": 13.24,
+       "end": 13.465,
+       "filmStart": 13.24,
+       "filmEnd": 13.465
+      },
+      {
+       "word": "line",
+       "start": 13.54,
+       "end": 13.79,
+       "filmStart": 13.54,
+       "filmEnd": 13.79
+      },
+      {
+       "word": "at",
+       "start": 13.815,
+       "end": 13.865,
+       "filmStart": 13.815,
+       "filmEnd": 13.865
+      },
+      {
+       "word": "a",
+       "start": 13.89,
+       "end": 13.93,
+       "filmStart": 13.89,
+       "filmEnd": 13.93
+      },
+      {
+       "word": "time",
+       "start": 14.015,
+       "end": 14.43,
+       "filmStart": 14.015,
+       "filmEnd": 14.43
+      },
+      {
+       "word": "with",
+       "start": 15.015,
+       "end": 15.215,
+       "filmStart": 15.015,
+       "filmEnd": 15.215
+      },
+      {
+       "word": "nobody",
+       "start": 15.29,
+       "end": 15.715,
+       "filmStart": 15.29,
+       "filmEnd": 15.715
+      },
+      {
+       "word": "choosing",
+       "start": 15.84,
+       "end": 16.34,
+       "filmStart": 15.84,
+       "filmEnd": 16.34
+      },
+      {
+       "word": "which",
+       "start": 16.39,
+       "end": 16.615,
+       "filmStart": 16.39,
+       "filmEnd": 16.615
+      },
+      {
+       "word": "thread",
+       "start": 16.715,
+       "end": 17.035,
+       "filmStart": 16.715,
+       "filmEnd": 17.035
+      },
+      {
+       "word": "goes",
+       "start": 17.14,
+       "end": 17.49,
+       "filmStart": 17.14,
+       "filmEnd": 17.49
+      },
+      {
+       "word": "where",
+       "start": 17.565,
+       "end": 17.92,
+       "filmStart": 17.565,
+       "filmEnd": 17.92
+      }
+     ],
+     "syllablesPerSecond": 3.23,
+     "wpm": 160
+    },
+    {
+     "id": "s01_3",
+     "text": "Something up there is choosing. This is how it works.",
+     "wav": "audio/narration/s01_3.wav",
+     "start": 19.275,
+     "end": 23.54,
+     "filmStart": 19.275,
+     "filmEnd": 23.54,
+     "wavLead": 0.05,
+     "pauseAfter": 6.0,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Something up there is choosing.",
+       "start": 19.275,
+       "end": 21.375,
+       "filmStart": 19.275,
+       "filmEnd": 21.375
+      },
+      {
+       "text": "This is how it works.",
+       "start": 22.015,
+       "end": 23.54,
+       "filmStart": 22.015,
+       "filmEnd": 23.54
+      }
+     ],
+     "words": [
+      {
+       "word": "Something",
+       "start": 19.275,
+       "end": 19.87,
+       "filmStart": 19.275,
+       "filmEnd": 19.87
+      },
+      {
+       "word": "up",
+       "start": 19.92,
+       "end": 20.115,
+       "filmStart": 19.92,
+       "filmEnd": 20.115
+      },
+      {
+       "word": "there",
+       "start": 20.195,
+       "end": 20.445,
+       "filmStart": 20.195,
+       "filmEnd": 20.445
+      },
+      {
+       "word": "is",
+       "start": 20.52,
+       "end": 20.66,
+       "filmStart": 20.52,
+       "filmEnd": 20.66
+      },
+      {
+       "word": "choosing",
+       "start": 20.77,
+       "end": 21.375,
+       "filmStart": 20.77,
+       "filmEnd": 21.375
+      },
+      {
+       "word": "This",
+       "start": 22.015,
+       "end": 22.315,
+       "filmStart": 22.015,
+       "filmEnd": 22.315
+      },
+      {
+       "word": "is",
+       "start": 22.39,
+       "end": 22.515,
+       "filmStart": 22.39,
+       "filmEnd": 22.515
+      },
+      {
+       "word": "how",
+       "start": 22.59,
+       "end": 22.815,
+       "filmStart": 22.59,
+       "filmEnd": 22.815
+      },
+      {
+       "word": "it",
+       "start": 22.865,
+       "end": 22.965,
+       "filmStart": 22.865,
+       "filmEnd": 22.965
+      },
+      {
+       "word": "works",
+       "start": 23.04,
+       "end": 23.54,
+       "filmStart": 23.04,
+       "filmEnd": 23.54
+      }
+     ],
+     "syllablesPerSecond": 3.31,
+     "wpm": 145
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "name": "One pick",
+   "start": 29.5417,
+   "end": 65.7083,
+   "duration": 36.1667,
+   "startFrame": 709,
+   "frames": 868,
+   "lines": [
+    {
+     "id": "s02_1",
+     "text": "Start with the cloth. These long threads are the warp. They are stretched tight, and they stay on the loom.",
+     "wav": "audio/narration/s02_1.wav",
+     "start": 0.8,
+     "end": 7.745,
+     "filmStart": 30.342,
+     "filmEnd": 37.287,
+     "wavLead": 0.05,
+     "pauseAfter": 0.72,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Start with the cloth.",
+       "start": 0.8,
+       "end": 2.015,
+       "filmStart": 30.342,
+       "filmEnd": 31.557
+      },
+      {
+       "text": "These long threads are the warp.",
+       "start": 2.495,
+       "end": 4.44,
+       "filmStart": 32.037,
+       "filmEnd": 33.982
+      },
+      {
+       "text": "They are stretched tight, and they stay on the loom.",
+       "start": 4.92,
+       "end": 7.745,
+       "filmStart": 34.462,
+       "filmEnd": 37.287
+      }
+     ],
+     "words": [
+      {
+       "word": "Start",
+       "start": 0.8,
+       "end": 1.27,
+       "filmStart": 30.342,
+       "filmEnd": 30.812
+      },
+      {
+       "word": "with",
+       "start": 1.295,
+       "end": 1.395,
+       "filmStart": 30.837,
+       "filmEnd": 30.937
+      },
+      {
+       "word": "the",
+       "start": 1.42,
+       "end": 1.465,
+       "filmStart": 30.962,
+       "filmEnd": 31.007
+      },
+      {
+       "word": "cloth",
+       "start": 1.545,
+       "end": 2.005,
+       "filmStart": 31.087,
+       "filmEnd": 31.547
+      },
+      {
+       "word": "These",
+       "start": 2.495,
+       "end": 2.925,
+       "filmStart": 32.037,
+       "filmEnd": 32.467
+      },
+      {
+       "word": "long",
+       "start": 3.0,
+       "end": 3.275,
+       "filmStart": 32.542,
+       "filmEnd": 32.817
+      },
+      {
+       "word": "threads",
+       "start": 3.35,
+       "end": 3.75,
+       "filmStart": 32.892,
+       "filmEnd": 33.292
+      },
+      {
+       "word": "are",
+       "start": 3.8,
+       "end": 3.85,
+       "filmStart": 33.342,
+       "filmEnd": 33.392
+      },
+      {
+       "word": "the",
+       "start": 3.9,
+       "end": 3.975,
+       "filmStart": 33.442,
+       "filmEnd": 33.517
+      },
+      {
+       "word": "warp",
+       "start": 4.075,
+       "end": 4.425,
+       "filmStart": 33.617,
+       "filmEnd": 33.967
+      },
+      {
+       "word": "They",
+       "start": 4.92,
+       "end": 5.13,
+       "filmStart": 34.462,
+       "filmEnd": 34.672
+      },
+      {
+       "word": "are",
+       "start": 5.18,
+       "end": 5.23,
+       "filmStart": 34.722,
+       "filmEnd": 34.772
+      },
+      {
+       "word": "stretched",
+       "start": 5.305,
+       "end": 5.755,
+       "filmStart": 34.847,
+       "filmEnd": 35.297
+      },
+      {
+       "word": "tight",
+       "start": 5.855,
+       "end": 6.24,
+       "filmStart": 35.397,
+       "filmEnd": 35.782
+      },
+      {
+       "word": "and",
+       "start": 6.33,
+       "end": 6.405,
+       "filmStart": 35.872,
+       "filmEnd": 35.947
+      },
+      {
+       "word": "they",
+       "start": 6.43,
+       "end": 6.58,
+       "filmStart": 35.972,
+       "filmEnd": 36.122
+      },
+      {
+       "word": "stay",
+       "start": 6.68,
+       "end": 7.03,
+       "filmStart": 36.222,
+       "filmEnd": 36.572
+      },
+      {
+       "word": "on",
+       "start": 7.08,
+       "end": 7.155,
+       "filmStart": 36.622,
+       "filmEnd": 36.697
+      },
+      {
+       "word": "the",
+       "start": 7.18,
+       "end": 7.255,
+       "filmStart": 36.722,
+       "filmEnd": 36.797
+      },
+      {
+       "word": "loom",
+       "start": 7.33,
+       "end": 7.745,
+       "filmStart": 36.872,
+       "filmEnd": 37.287
+      }
+     ],
+     "syllablesPerSecond": 3.34,
+     "wpm": 173
+    },
+    {
+     "id": "s02_2",
+     "text": "To weave, you lift some of them. The gap that opens is called the shed. A shuttle carries another thread, the weft, through the gap.",
+     "wav": "audio/narration/s02_2.wav",
+     "start": 8.465,
+     "end": 18.955,
+     "filmStart": 38.007,
+     "filmEnd": 48.497,
+     "wavLead": 0.05,
+     "pauseAfter": 0.8,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "To weave, you lift some of them.",
+       "start": 8.465,
+       "end": 10.575,
+       "filmStart": 38.007,
+       "filmEnd": 40.117
+      },
+      {
+       "text": "The gap that opens is called the shed.",
+       "start": 11.535,
+       "end": 14.15,
+       "filmStart": 41.077,
+       "filmEnd": 43.692
+      },
+      {
+       "text": "A shuttle carries another thread, the weft, through the gap.",
+       "start": 14.87,
+       "end": 18.955,
+       "filmStart": 44.412,
+       "filmEnd": 48.497
+      }
+     ],
+     "words": [
+      {
+       "word": "To",
+       "start": 8.465,
+       "end": 8.71,
+       "filmStart": 38.007,
+       "filmEnd": 38.252
+      },
+      {
+       "word": "weave",
+       "start": 8.785,
+       "end": 9.21,
+       "filmStart": 38.327,
+       "filmEnd": 38.752
+      },
+      {
+       "word": "you",
+       "start": 9.335,
+       "end": 9.485,
+       "filmStart": 38.877,
+       "filmEnd": 39.027
+      },
+      {
+       "word": "lift",
+       "start": 9.56,
+       "end": 9.86,
+       "filmStart": 39.102,
+       "filmEnd": 39.402
+      },
+      {
+       "word": "some",
+       "start": 9.935,
+       "end": 10.135,
+       "filmStart": 39.477,
+       "filmEnd": 39.677
+      },
+      {
+       "word": "of",
+       "start": 10.185,
+       "end": 10.28,
+       "filmStart": 39.727,
+       "filmEnd": 39.822
+      },
+      {
+       "word": "them",
+       "start": 10.335,
+       "end": 10.575,
+       "filmStart": 39.877,
+       "filmEnd": 40.117
+      },
+      {
+       "word": "The",
+       "start": 11.535,
+       "end": 11.675,
+       "filmStart": 41.077,
+       "filmEnd": 41.217
+      },
+      {
+       "word": "gap",
+       "start": 11.75,
+       "end": 12.07,
+       "filmStart": 41.292,
+       "filmEnd": 41.612
+      },
+      {
+       "word": "that",
+       "start": 12.125,
+       "end": 12.25,
+       "filmStart": 41.667,
+       "filmEnd": 41.792
+      },
+      {
+       "word": "opens",
+       "start": 12.35,
+       "end": 12.95,
+       "filmStart": 41.892,
+       "filmEnd": 42.492
+      },
+      {
+       "word": "is",
+       "start": 13.025,
+       "end": 13.155,
+       "filmStart": 42.567,
+       "filmEnd": 42.697
+      },
+      {
+       "word": "called",
+       "start": 13.25,
+       "end": 13.515,
+       "filmStart": 42.792,
+       "filmEnd": 43.057
+      },
+      {
+       "word": "the",
+       "start": 13.575,
+       "end": 13.65,
+       "filmStart": 43.117,
+       "filmEnd": 43.192
+      },
+      {
+       "word": "shed",
+       "start": 13.775,
+       "end": 14.145,
+       "filmStart": 43.317,
+       "filmEnd": 43.687
+      },
+      {
+       "word": "A",
+       "start": 14.87,
+       "end": 15.04,
+       "filmStart": 44.412,
+       "filmEnd": 44.582
+      },
+      {
+       "word": "shuttle",
+       "start": 15.165,
+       "end": 15.6,
+       "filmStart": 44.707,
+       "filmEnd": 45.142
+      },
+      {
+       "word": "carries",
+       "start": 15.69,
+       "end": 16.165,
+       "filmStart": 45.232,
+       "filmEnd": 45.707
+      },
+      {
+       "word": "another",
+       "start": 16.215,
+       "end": 16.665,
+       "filmStart": 45.757,
+       "filmEnd": 46.207
+      },
+      {
+       "word": "thread",
+       "start": 16.765,
+       "end": 17.245,
+       "filmStart": 46.307,
+       "filmEnd": 46.787
+      },
+      {
+       "word": "the",
+       "start": 17.39,
+       "end": 17.465,
+       "filmStart": 46.932,
+       "filmEnd": 47.007
+      },
+      {
+       "word": "weft",
+       "start": 17.54,
+       "end": 18.0,
+       "filmStart": 47.082,
+       "filmEnd": 47.542
+      },
+      {
+       "word": "through",
+       "start": 18.14,
+       "end": 18.34,
+       "filmStart": 47.682,
+       "filmEnd": 47.882
+      },
+      {
+       "word": "the",
+       "start": 18.39,
+       "end": 18.44,
+       "filmStart": 47.932,
+       "filmEnd": 47.982
+      },
+      {
+       "word": "gap",
+       "start": 18.515,
+       "end": 18.92,
+       "filmStart": 48.057,
+       "filmEnd": 48.462
+      }
+     ],
+     "syllablesPerSecond": 3.41,
+     "wpm": 153
+    },
+    {
+     "id": "s02_3",
+     "text": "Then the reed beats it home, the threads come down, and the weft is locked in.",
+     "wav": "audio/narration/s02_3.wav",
+     "start": 19.755,
+     "end": 24.98,
+     "filmStart": 49.297,
+     "filmEnd": 54.522,
+     "wavLead": 0.05,
+     "pauseAfter": 1.35,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Then the reed beats it home, the threads come down, and the weft is locked in.",
+       "start": 19.755,
+       "end": 24.98,
+       "filmStart": 49.297,
+       "filmEnd": 54.522
+      }
+     ],
+     "words": [
+      {
+       "word": "Then",
+       "start": 19.755,
+       "end": 20.025,
+       "filmStart": 49.297,
+       "filmEnd": 49.567
+      },
+      {
+       "word": "the",
+       "start": 20.075,
+       "end": 20.125,
+       "filmStart": 49.617,
+       "filmEnd": 49.667
+      },
+      {
+       "word": "reed",
+       "start": 20.2,
+       "end": 20.515,
+       "filmStart": 49.742,
+       "filmEnd": 50.057
+      },
+      {
+       "word": "beats",
+       "start": 20.6,
+       "end": 20.875,
+       "filmStart": 50.142,
+       "filmEnd": 50.417
+      },
+      {
+       "word": "it",
+       "start": 20.925,
+       "end": 21.0,
+       "filmStart": 50.467,
+       "filmEnd": 50.542
+      },
+      {
+       "word": "home",
+       "start": 21.075,
+       "end": 21.48,
+       "filmStart": 50.617,
+       "filmEnd": 51.022
+      },
+      {
+       "word": "the",
+       "start": 21.975,
+       "end": 22.05,
+       "filmStart": 51.517,
+       "filmEnd": 51.592
+      },
+      {
+       "word": "threads",
+       "start": 22.15,
+       "end": 22.565,
+       "filmStart": 51.692,
+       "filmEnd": 52.107
+      },
+      {
+       "word": "come",
+       "start": 22.65,
+       "end": 22.9,
+       "filmStart": 52.192,
+       "filmEnd": 52.442
+      },
+      {
+       "word": "down",
+       "start": 22.975,
+       "end": 23.44,
+       "filmStart": 52.517,
+       "filmEnd": 52.982
+      },
+      {
+       "word": "and",
+       "start": 23.55,
+       "end": 23.625,
+       "filmStart": 53.092,
+       "filmEnd": 53.167
+      },
+      {
+       "word": "the",
+       "start": 23.65,
+       "end": 23.725,
+       "filmStart": 53.192,
+       "filmEnd": 53.267
+      },
+      {
+       "word": "weft",
+       "start": 23.8,
+       "end": 24.125,
+       "filmStart": 53.342,
+       "filmEnd": 53.667
+      },
+      {
+       "word": "is",
+       "start": 24.175,
+       "end": 24.275,
+       "filmStart": 53.717,
+       "filmEnd": 53.817
+      },
+      {
+       "word": "locked",
+       "start": 24.35,
+       "end": 24.65,
+       "filmStart": 53.892,
+       "filmEnd": 54.192
+      },
+      {
+       "word": "in",
+       "start": 24.7,
+       "end": 24.98,
+       "filmStart": 54.242,
+       "filmEnd": 54.522
+      }
+     ],
+     "syllablesPerSecond": 3.06,
+     "wpm": 184
+    },
+    {
+     "id": "s02_4",
+     "text": "That is one pick. One line of cloth. And the next line starts with the same question. Which threads go up?",
+     "wav": "audio/narration/s02_4.wav",
+     "start": 26.33,
+     "end": 35.085,
+     "filmStart": 55.872,
+     "filmEnd": 64.627,
+     "wavLead": 0.05,
+     "pauseAfter": 1.05,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "That is one pick.",
+       "start": 26.33,
+       "end": 27.6,
+       "filmStart": 55.872,
+       "filmEnd": 57.142
+      },
+      {
+       "text": "One line of cloth.",
+       "start": 28.24,
+       "end": 29.65,
+       "filmStart": 57.782,
+       "filmEnd": 59.192
+      },
+      {
+       "text": "And the next line starts with the same question.",
+       "start": 30.37,
+       "end": 33.1,
+       "filmStart": 59.912,
+       "filmEnd": 62.642
+      },
+      {
+       "text": "Which threads go up?",
+       "start": 33.66,
+       "end": 35.085,
+       "filmStart": 63.202,
+       "filmEnd": 64.627
+      }
+     ],
+     "words": [
+      {
+       "word": "That",
+       "start": 26.33,
+       "end": 26.595,
+       "filmStart": 55.872,
+       "filmEnd": 56.137
+      },
+      {
+       "word": "is",
+       "start": 26.645,
+       "end": 26.795,
+       "filmStart": 56.187,
+       "filmEnd": 56.337
+      },
+      {
+       "word": "one",
+       "start": 26.87,
+       "end": 27.145,
+       "filmStart": 56.412,
+       "filmEnd": 56.687
+      },
+      {
+       "word": "pick",
+       "start": 27.22,
+       "end": 27.6,
+       "filmStart": 56.762,
+       "filmEnd": 57.142
+      },
+      {
+       "word": "One",
+       "start": 28.24,
+       "end": 28.625,
+       "filmStart": 57.782,
+       "filmEnd": 58.167
+      },
+      {
+       "word": "line",
+       "start": 28.7,
+       "end": 28.975,
+       "filmStart": 58.242,
+       "filmEnd": 58.517
+      },
+      {
+       "word": "of",
+       "start": 29.0,
+       "end": 29.08,
+       "filmStart": 58.542,
+       "filmEnd": 58.622
+      },
+      {
+       "word": "cloth",
+       "start": 29.175,
+       "end": 29.635,
+       "filmStart": 58.717,
+       "filmEnd": 59.177
+      },
+      {
+       "word": "And",
+       "start": 30.37,
+       "end": 30.51,
+       "filmStart": 59.912,
+       "filmEnd": 60.052
+      },
+      {
+       "word": "the",
+       "start": 30.535,
+       "end": 30.585,
+       "filmStart": 60.077,
+       "filmEnd": 60.127
+      },
+      {
+       "word": "next",
+       "start": 30.635,
+       "end": 30.96,
+       "filmStart": 60.177,
+       "filmEnd": 60.502
+      },
+      {
+       "word": "line",
+       "start": 31.01,
+       "end": 31.31,
+       "filmStart": 60.552,
+       "filmEnd": 60.852
+      },
+      {
+       "word": "starts",
+       "start": 31.385,
+       "end": 31.81,
+       "filmStart": 60.927,
+       "filmEnd": 61.352
+      },
+      {
+       "word": "with",
+       "start": 31.835,
+       "end": 31.935,
+       "filmStart": 61.377,
+       "filmEnd": 61.477
+      },
+      {
+       "word": "the",
+       "start": 31.96,
+       "end": 32.035,
+       "filmStart": 61.502,
+       "filmEnd": 61.577
+      },
+      {
+       "word": "same",
+       "start": 32.11,
+       "end": 32.41,
+       "filmStart": 61.652,
+       "filmEnd": 61.952
+      },
+      {
+       "word": "question",
+       "start": 32.485,
+       "end": 33.1,
+       "filmStart": 62.027,
+       "filmEnd": 62.642
+      },
+      {
+       "word": "Which",
+       "start": 33.66,
+       "end": 33.945,
+       "filmStart": 63.202,
+       "filmEnd": 63.487
+      },
+      {
+       "word": "threads",
+       "start": 34.045,
+       "end": 34.455,
+       "filmStart": 63.587,
+       "filmEnd": 63.997
+      },
+      {
+       "word": "go",
+       "start": 34.545,
+       "end": 34.77,
+       "filmStart": 64.087,
+       "filmEnd": 64.312
+      },
+      {
+       "word": "up",
+       "start": 34.82,
+       "end": 35.055,
+       "filmStart": 64.362,
+       "filmEnd": 64.597
+      }
+     ],
+     "syllablesPerSecond": 3.22,
+     "wpm": 151
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "name": "The problem",
+   "start": 65.7083,
+   "end": 93.0,
+   "duration": 27.2917,
+   "startFrame": 1577,
+   "frames": 655,
+   "lines": [
+    {
+     "id": "s03_1",
+     "text": "For plain cloth, the answer is easy. Odd threads, then even threads. Two choices, for ever.",
+     "wav": "audio/narration/s03_1.wav",
+     "start": 0.72,
+     "end": 8.12,
+     "filmStart": 66.428,
+     "filmEnd": 73.828,
+     "wavLead": 0.05,
+     "pauseAfter": 1.25,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "For plain cloth, the answer is easy.",
+       "start": 0.72,
+       "end": 3.36,
+       "filmStart": 66.428,
+       "filmEnd": 69.068
+      },
+      {
+       "text": "Odd threads, then even threads.",
+       "start": 3.84,
+       "end": 5.93,
+       "filmStart": 69.548,
+       "filmEnd": 71.638
+      },
+      {
+       "text": "Two choices, for ever.",
+       "start": 6.49,
+       "end": 8.12,
+       "filmStart": 72.198,
+       "filmEnd": 73.828
+      }
+     ],
+     "words": [
+      {
+       "word": "For",
+       "start": 0.72,
+       "end": 0.94,
+       "filmStart": 66.428,
+       "filmEnd": 66.648
+      },
+      {
+       "word": "plain",
+       "start": 1.015,
+       "end": 1.415,
+       "filmStart": 66.723,
+       "filmEnd": 67.123
+      },
+      {
+       "word": "cloth",
+       "start": 1.49,
+       "end": 1.855,
+       "filmStart": 67.198,
+       "filmEnd": 67.563
+      },
+      {
+       "word": "the",
+       "start": 1.965,
+       "end": 2.09,
+       "filmStart": 67.673,
+       "filmEnd": 67.798
+      },
+      {
+       "word": "answer",
+       "start": 2.165,
+       "end": 2.615,
+       "filmStart": 67.873,
+       "filmEnd": 68.323
+      },
+      {
+       "word": "is",
+       "start": 2.665,
+       "end": 2.79,
+       "filmStart": 68.373,
+       "filmEnd": 68.498
+      },
+      {
+       "word": "easy",
+       "start": 2.865,
+       "end": 3.36,
+       "filmStart": 68.573,
+       "filmEnd": 69.068
+      },
+      {
+       "word": "Odd",
+       "start": 3.84,
+       "end": 4.13,
+       "filmStart": 69.548,
+       "filmEnd": 69.838
+      },
+      {
+       "word": "threads",
+       "start": 4.23,
+       "end": 4.73,
+       "filmStart": 69.938,
+       "filmEnd": 70.438
+      },
+      {
+       "word": "then",
+       "start": 4.78,
+       "end": 4.88,
+       "filmStart": 70.488,
+       "filmEnd": 70.588
+      },
+      {
+       "word": "even",
+       "start": 4.93,
+       "end": 5.28,
+       "filmStart": 70.638,
+       "filmEnd": 70.988
+      },
+      {
+       "word": "threads",
+       "start": 5.38,
+       "end": 5.93,
+       "filmStart": 71.088,
+       "filmEnd": 71.638
+      },
+      {
+       "word": "Two",
+       "start": 6.49,
+       "end": 6.755,
+       "filmStart": 72.198,
+       "filmEnd": 72.463
+      },
+      {
+       "word": "choices",
+       "start": 6.855,
+       "end": 7.455,
+       "filmStart": 72.563,
+       "filmEnd": 73.163
+      },
+      {
+       "word": "for",
+       "start": 7.53,
+       "end": 7.605,
+       "filmStart": 73.238,
+       "filmEnd": 73.313
+      },
+      {
+       "word": "ever",
+       "start": 7.68,
+       "end": 8.09,
+       "filmStart": 73.388,
+       "filmEnd": 73.798
+      }
+     ],
+     "syllablesPerSecond": 3.3,
+     "wpm": 131
+    },
+    {
+     "id": "s03_2",
+     "text": "But for a flower, every line is different. Every thread has to be told, up or down, on every pick.",
+     "wav": "audio/narration/s03_2.wav",
+     "start": 9.37,
+     "end": 17.36,
+     "filmStart": 75.078,
+     "filmEnd": 83.068,
+     "wavLead": 0.05,
+     "pauseAfter": 1.04,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "But for a flower, every line is different.",
+       "start": 9.37,
+       "end": 12.305,
+       "filmStart": 75.078,
+       "filmEnd": 78.013
+      },
+      {
+       "text": "Every thread has to be told, up or down, on every pick.",
+       "start": 12.865,
+       "end": 17.36,
+       "filmStart": 78.573,
+       "filmEnd": 83.068
+      }
+     ],
+     "words": [
+      {
+       "word": "But",
+       "start": 9.37,
+       "end": 9.69,
+       "filmStart": 75.078,
+       "filmEnd": 75.398
+      },
+      {
+       "word": "for",
+       "start": 9.765,
+       "end": 9.865,
+       "filmStart": 75.473,
+       "filmEnd": 75.573
+      },
+      {
+       "word": "a",
+       "start": 9.915,
+       "end": 9.965,
+       "filmStart": 75.623,
+       "filmEnd": 75.673
+      },
+      {
+       "word": "flower",
+       "start": 10.065,
+       "end": 10.595,
+       "filmStart": 75.773,
+       "filmEnd": 76.303
+      },
+      {
+       "word": "every",
+       "start": 10.74,
+       "end": 11.115,
+       "filmStart": 76.448,
+       "filmEnd": 76.823
+      },
+      {
+       "word": "line",
+       "start": 11.19,
+       "end": 11.515,
+       "filmStart": 76.898,
+       "filmEnd": 77.223
+      },
+      {
+       "word": "is",
+       "start": 11.565,
+       "end": 11.71,
+       "filmStart": 77.273,
+       "filmEnd": 77.418
+      },
+      {
+       "word": "different",
+       "start": 11.79,
+       "end": 12.305,
+       "filmStart": 77.498,
+       "filmEnd": 78.013
+      },
+      {
+       "word": "Every",
+       "start": 12.865,
+       "end": 13.295,
+       "filmStart": 78.573,
+       "filmEnd": 79.003
+      },
+      {
+       "word": "thread",
+       "start": 13.395,
+       "end": 13.72,
+       "filmStart": 79.103,
+       "filmEnd": 79.428
+      },
+      {
+       "word": "has",
+       "start": 13.77,
+       "end": 13.97,
+       "filmStart": 79.478,
+       "filmEnd": 79.678
+      },
+      {
+       "word": "to",
+       "start": 14.02,
+       "end": 14.07,
+       "filmStart": 79.728,
+       "filmEnd": 79.778
+      },
+      {
+       "word": "be",
+       "start": 14.095,
+       "end": 14.225,
+       "filmStart": 79.803,
+       "filmEnd": 79.933
+      },
+      {
+       "word": "told",
+       "start": 14.345,
+       "end": 14.885,
+       "filmStart": 80.053,
+       "filmEnd": 80.593
+      },
+      {
+       "word": "up",
+       "start": 15.245,
+       "end": 15.46,
+       "filmStart": 80.953,
+       "filmEnd": 81.168
+      },
+      {
+       "word": "or",
+       "start": 15.545,
+       "end": 15.645,
+       "filmStart": 81.253,
+       "filmEnd": 81.353
+      },
+      {
+       "word": "down",
+       "start": 15.72,
+       "end": 16.22,
+       "filmStart": 81.428,
+       "filmEnd": 81.928
+      },
+      {
+       "word": "on",
+       "start": 16.32,
+       "end": 16.42,
+       "filmStart": 82.028,
+       "filmEnd": 82.128
+      },
+      {
+       "word": "every",
+       "start": 16.495,
+       "end": 16.82,
+       "filmStart": 82.203,
+       "filmEnd": 82.528
+      },
+      {
+       "word": "pick",
+       "start": 16.92,
+       "end": 17.355,
+       "filmStart": 82.628,
+       "filmEnd": 83.063
+      }
+     ],
+     "syllablesPerSecond": 3.23,
+     "wpm": 151
+    },
+    {
+     "id": "s03_3",
+     "text": "Before this machine, a second person stood at the loom and pulled cords by hand, line after line, all day.",
+     "wav": "audio/narration/s03_3.wav",
+     "start": 18.4,
+     "end": 25.615,
+     "filmStart": 84.108,
+     "filmEnd": 91.323,
+     "wavLead": 0.05,
+     "pauseAfter": 1.65,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Before this machine, a second person stood at the loom and pulled cords by hand, line after line, all day.",
+       "start": 18.4,
+       "end": 25.615,
+       "filmStart": 84.108,
+       "filmEnd": 91.323
+      }
+     ],
+     "words": [
+      {
+       "word": "Before",
+       "start": 18.4,
+       "end": 18.78,
+       "filmStart": 84.108,
+       "filmEnd": 84.488
+      },
+      {
+       "word": "this",
+       "start": 18.83,
+       "end": 19.005,
+       "filmStart": 84.538,
+       "filmEnd": 84.713
+      },
+      {
+       "word": "machine",
+       "start": 19.055,
+       "end": 19.56,
+       "filmStart": 84.763,
+       "filmEnd": 85.268
+      },
+      {
+       "word": "a",
+       "start": 19.88,
+       "end": 19.93,
+       "filmStart": 85.588,
+       "filmEnd": 85.638
+      },
+      {
+       "word": "second",
+       "start": 20.005,
+       "end": 20.28,
+       "filmStart": 85.713,
+       "filmEnd": 85.988
+      },
+      {
+       "word": "person",
+       "start": 20.33,
+       "end": 20.705,
+       "filmStart": 86.038,
+       "filmEnd": 86.413
+      },
+      {
+       "word": "stood",
+       "start": 20.755,
+       "end": 20.955,
+       "filmStart": 86.463,
+       "filmEnd": 86.663
+      },
+      {
+       "word": "at",
+       "start": 20.98,
+       "end": 21.03,
+       "filmStart": 86.688,
+       "filmEnd": 86.738
+      },
+      {
+       "word": "the",
+       "start": 21.08,
+       "end": 21.155,
+       "filmStart": 86.788,
+       "filmEnd": 86.863
+      },
+      {
+       "word": "loom",
+       "start": 21.23,
+       "end": 21.53,
+       "filmStart": 86.938,
+       "filmEnd": 87.238
+      },
+      {
+       "word": "and",
+       "start": 21.58,
+       "end": 21.65,
+       "filmStart": 87.288,
+       "filmEnd": 87.358
+      },
+      {
+       "word": "pulled",
+       "start": 21.705,
+       "end": 21.935,
+       "filmStart": 87.413,
+       "filmEnd": 87.643
+      },
+      {
+       "word": "cords",
+       "start": 22.03,
+       "end": 22.37,
+       "filmStart": 87.738,
+       "filmEnd": 88.078
+      },
+      {
+       "word": "by",
+       "start": 22.43,
+       "end": 22.605,
+       "filmStart": 88.138,
+       "filmEnd": 88.313
+      },
+      {
+       "word": "hand",
+       "start": 22.68,
+       "end": 23.135,
+       "filmStart": 88.388,
+       "filmEnd": 88.843
+      },
+      {
+       "word": "line",
+       "start": 23.705,
+       "end": 24.03,
+       "filmStart": 89.413,
+       "filmEnd": 89.738
+      },
+      {
+       "word": "after",
+       "start": 24.08,
+       "end": 24.355,
+       "filmStart": 89.788,
+       "filmEnd": 90.063
+      },
+      {
+       "word": "line",
+       "start": 24.405,
+       "end": 24.83,
+       "filmStart": 90.113,
+       "filmEnd": 90.538
+      },
+      {
+       "word": "all",
+       "start": 25.005,
+       "end": 25.205,
+       "filmStart": 90.713,
+       "filmEnd": 90.913
+      },
+      {
+       "word": "day",
+       "start": 25.255,
+       "end": 25.615,
+       "filmStart": 90.963,
+       "filmEnd": 91.323
+      }
+     ],
+     "syllablesPerSecond": 3.47,
+     "wpm": 166
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "name": "Follow one thread",
+   "start": 93.0,
+   "end": 131.2917,
+   "duration": 38.2917,
+   "startFrame": 2232,
+   "frames": 919,
+   "lines": [
+    {
+     "id": "s04_1",
+     "text": "So follow one thread, and see who gives it orders.",
+     "wav": "audio/narration/s04_1.wav",
+     "start": 0.72,
+     "end": 4.33,
+     "filmStart": 93.72,
+     "filmEnd": 97.33,
+     "wavLead": 0.05,
+     "pauseAfter": 0.8,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "So follow one thread, and see who gives it orders.",
+       "start": 0.72,
+       "end": 4.33,
+       "filmStart": 93.72,
+       "filmEnd": 97.33
+      }
+     ],
+     "words": [
+      {
+       "word": "So",
+       "start": 0.72,
+       "end": 1.065,
+       "filmStart": 93.72,
+       "filmEnd": 94.065
+      },
+      {
+       "word": "follow",
+       "start": 1.14,
+       "end": 1.515,
+       "filmStart": 94.14,
+       "filmEnd": 94.515
+      },
+      {
+       "word": "one",
+       "start": 1.59,
+       "end": 1.865,
+       "filmStart": 94.59,
+       "filmEnd": 94.865
+      },
+      {
+       "word": "thread",
+       "start": 1.965,
+       "end": 2.38,
+       "filmStart": 94.965,
+       "filmEnd": 95.38
+      },
+      {
+       "word": "and",
+       "start": 2.79,
+       "end": 2.915,
+       "filmStart": 95.79,
+       "filmEnd": 95.915
+      },
+      {
+       "word": "see",
+       "start": 2.99,
+       "end": 3.19,
+       "filmStart": 95.99,
+       "filmEnd": 96.19
+      },
+      {
+       "word": "who",
+       "start": 3.24,
+       "end": 3.34,
+       "filmStart": 96.24,
+       "filmEnd": 96.34
+      },
+      {
+       "word": "gives",
+       "start": 3.39,
+       "end": 3.565,
+       "filmStart": 96.39,
+       "filmEnd": 96.565
+      },
+      {
+       "word": "it",
+       "start": 3.59,
+       "end": 3.66,
+       "filmStart": 96.59,
+       "filmEnd": 96.66
+      },
+      {
+       "word": "orders",
+       "start": 3.765,
+       "end": 4.33,
+       "filmStart": 96.765,
+       "filmEnd": 97.33
+      }
+     ],
+     "syllablesPerSecond": 3.32,
+     "wpm": 166
+    },
+    {
+     "id": "s04_2",
+     "text": "It passes through a small glass eye, called a mail. Below it hangs a thin lead weight that pulls it down. Above it, a cord that can pull it up.",
+     "wav": "audio/narration/s04_2.wav",
+     "start": 5.13,
+     "end": 16.52,
+     "filmStart": 98.13,
+     "filmEnd": 109.52,
+     "wavLead": 0.05,
+     "pauseAfter": 0.88,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "It passes through a small glass eye, called a mail.",
+       "start": 5.13,
+       "end": 8.915,
+       "filmStart": 98.13,
+       "filmEnd": 101.915
+      },
+      {
+       "text": "Below it hangs a thin lead weight that pulls it down.",
+       "start": 9.635,
+       "end": 13.185,
+       "filmStart": 102.635,
+       "filmEnd": 106.185
+      },
+      {
+       "text": "Above it, a cord that can pull it up.",
+       "start": 13.905,
+       "end": 16.52,
+       "filmStart": 106.905,
+       "filmEnd": 109.52
+      }
+     ],
+     "words": [
+      {
+       "word": "It",
+       "start": 5.13,
+       "end": 5.34,
+       "filmStart": 98.13,
+       "filmEnd": 98.34
+      },
+      {
+       "word": "passes",
+       "start": 5.425,
+       "end": 5.95,
+       "filmStart": 98.425,
+       "filmEnd": 98.95
+      },
+      {
+       "word": "through",
+       "start": 6.025,
+       "end": 6.3,
+       "filmStart": 99.025,
+       "filmEnd": 99.3
+      },
+      {
+       "word": "a",
+       "start": 6.35,
+       "end": 6.4,
+       "filmStart": 99.35,
+       "filmEnd": 99.4
+      },
+      {
+       "word": "small",
+       "start": 6.5,
+       "end": 6.85,
+       "filmStart": 99.5,
+       "filmEnd": 99.85
+      },
+      {
+       "word": "glass",
+       "start": 6.925,
+       "end": 7.375,
+       "filmStart": 99.925,
+       "filmEnd": 100.375
+      },
+      {
+       "word": "eye",
+       "start": 7.45,
+       "end": 7.795,
+       "filmStart": 100.45,
+       "filmEnd": 100.795
+      },
+      {
+       "word": "called",
+       "start": 7.975,
+       "end": 8.275,
+       "filmStart": 100.975,
+       "filmEnd": 101.275
+      },
+      {
+       "word": "a",
+       "start": 8.3,
+       "end": 8.35,
+       "filmStart": 101.3,
+       "filmEnd": 101.35
+      },
+      {
+       "word": "mail",
+       "start": 8.425,
+       "end": 8.915,
+       "filmStart": 101.425,
+       "filmEnd": 101.915
+      },
+      {
+       "word": "Below",
+       "start": 9.635,
+       "end": 10.125,
+       "filmStart": 102.635,
+       "filmEnd": 103.125
+      },
+      {
+       "word": "it",
+       "start": 10.175,
+       "end": 10.25,
+       "filmStart": 103.175,
+       "filmEnd": 103.25
+      },
+      {
+       "word": "hangs",
+       "start": 10.325,
+       "end": 10.675,
+       "filmStart": 103.325,
+       "filmEnd": 103.675
+      },
+      {
+       "word": "a",
+       "start": 10.725,
+       "end": 10.8,
+       "filmStart": 103.725,
+       "filmEnd": 103.8
+      },
+      {
+       "word": "thin",
+       "start": 10.925,
+       "end": 11.2,
+       "filmStart": 103.925,
+       "filmEnd": 104.2
+      },
+      {
+       "word": "lead",
+       "start": 11.275,
+       "end": 11.525,
+       "filmStart": 104.275,
+       "filmEnd": 104.525
+      },
+      {
+       "word": "weight",
+       "start": 11.6,
+       "end": 11.925,
+       "filmStart": 104.6,
+       "filmEnd": 104.925
+      },
+      {
+       "word": "that",
+       "start": 12.0,
+       "end": 12.055,
+       "filmStart": 105.0,
+       "filmEnd": 105.055
+      },
+      {
+       "word": "pulls",
+       "start": 12.175,
+       "end": 12.525,
+       "filmStart": 105.175,
+       "filmEnd": 105.525
+      },
+      {
+       "word": "it",
+       "start": 12.575,
+       "end": 12.65,
+       "filmStart": 105.575,
+       "filmEnd": 105.65
+      },
+      {
+       "word": "down",
+       "start": 12.725,
+       "end": 13.185,
+       "filmStart": 105.725,
+       "filmEnd": 106.185
+      },
+      {
+       "word": "Above",
+       "start": 13.905,
+       "end": 14.38,
+       "filmStart": 106.905,
+       "filmEnd": 107.38
+      },
+      {
+       "word": "it",
+       "start": 14.455,
+       "end": 14.625,
+       "filmStart": 107.455,
+       "filmEnd": 107.625
+      },
+      {
+       "word": "a",
+       "start": 14.83,
+       "end": 14.87,
+       "filmStart": 107.83,
+       "filmEnd": 107.87
+      },
+      {
+       "word": "cord",
+       "start": 15.005,
+       "end": 15.385,
+       "filmStart": 108.005,
+       "filmEnd": 108.385
+      },
+      {
+       "word": "that",
+       "start": 15.455,
+       "end": 15.545,
+       "filmStart": 108.455,
+       "filmEnd": 108.545
+      },
+      {
+       "word": "can",
+       "start": 15.63,
+       "end": 15.73,
+       "filmStart": 108.63,
+       "filmEnd": 108.73
+      },
+      {
+       "word": "pull",
+       "start": 15.805,
+       "end": 16.055,
+       "filmStart": 108.805,
+       "filmEnd": 109.055
+      },
+      {
+       "word": "it",
+       "start": 16.08,
+       "end": 16.155,
+       "filmStart": 109.08,
+       "filmEnd": 109.155
+      },
+      {
+       "word": "up",
+       "start": 16.205,
+       "end": 16.48,
+       "filmStart": 109.205,
+       "filmEnd": 109.48
+      }
+     ],
+     "syllablesPerSecond": 3.32,
+     "wpm": 164
+    },
+    {
+     "id": "s04_3",
+     "text": "The cord climbs through a drilled board that keeps hundreds of others in order, up to the machine on top of the loom. There, it ends on a hook.",
+     "wav": "audio/narration/s04_3.wav",
+     "start": 17.4,
+     "end": 28.125,
+     "filmStart": 110.4,
+     "filmEnd": 121.125,
+     "wavLead": 0.05,
+     "pauseAfter": 0.96,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "The cord climbs through a drilled board that keeps hundreds of others in order, up to the machine on top of the loom.",
+       "start": 17.4,
+       "end": 25.285,
+       "filmStart": 110.4,
+       "filmEnd": 118.285
+      },
+      {
+       "text": "There, it ends on a hook.",
+       "start": 25.925,
+       "end": 28.125,
+       "filmStart": 118.925,
+       "filmEnd": 121.125
+      }
+     ],
+     "words": [
+      {
+       "word": "The",
+       "start": 17.4,
+       "end": 17.59,
+       "filmStart": 110.4,
+       "filmEnd": 110.59
+      },
+      {
+       "word": "cord",
+       "start": 17.67,
+       "end": 18.04,
+       "filmStart": 110.67,
+       "filmEnd": 111.04
+      },
+      {
+       "word": "climbs",
+       "start": 18.145,
+       "end": 18.62,
+       "filmStart": 111.145,
+       "filmEnd": 111.62
+      },
+      {
+       "word": "through",
+       "start": 18.695,
+       "end": 18.97,
+       "filmStart": 111.695,
+       "filmEnd": 111.97
+      },
+      {
+       "word": "a",
+       "start": 19.02,
+       "end": 19.07,
+       "filmStart": 112.02,
+       "filmEnd": 112.07
+      },
+      {
+       "word": "drilled",
+       "start": 19.17,
+       "end": 19.55,
+       "filmStart": 112.17,
+       "filmEnd": 112.55
+      },
+      {
+       "word": "board",
+       "start": 19.645,
+       "end": 20.095,
+       "filmStart": 112.645,
+       "filmEnd": 113.095
+      },
+      {
+       "word": "that",
+       "start": 20.17,
+       "end": 20.235,
+       "filmStart": 113.17,
+       "filmEnd": 113.235
+      },
+      {
+       "word": "keeps",
+       "start": 20.32,
+       "end": 20.62,
+       "filmStart": 113.32,
+       "filmEnd": 113.62
+      },
+      {
+       "word": "hundreds",
+       "start": 20.695,
+       "end": 21.195,
+       "filmStart": 113.695,
+       "filmEnd": 114.195
+      },
+      {
+       "word": "of",
+       "start": 21.22,
+       "end": 21.295,
+       "filmStart": 114.22,
+       "filmEnd": 114.295
+      },
+      {
+       "word": "others",
+       "start": 21.345,
+       "end": 21.77,
+       "filmStart": 114.345,
+       "filmEnd": 114.77
+      },
+      {
+       "word": "in",
+       "start": 21.845,
+       "end": 21.945,
+       "filmStart": 114.845,
+       "filmEnd": 114.945
+      },
+      {
+       "word": "order",
+       "start": 22.02,
+       "end": 22.425,
+       "filmStart": 115.02,
+       "filmEnd": 115.425
+      },
+      {
+       "word": "up",
+       "start": 22.945,
+       "end": 23.15,
+       "filmStart": 115.945,
+       "filmEnd": 116.15
+      },
+      {
+       "word": "to",
+       "start": 23.245,
+       "end": 23.295,
+       "filmStart": 116.245,
+       "filmEnd": 116.295
+      },
+      {
+       "word": "the",
+       "start": 23.345,
+       "end": 23.395,
+       "filmStart": 116.345,
+       "filmEnd": 116.395
+      },
+      {
+       "word": "machine",
+       "start": 23.445,
+       "end": 24.045,
+       "filmStart": 116.445,
+       "filmEnd": 117.045
+      },
+      {
+       "word": "on",
+       "start": 24.12,
+       "end": 24.27,
+       "filmStart": 117.12,
+       "filmEnd": 117.27
+      },
+      {
+       "word": "top",
+       "start": 24.345,
+       "end": 24.595,
+       "filmStart": 117.345,
+       "filmEnd": 117.595
+      },
+      {
+       "word": "of",
+       "start": 24.62,
+       "end": 24.69,
+       "filmStart": 117.62,
+       "filmEnd": 117.69
+      },
+      {
+       "word": "the",
+       "start": 24.745,
+       "end": 24.82,
+       "filmStart": 117.745,
+       "filmEnd": 117.82
+      },
+      {
+       "word": "loom",
+       "start": 24.895,
+       "end": 25.285,
+       "filmStart": 117.895,
+       "filmEnd": 118.285
+      },
+      {
+       "word": "There",
+       "start": 25.925,
+       "end": 26.465,
+       "filmStart": 118.925,
+       "filmEnd": 119.465
+      },
+      {
+       "word": "it",
+       "start": 26.815,
+       "end": 26.91,
+       "filmStart": 119.815,
+       "filmEnd": 119.91
+      },
+      {
+       "word": "ends",
+       "start": 27.04,
+       "end": 27.39,
+       "filmStart": 120.04,
+       "filmEnd": 120.39
+      },
+      {
+       "word": "on",
+       "start": 27.44,
+       "end": 27.515,
+       "filmStart": 120.44,
+       "filmEnd": 120.515
+      },
+      {
+       "word": "a",
+       "start": 27.565,
+       "end": 27.615,
+       "filmStart": 120.565,
+       "filmEnd": 120.615
+      },
+      {
+       "word": "hook",
+       "start": 27.69,
+       "end": 28.115,
+       "filmStart": 120.69,
+       "filmEnd": 121.115
+      }
+     ],
+     "syllablesPerSecond": 3.27,
+     "wpm": 164
+    },
+    {
+     "id": "s04_4",
+     "text": "Lift the hook, and you lift the thread. So the whole machine comes down to one question. Which hooks go up?",
+     "wav": "audio/narration/s04_4.wav",
+     "start": 29.085,
+     "end": 37.205,
+     "filmStart": 122.085,
+     "filmEnd": 130.205,
+     "wavLead": 0.05,
+     "pauseAfter": 1.05,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Lift the hook, and you lift the thread.",
+       "start": 29.085,
+       "end": 31.505,
+       "filmStart": 122.085,
+       "filmEnd": 124.505
+      },
+      {
+       "text": "So the whole machine comes down to one question.",
+       "start": 32.065,
+       "end": 35.4,
+       "filmStart": 125.065,
+       "filmEnd": 128.4
+      },
+      {
+       "text": "Which hooks go up?",
+       "start": 35.88,
+       "end": 37.205,
+       "filmStart": 128.88,
+       "filmEnd": 130.205
+      }
+     ],
+     "words": [
+      {
+       "word": "Lift",
+       "start": 29.085,
+       "end": 29.53,
+       "filmStart": 122.085,
+       "filmEnd": 122.53
+      },
+      {
+       "word": "the",
+       "start": 29.58,
+       "end": 29.655,
+       "filmStart": 122.58,
+       "filmEnd": 122.655
+      },
+      {
+       "word": "hook",
+       "start": 29.73,
+       "end": 30.075,
+       "filmStart": 122.73,
+       "filmEnd": 123.075
+      },
+      {
+       "word": "and",
+       "start": 30.18,
+       "end": 30.28,
+       "filmStart": 123.18,
+       "filmEnd": 123.28
+      },
+      {
+       "word": "you",
+       "start": 30.355,
+       "end": 30.48,
+       "filmStart": 123.355,
+       "filmEnd": 123.48
+      },
+      {
+       "word": "lift",
+       "start": 30.555,
+       "end": 30.85,
+       "filmStart": 123.555,
+       "filmEnd": 123.85
+      },
+      {
+       "word": "the",
+       "start": 30.905,
+       "end": 30.98,
+       "filmStart": 123.905,
+       "filmEnd": 123.98
+      },
+      {
+       "word": "thread",
+       "start": 31.08,
+       "end": 31.505,
+       "filmStart": 124.08,
+       "filmEnd": 124.505
+      },
+      {
+       "word": "So",
+       "start": 32.065,
+       "end": 32.335,
+       "filmStart": 125.065,
+       "filmEnd": 125.335
+      },
+      {
+       "word": "the",
+       "start": 32.385,
+       "end": 32.435,
+       "filmStart": 125.385,
+       "filmEnd": 125.435
+      },
+      {
+       "word": "whole",
+       "start": 32.51,
+       "end": 32.76,
+       "filmStart": 125.51,
+       "filmEnd": 125.76
+      },
+      {
+       "word": "machine",
+       "start": 32.81,
+       "end": 33.36,
+       "filmStart": 125.81,
+       "filmEnd": 126.36
+      },
+      {
+       "word": "comes",
+       "start": 33.435,
+       "end": 33.78,
+       "filmStart": 126.435,
+       "filmEnd": 126.78
+      },
+      {
+       "word": "down",
+       "start": 33.86,
+       "end": 34.185,
+       "filmStart": 126.86,
+       "filmEnd": 127.185
+      },
+      {
+       "word": "to",
+       "start": 34.26,
+       "end": 34.335,
+       "filmStart": 127.26,
+       "filmEnd": 127.335
+      },
+      {
+       "word": "one",
+       "start": 34.41,
+       "end": 34.635,
+       "filmStart": 127.41,
+       "filmEnd": 127.635
+      },
+      {
+       "word": "question",
+       "start": 34.71,
+       "end": 35.4,
+       "filmStart": 127.71,
+       "filmEnd": 128.4
+      },
+      {
+       "word": "Which",
+       "start": 35.88,
+       "end": 36.14,
+       "filmStart": 128.88,
+       "filmEnd": 129.14
+      },
+      {
+       "word": "hooks",
+       "start": 36.215,
+       "end": 36.535,
+       "filmStart": 129.215,
+       "filmEnd": 129.535
+      },
+      {
+       "word": "go",
+       "start": 36.615,
+       "end": 36.84,
+       "filmStart": 129.615,
+       "filmEnd": 129.84
+      },
+      {
+       "word": "up",
+       "start": 36.89,
+       "end": 37.165,
+       "filmStart": 129.89,
+       "filmEnd": 130.165
+      }
+     ],
+     "syllablesPerSecond": 3.25,
+     "wpm": 156
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "name": "Hole, no hole",
+   "start": 131.2917,
+   "end": 214.875,
+   "duration": 83.5833,
+   "startFrame": 3151,
+   "frames": 2006,
+   "lines": [
+    {
+     "id": "s05_1",
+     "text": "Here is a single hook, standing on its board.",
+     "wav": "audio/narration/s05_1.wav",
+     "start": 0.96,
+     "end": 4.44,
+     "filmStart": 132.252,
+     "filmEnd": 135.732,
+     "wavLead": 0.05,
+     "pauseAfter": 0.96,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Here is a single hook, standing on its board.",
+       "start": 0.96,
+       "end": 4.44,
+       "filmStart": 132.252,
+       "filmEnd": 135.732
+      }
+     ],
+     "words": [
+      {
+       "word": "Here",
+       "start": 0.96,
+       "end": 1.43,
+       "filmStart": 132.252,
+       "filmEnd": 132.722
+      },
+      {
+       "word": "is",
+       "start": 1.505,
+       "end": 1.63,
+       "filmStart": 132.797,
+       "filmEnd": 132.922
+      },
+      {
+       "word": "a",
+       "start": 1.655,
+       "end": 1.705,
+       "filmStart": 132.947,
+       "filmEnd": 132.997
+      },
+      {
+       "word": "single",
+       "start": 1.805,
+       "end": 2.205,
+       "filmStart": 133.097,
+       "filmEnd": 133.497
+      },
+      {
+       "word": "hook",
+       "start": 2.28,
+       "end": 2.605,
+       "filmStart": 133.572,
+       "filmEnd": 133.897
+      },
+      {
+       "word": "standing",
+       "start": 2.93,
+       "end": 3.53,
+       "filmStart": 134.222,
+       "filmEnd": 134.822
+      },
+      {
+       "word": "on",
+       "start": 3.605,
+       "end": 3.68,
+       "filmStart": 134.897,
+       "filmEnd": 134.972
+      },
+      {
+       "word": "its",
+       "start": 3.705,
+       "end": 3.85,
+       "filmStart": 134.997,
+       "filmEnd": 135.142
+      },
+      {
+       "word": "board",
+       "start": 3.955,
+       "end": 4.43,
+       "filmStart": 135.247,
+       "filmEnd": 135.722
+      }
+     ],
+     "syllablesPerSecond": 3.16,
+     "wpm": 155
+    },
+    {
+     "id": "s05_2",
+     "text": "In front of it is a blade, called a knife. When the weaver presses the pedal, the knife rises. If the hook is over it, the hook goes too.",
+     "wav": "audio/narration/s05_2.wav",
+     "start": 5.4,
+     "end": 17.115,
+     "filmStart": 136.692,
+     "filmEnd": 148.407,
+     "wavLead": 0.05,
+     "pauseAfter": 1.65,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "In front of it is a blade, called a knife.",
+       "start": 5.4,
+       "end": 8.31,
+       "filmStart": 136.692,
+       "filmEnd": 139.602
+      },
+      {
+       "text": "When the weaver presses the pedal, the knife rises.",
+       "start": 9.11,
+       "end": 12.62,
+       "filmStart": 140.402,
+       "filmEnd": 143.912
+      },
+      {
+       "text": "If the hook is over it, the hook goes too.",
+       "start": 14.27,
+       "end": 17.115,
+       "filmStart": 145.562,
+       "filmEnd": 148.407
+      }
+     ],
+     "words": [
+      {
+       "word": "In",
+       "start": 5.4,
+       "end": 5.67,
+       "filmStart": 136.692,
+       "filmEnd": 136.962
+      },
+      {
+       "word": "front",
+       "start": 5.77,
+       "end": 5.995,
+       "filmStart": 137.062,
+       "filmEnd": 137.287
+      },
+      {
+       "word": "of",
+       "start": 6.02,
+       "end": 6.095,
+       "filmStart": 137.312,
+       "filmEnd": 137.387
+      },
+      {
+       "word": "it",
+       "start": 6.145,
+       "end": 6.27,
+       "filmStart": 137.437,
+       "filmEnd": 137.562
+      },
+      {
+       "word": "is",
+       "start": 6.32,
+       "end": 6.445,
+       "filmStart": 137.612,
+       "filmEnd": 137.737
+      },
+      {
+       "word": "a",
+       "start": 6.495,
+       "end": 6.545,
+       "filmStart": 137.787,
+       "filmEnd": 137.837
+      },
+      {
+       "word": "blade",
+       "start": 6.62,
+       "end": 7.22,
+       "filmStart": 137.912,
+       "filmEnd": 138.512
+      },
+      {
+       "word": "called",
+       "start": 7.395,
+       "end": 7.67,
+       "filmStart": 138.687,
+       "filmEnd": 138.962
+      },
+      {
+       "word": "a",
+       "start": 7.695,
+       "end": 7.745,
+       "filmStart": 138.987,
+       "filmEnd": 139.037
+      },
+      {
+       "word": "knife",
+       "start": 7.82,
+       "end": 8.31,
+       "filmStart": 139.112,
+       "filmEnd": 139.602
+      },
+      {
+       "word": "When",
+       "start": 9.11,
+       "end": 9.285,
+       "filmStart": 140.402,
+       "filmEnd": 140.577
+      },
+      {
+       "word": "the",
+       "start": 9.31,
+       "end": 9.385,
+       "filmStart": 140.602,
+       "filmEnd": 140.677
+      },
+      {
+       "word": "weaver",
+       "start": 9.46,
+       "end": 9.845,
+       "filmStart": 140.752,
+       "filmEnd": 141.137
+      },
+      {
+       "word": "presses",
+       "start": 9.935,
+       "end": 10.46,
+       "filmStart": 141.227,
+       "filmEnd": 141.752
+      },
+      {
+       "word": "the",
+       "start": 10.51,
+       "end": 10.56,
+       "filmStart": 141.802,
+       "filmEnd": 141.852
+      },
+      {
+       "word": "pedal",
+       "start": 10.66,
+       "end": 11.165,
+       "filmStart": 141.952,
+       "filmEnd": 142.457
+      },
+      {
+       "word": "the",
+       "start": 11.285,
+       "end": 11.36,
+       "filmStart": 142.577,
+       "filmEnd": 142.652
+      },
+      {
+       "word": "knife",
+       "start": 11.435,
+       "end": 11.81,
+       "filmStart": 142.727,
+       "filmEnd": 143.102
+      },
+      {
+       "word": "rises",
+       "start": 11.885,
+       "end": 12.62,
+       "filmStart": 143.177,
+       "filmEnd": 143.912
+      },
+      {
+       "word": "If",
+       "start": 14.27,
+       "end": 14.47,
+       "filmStart": 145.562,
+       "filmEnd": 145.762
+      },
+      {
+       "word": "the",
+       "start": 14.525,
+       "end": 14.6,
+       "filmStart": 145.817,
+       "filmEnd": 145.892
+      },
+      {
+       "word": "hook",
+       "start": 14.675,
+       "end": 14.9,
+       "filmStart": 145.967,
+       "filmEnd": 146.192
+      },
+      {
+       "word": "is",
+       "start": 14.95,
+       "end": 15.075,
+       "filmStart": 146.242,
+       "filmEnd": 146.367
+      },
+      {
+       "word": "over",
+       "start": 15.15,
+       "end": 15.5,
+       "filmStart": 146.442,
+       "filmEnd": 146.792
+      },
+      {
+       "word": "it",
+       "start": 15.575,
+       "end": 15.7,
+       "filmStart": 146.867,
+       "filmEnd": 146.992
+      },
+      {
+       "word": "the",
+       "start": 15.775,
+       "end": 15.85,
+       "filmStart": 147.067,
+       "filmEnd": 147.142
+      },
+      {
+       "word": "hook",
+       "start": 15.925,
+       "end": 16.15,
+       "filmStart": 147.217,
+       "filmEnd": 147.442
+      },
+      {
+       "word": "goes",
+       "start": 16.25,
+       "end": 16.6,
+       "filmStart": 147.542,
+       "filmEnd": 147.892
+      },
+      {
+       "word": "too",
+       "start": 16.7,
+       "end": 17.11,
+       "filmStart": 147.992,
+       "filmEnd": 148.402
+      }
+     ],
+     "syllablesPerSecond": 3.67,
+     "wpm": 170
+    },
+    {
+     "id": "s05_3",
+     "text": "Left alone, every hook would rise, every time. Something has to be able to say no.",
+     "wav": "audio/narration/s05_3.wav",
+     "start": 18.765,
+     "end": 25.82,
+     "filmStart": 150.057,
+     "filmEnd": 157.112,
+     "wavLead": 0.05,
+     "pauseAfter": 0.88,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Left alone, every hook would rise, every time.",
+       "start": 18.765,
+       "end": 22.555,
+       "filmStart": 150.057,
+       "filmEnd": 153.847
+      },
+      {
+       "text": "Something has to be able to say no.",
+       "start": 23.275,
+       "end": 25.82,
+       "filmStart": 154.567,
+       "filmEnd": 157.112
+      }
+     ],
+     "words": [
+      {
+       "word": "Left",
+       "start": 18.765,
+       "end": 19.21,
+       "filmStart": 150.057,
+       "filmEnd": 150.502
+      },
+      {
+       "word": "alone",
+       "start": 19.26,
+       "end": 19.84,
+       "filmStart": 150.552,
+       "filmEnd": 151.132
+      },
+      {
+       "word": "every",
+       "start": 20.06,
+       "end": 20.435,
+       "filmStart": 151.352,
+       "filmEnd": 151.727
+      },
+      {
+       "word": "hook",
+       "start": 20.51,
+       "end": 20.74,
+       "filmStart": 151.802,
+       "filmEnd": 152.032
+      },
+      {
+       "word": "would",
+       "start": 20.81,
+       "end": 20.935,
+       "filmStart": 152.102,
+       "filmEnd": 152.227
+      },
+      {
+       "word": "rise",
+       "start": 21.01,
+       "end": 21.535,
+       "filmStart": 152.302,
+       "filmEnd": 152.827
+      },
+      {
+       "word": "every",
+       "start": 21.66,
+       "end": 22.035,
+       "filmStart": 152.952,
+       "filmEnd": 153.327
+      },
+      {
+       "word": "time",
+       "start": 22.11,
+       "end": 22.555,
+       "filmStart": 153.402,
+       "filmEnd": 153.847
+      },
+      {
+       "word": "Something",
+       "start": 23.275,
+       "end": 23.895,
+       "filmStart": 154.567,
+       "filmEnd": 155.187
+      },
+      {
+       "word": "has",
+       "start": 23.97,
+       "end": 24.22,
+       "filmStart": 155.262,
+       "filmEnd": 155.512
+      },
+      {
+       "word": "to",
+       "start": 24.295,
+       "end": 24.345,
+       "filmStart": 155.587,
+       "filmEnd": 155.637
+      },
+      {
+       "word": "be",
+       "start": 24.37,
+       "end": 24.51,
+       "filmStart": 155.662,
+       "filmEnd": 155.802
+      },
+      {
+       "word": "able",
+       "start": 24.595,
+       "end": 24.87,
+       "filmStart": 155.887,
+       "filmEnd": 156.162
+      },
+      {
+       "word": "to",
+       "start": 24.945,
+       "end": 25.045,
+       "filmStart": 156.237,
+       "filmEnd": 156.337
+      },
+      {
+       "word": "say",
+       "start": 25.12,
+       "end": 25.37,
+       "filmStart": 156.412,
+       "filmEnd": 156.662
+      },
+      {
+       "word": "no",
+       "start": 25.445,
+       "end": 25.82,
+       "filmStart": 156.737,
+       "filmEnd": 157.112
+      }
+     ],
+     "syllablesPerSecond": 3.31,
+     "wpm": 140
+    },
+    {
+     "id": "s05_4",
+     "text": "That is the job of the needle. It runs across the machine, and wraps around the hook. A small spring behind it holds it forward.",
+     "wav": "audio/narration/s05_4.wav",
+     "start": 26.7,
+     "end": 37.545,
+     "filmStart": 157.992,
+     "filmEnd": 168.837,
+     "wavLead": 0.05,
+     "pauseAfter": 1.25,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "That is the job of the needle.",
+       "start": 26.7,
+       "end": 28.745,
+       "filmStart": 157.992,
+       "filmEnd": 160.037
+      },
+      {
+       "text": "It runs across the machine, and wraps around the hook.",
+       "start": 29.305,
+       "end": 33.09,
+       "filmStart": 160.597,
+       "filmEnd": 164.382
+      },
+      {
+       "text": "A small spring behind it holds it forward.",
+       "start": 34.34,
+       "end": 37.545,
+       "filmStart": 165.632,
+       "filmEnd": 168.837
+      }
+     ],
+     "words": [
+      {
+       "word": "That",
+       "start": 26.7,
+       "end": 27.045,
+       "filmStart": 157.992,
+       "filmEnd": 158.337
+      },
+      {
+       "word": "is",
+       "start": 27.12,
+       "end": 27.27,
+       "filmStart": 158.412,
+       "filmEnd": 158.562
+      },
+      {
+       "word": "the",
+       "start": 27.345,
+       "end": 27.445,
+       "filmStart": 158.637,
+       "filmEnd": 158.737
+      },
+      {
+       "word": "job",
+       "start": 27.57,
+       "end": 27.92,
+       "filmStart": 158.862,
+       "filmEnd": 159.212
+      },
+      {
+       "word": "of",
+       "start": 27.97,
+       "end": 28.07,
+       "filmStart": 159.262,
+       "filmEnd": 159.362
+      },
+      {
+       "word": "the",
+       "start": 28.12,
+       "end": 28.195,
+       "filmStart": 159.412,
+       "filmEnd": 159.487
+      },
+      {
+       "word": "needle",
+       "start": 28.27,
+       "end": 28.745,
+       "filmStart": 159.562,
+       "filmEnd": 160.037
+      },
+      {
+       "word": "It",
+       "start": 29.305,
+       "end": 29.505,
+       "filmStart": 160.597,
+       "filmEnd": 160.797
+      },
+      {
+       "word": "runs",
+       "start": 29.58,
+       "end": 29.93,
+       "filmStart": 160.872,
+       "filmEnd": 161.222
+      },
+      {
+       "word": "across",
+       "start": 29.98,
+       "end": 30.38,
+       "filmStart": 161.272,
+       "filmEnd": 161.672
+      },
+      {
+       "word": "the",
+       "start": 30.43,
+       "end": 30.48,
+       "filmStart": 161.722,
+       "filmEnd": 161.772
+      },
+      {
+       "word": "machine",
+       "start": 30.53,
+       "end": 31.265,
+       "filmStart": 161.822,
+       "filmEnd": 162.557
+      },
+      {
+       "word": "and",
+       "start": 31.505,
+       "end": 31.63,
+       "filmStart": 162.797,
+       "filmEnd": 162.922
+      },
+      {
+       "word": "wraps",
+       "start": 31.73,
+       "end": 32.155,
+       "filmStart": 163.022,
+       "filmEnd": 163.447
+      },
+      {
+       "word": "around",
+       "start": 32.23,
+       "end": 32.555,
+       "filmStart": 163.522,
+       "filmEnd": 163.847
+      },
+      {
+       "word": "the",
+       "start": 32.58,
+       "end": 32.63,
+       "filmStart": 163.872,
+       "filmEnd": 163.922
+      },
+      {
+       "word": "hook",
+       "start": 32.705,
+       "end": 33.09,
+       "filmStart": 163.997,
+       "filmEnd": 164.382
+      },
+      {
+       "word": "A",
+       "start": 34.34,
+       "end": 34.485,
+       "filmStart": 165.632,
+       "filmEnd": 165.777
+      },
+      {
+       "word": "small",
+       "start": 34.585,
+       "end": 34.985,
+       "filmStart": 165.877,
+       "filmEnd": 166.277
+      },
+      {
+       "word": "spring",
+       "start": 35.06,
+       "end": 35.485,
+       "filmStart": 166.352,
+       "filmEnd": 166.777
+      },
+      {
+       "word": "behind",
+       "start": 35.56,
+       "end": 36.06,
+       "filmStart": 166.852,
+       "filmEnd": 167.352
+      },
+      {
+       "word": "it",
+       "start": 36.11,
+       "end": 36.235,
+       "filmStart": 167.402,
+       "filmEnd": 167.527
+      },
+      {
+       "word": "holds",
+       "start": 36.31,
+       "end": 36.685,
+       "filmStart": 167.602,
+       "filmEnd": 167.977
+      },
+      {
+       "word": "it",
+       "start": 36.735,
+       "end": 36.885,
+       "filmStart": 168.027,
+       "filmEnd": 168.177
+      },
+      {
+       "word": "forward",
+       "start": 36.985,
+       "end": 37.535,
+       "filmStart": 168.277,
+       "filmEnd": 168.827
+      }
+     ],
+     "syllablesPerSecond": 3.43,
+     "wpm": 149
+    },
+    {
+     "id": "s05_5",
+     "text": "Now bring in a card.",
+     "wav": "audio/narration/s05_5.wav",
+     "start": 38.795,
+     "end": 40.265,
+     "filmStart": 170.087,
+     "filmEnd": 171.557,
+     "wavLead": 0.05,
+     "pauseAfter": 2.2,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Now bring in a card.",
+       "start": 38.795,
+       "end": 40.265,
+       "filmStart": 170.087,
+       "filmEnd": 171.557
+      }
+     ],
+     "words": [
+      {
+       "word": "Now",
+       "start": 38.795,
+       "end": 39.19,
+       "filmStart": 170.087,
+       "filmEnd": 170.482
+      },
+      {
+       "word": "bring",
+       "start": 39.265,
+       "end": 39.465,
+       "filmStart": 170.557,
+       "filmEnd": 170.757
+      },
+      {
+       "word": "in",
+       "start": 39.49,
+       "end": 39.565,
+       "filmStart": 170.782,
+       "filmEnd": 170.857
+      },
+      {
+       "word": "a",
+       "start": 39.59,
+       "end": 39.64,
+       "filmStart": 170.882,
+       "filmEnd": 170.932
+      },
+      {
+       "word": "card",
+       "start": 39.715,
+       "end": 40.265,
+       "filmStart": 171.007,
+       "filmEnd": 171.557
+      }
+     ],
+     "syllablesPerSecond": 3.4,
+     "wpm": 204
+    },
+    {
+     "id": "s05_6",
+     "text": "Where the card is solid, it pushes the needle back. The needle tips the hook off its knife. The knife goes up without it, and the thread stays down.",
+     "wav": "audio/narration/s05_6.wav",
+     "start": 42.465,
+     "end": 55.395,
+     "filmStart": 173.757,
+     "filmEnd": 186.687,
+     "wavLead": 0.05,
+     "pauseAfter": 2.4,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Where the card is solid, it pushes the needle back.",
+       "start": 42.465,
+       "end": 46.16,
+       "filmStart": 173.757,
+       "filmEnd": 177.452
+      },
+      {
+       "text": "The needle tips the hook off its knife.",
+       "start": 47.71,
+       "end": 50.305,
+       "filmStart": 179.002,
+       "filmEnd": 181.597
+      },
+      {
+       "text": "The knife goes up without it, and the thread stays down.",
+       "start": 51.655,
+       "end": 55.395,
+       "filmStart": 182.947,
+       "filmEnd": 186.687
+      }
+     ],
+     "words": [
+      {
+       "word": "Where",
+       "start": 42.465,
+       "end": 42.735,
+       "filmStart": 173.757,
+       "filmEnd": 174.027
+      },
+      {
+       "word": "the",
+       "start": 42.785,
+       "end": 42.835,
+       "filmStart": 174.077,
+       "filmEnd": 174.127
+      },
+      {
+       "word": "card",
+       "start": 42.935,
+       "end": 43.335,
+       "filmStart": 174.227,
+       "filmEnd": 174.627
+      },
+      {
+       "word": "is",
+       "start": 43.385,
+       "end": 43.51,
+       "filmStart": 174.677,
+       "filmEnd": 174.802
+      },
+      {
+       "word": "solid",
+       "start": 43.61,
+       "end": 44.095,
+       "filmStart": 174.902,
+       "filmEnd": 175.387
+      },
+      {
+       "word": "it",
+       "start": 44.335,
+       "end": 44.425,
+       "filmStart": 175.627,
+       "filmEnd": 175.717
+      },
+      {
+       "word": "pushes",
+       "start": 44.535,
+       "end": 45.06,
+       "filmStart": 175.827,
+       "filmEnd": 176.352
+      },
+      {
+       "word": "the",
+       "start": 45.135,
+       "end": 45.21,
+       "filmStart": 176.427,
+       "filmEnd": 176.502
+      },
+      {
+       "word": "needle",
+       "start": 45.285,
+       "end": 45.66,
+       "filmStart": 176.577,
+       "filmEnd": 176.952
+      },
+      {
+       "word": "back",
+       "start": 45.735,
+       "end": 46.16,
+       "filmStart": 177.027,
+       "filmEnd": 177.452
+      },
+      {
+       "word": "The",
+       "start": 47.71,
+       "end": 47.85,
+       "filmStart": 179.002,
+       "filmEnd": 179.142
+      },
+      {
+       "word": "needle",
+       "start": 47.925,
+       "end": 48.35,
+       "filmStart": 179.217,
+       "filmEnd": 179.642
+      },
+      {
+       "word": "tips",
+       "start": 48.45,
+       "end": 48.8,
+       "filmStart": 179.742,
+       "filmEnd": 180.092
+      },
+      {
+       "word": "the",
+       "start": 48.85,
+       "end": 48.925,
+       "filmStart": 180.142,
+       "filmEnd": 180.217
+      },
+      {
+       "word": "hook",
+       "start": 49.0,
+       "end": 49.225,
+       "filmStart": 180.292,
+       "filmEnd": 180.517
+      },
+      {
+       "word": "off",
+       "start": 49.275,
+       "end": 49.475,
+       "filmStart": 180.567,
+       "filmEnd": 180.767
+      },
+      {
+       "word": "its",
+       "start": 49.525,
+       "end": 49.75,
+       "filmStart": 180.817,
+       "filmEnd": 181.042
+      },
+      {
+       "word": "knife",
+       "start": 49.825,
+       "end": 50.305,
+       "filmStart": 181.117,
+       "filmEnd": 181.597
+      },
+      {
+       "word": "The",
+       "start": 51.655,
+       "end": 51.79,
+       "filmStart": 182.947,
+       "filmEnd": 183.082
+      },
+      {
+       "word": "knife",
+       "start": 51.865,
+       "end": 52.19,
+       "filmStart": 183.157,
+       "filmEnd": 183.482
+      },
+      {
+       "word": "goes",
+       "start": 52.29,
+       "end": 52.59,
+       "filmStart": 183.582,
+       "filmEnd": 183.882
+      },
+      {
+       "word": "up",
+       "start": 52.64,
+       "end": 52.84,
+       "filmStart": 183.932,
+       "filmEnd": 184.132
+      },
+      {
+       "word": "without",
+       "start": 52.89,
+       "end": 53.29,
+       "filmStart": 184.182,
+       "filmEnd": 184.582
+      },
+      {
+       "word": "it",
+       "start": 53.365,
+       "end": 53.52,
+       "filmStart": 184.657,
+       "filmEnd": 184.812
+      },
+      {
+       "word": "and",
+       "start": 53.64,
+       "end": 53.715,
+       "filmStart": 184.932,
+       "filmEnd": 185.007
+      },
+      {
+       "word": "the",
+       "start": 53.74,
+       "end": 53.815,
+       "filmStart": 185.032,
+       "filmEnd": 185.107
+      },
+      {
+       "word": "thread",
+       "start": 53.915,
+       "end": 54.265,
+       "filmStart": 185.207,
+       "filmEnd": 185.557
+      },
+      {
+       "word": "stays",
+       "start": 54.34,
+       "end": 54.81,
+       "filmStart": 185.632,
+       "filmEnd": 186.102
+      },
+      {
+       "word": "down",
+       "start": 54.89,
+       "end": 55.395,
+       "filmStart": 186.182,
+       "filmEnd": 186.687
+      }
+     ],
+     "syllablesPerSecond": 3.39,
+     "wpm": 158
+    },
+    {
+     "id": "s05_7",
+     "text": "Where there is a hole, the needle slips straight through. Nothing moves. The hook stays over its knife, and up it goes.",
+     "wav": "audio/narration/s05_7.wav",
+     "start": 57.795,
+     "end": 67.545,
+     "filmStart": 189.087,
+     "filmEnd": 198.837,
+     "wavLead": 0.05,
+     "pauseAfter": 2.6,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Where there is a hole, the needle slips straight through.",
+       "start": 57.795,
+       "end": 61.03,
+       "filmStart": 189.087,
+       "filmEnd": 192.322
+      },
+      {
+       "text": "Nothing moves.",
+       "start": 62.48,
+       "end": 63.725,
+       "filmStart": 193.772,
+       "filmEnd": 195.017
+      },
+      {
+       "text": "The hook stays over its knife, and up it goes.",
+       "start": 64.365,
+       "end": 67.545,
+       "filmStart": 195.657,
+       "filmEnd": 198.837
+      }
+     ],
+     "words": [
+      {
+       "word": "Where",
+       "start": 57.795,
+       "end": 58.04,
+       "filmStart": 189.087,
+       "filmEnd": 189.332
+      },
+      {
+       "word": "there",
+       "start": 58.09,
+       "end": 58.265,
+       "filmStart": 189.382,
+       "filmEnd": 189.557
+      },
+      {
+       "word": "is",
+       "start": 58.34,
+       "end": 58.465,
+       "filmStart": 189.632,
+       "filmEnd": 189.757
+      },
+      {
+       "word": "a",
+       "start": 58.515,
+       "end": 58.565,
+       "filmStart": 189.807,
+       "filmEnd": 189.857
+      },
+      {
+       "word": "hole",
+       "start": 58.64,
+       "end": 59.065,
+       "filmStart": 189.932,
+       "filmEnd": 190.357
+      },
+      {
+       "word": "the",
+       "start": 59.165,
+       "end": 59.24,
+       "filmStart": 190.457,
+       "filmEnd": 190.532
+      },
+      {
+       "word": "needle",
+       "start": 59.315,
+       "end": 59.69,
+       "filmStart": 190.607,
+       "filmEnd": 190.982
+      },
+      {
+       "word": "slips",
+       "start": 59.79,
+       "end": 60.115,
+       "filmStart": 191.082,
+       "filmEnd": 191.407
+      },
+      {
+       "word": "straight",
+       "start": 60.19,
+       "end": 60.545,
+       "filmStart": 191.482,
+       "filmEnd": 191.837
+      },
+      {
+       "word": "through",
+       "start": 60.665,
+       "end": 61.03,
+       "filmStart": 191.957,
+       "filmEnd": 192.322
+      },
+      {
+       "word": "Nothing",
+       "start": 62.48,
+       "end": 63.08,
+       "filmStart": 193.772,
+       "filmEnd": 194.372
+      },
+      {
+       "word": "moves",
+       "start": 63.155,
+       "end": 63.725,
+       "filmStart": 194.447,
+       "filmEnd": 195.017
+      },
+      {
+       "word": "The",
+       "start": 64.365,
+       "end": 64.475,
+       "filmStart": 195.657,
+       "filmEnd": 195.767
+      },
+      {
+       "word": "hook",
+       "start": 64.55,
+       "end": 64.8,
+       "filmStart": 195.842,
+       "filmEnd": 196.092
+      },
+      {
+       "word": "stays",
+       "start": 64.875,
+       "end": 65.3,
+       "filmStart": 196.167,
+       "filmEnd": 196.592
+      },
+      {
+       "word": "over",
+       "start": 65.35,
+       "end": 65.6,
+       "filmStart": 196.642,
+       "filmEnd": 196.892
+      },
+      {
+       "word": "its",
+       "start": 65.65,
+       "end": 65.85,
+       "filmStart": 196.942,
+       "filmEnd": 197.142
+      },
+      {
+       "word": "knife",
+       "start": 65.925,
+       "end": 66.35,
+       "filmStart": 197.217,
+       "filmEnd": 197.642
+      },
+      {
+       "word": "and",
+       "start": 66.425,
+       "end": 66.5,
+       "filmStart": 197.717,
+       "filmEnd": 197.792
+      },
+      {
+       "word": "up",
+       "start": 66.575,
+       "end": 66.775,
+       "filmStart": 197.867,
+       "filmEnd": 198.067
+      },
+      {
+       "word": "it",
+       "start": 66.825,
+       "end": 66.89,
+       "filmStart": 198.117,
+       "filmEnd": 198.182
+      },
+      {
+       "word": "goes",
+       "start": 66.975,
+       "end": 67.545,
+       "filmStart": 198.267,
+       "filmEnd": 198.837
+      }
+     ],
+     "syllablesPerSecond": 3.26,
+     "wpm": 152
+    },
+    {
+     "id": "s05_8",
+     "text": "Hole, the thread rises. No hole, it stays. The card lifts nothing. It only chooses. The lifting is done by the weaver's foot.",
+     "wav": "audio/narration/s05_8.wav",
+     "start": 70.145,
+     "end": 81.9,
+     "filmStart": 201.437,
+     "filmEnd": 213.192,
+     "wavLead": 0.05,
+     "pauseAfter": 1.65,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Hole, the thread rises.",
+       "start": 70.145,
+       "end": 72.03,
+       "filmStart": 201.437,
+       "filmEnd": 203.322
+      },
+      {
+       "text": "No hole, it stays.",
+       "start": 72.75,
+       "end": 74.275,
+       "filmStart": 204.042,
+       "filmEnd": 205.567
+      },
+      {
+       "text": "The card lifts nothing.",
+       "start": 75.155,
+       "end": 76.75,
+       "filmStart": 206.447,
+       "filmEnd": 208.042
+      },
+      {
+       "text": "It only chooses.",
+       "start": 77.31,
+       "end": 78.665,
+       "filmStart": 208.602,
+       "filmEnd": 209.957
+      },
+      {
+       "text": "The lifting is done by the weaver's foot.",
+       "start": 79.305,
+       "end": 81.9,
+       "filmStart": 210.597,
+       "filmEnd": 213.192
+      }
+     ],
+     "words": [
+      {
+       "word": "Hole",
+       "start": 70.145,
+       "end": 70.64,
+       "filmStart": 201.437,
+       "filmEnd": 201.932
+      },
+      {
+       "word": "the",
+       "start": 70.715,
+       "end": 70.79,
+       "filmStart": 202.007,
+       "filmEnd": 202.082
+      },
+      {
+       "word": "thread",
+       "start": 70.89,
+       "end": 71.24,
+       "filmStart": 202.182,
+       "filmEnd": 202.532
+      },
+      {
+       "word": "rises",
+       "start": 71.315,
+       "end": 72.03,
+       "filmStart": 202.607,
+       "filmEnd": 203.322
+      },
+      {
+       "word": "No",
+       "start": 72.75,
+       "end": 73.05,
+       "filmStart": 204.042,
+       "filmEnd": 204.342
+      },
+      {
+       "word": "hole",
+       "start": 73.125,
+       "end": 73.45,
+       "filmStart": 204.417,
+       "filmEnd": 204.742
+      },
+      {
+       "word": "it",
+       "start": 73.5,
+       "end": 73.6,
+       "filmStart": 204.792,
+       "filmEnd": 204.892
+      },
+      {
+       "word": "stays",
+       "start": 73.675,
+       "end": 74.275,
+       "filmStart": 204.967,
+       "filmEnd": 205.567
+      },
+      {
+       "word": "The",
+       "start": 75.155,
+       "end": 75.245,
+       "filmStart": 206.447,
+       "filmEnd": 206.537
+      },
+      {
+       "word": "card",
+       "start": 75.34,
+       "end": 75.74,
+       "filmStart": 206.632,
+       "filmEnd": 207.032
+      },
+      {
+       "word": "lifts",
+       "start": 75.815,
+       "end": 76.165,
+       "filmStart": 207.107,
+       "filmEnd": 207.457
+      },
+      {
+       "word": "nothing",
+       "start": 76.24,
+       "end": 76.75,
+       "filmStart": 207.532,
+       "filmEnd": 208.042
+      },
+      {
+       "word": "It",
+       "start": 77.31,
+       "end": 77.455,
+       "filmStart": 208.602,
+       "filmEnd": 208.747
+      },
+      {
+       "word": "only",
+       "start": 77.505,
+       "end": 77.88,
+       "filmStart": 208.797,
+       "filmEnd": 209.172
+      },
+      {
+       "word": "chooses",
+       "start": 77.98,
+       "end": 78.665,
+       "filmStart": 209.272,
+       "filmEnd": 209.957
+      },
+      {
+       "word": "The",
+       "start": 79.305,
+       "end": 79.42,
+       "filmStart": 210.597,
+       "filmEnd": 210.712
+      },
+      {
+       "word": "lifting",
+       "start": 79.495,
+       "end": 79.97,
+       "filmStart": 210.787,
+       "filmEnd": 211.262
+      },
+      {
+       "word": "is",
+       "start": 80.02,
+       "end": 80.14,
+       "filmStart": 211.312,
+       "filmEnd": 211.432
+      },
+      {
+       "word": "done",
+       "start": 80.22,
+       "end": 80.47,
+       "filmStart": 211.512,
+       "filmEnd": 211.762
+      },
+      {
+       "word": "by",
+       "start": 80.545,
+       "end": 80.72,
+       "filmStart": 211.837,
+       "filmEnd": 212.012
+      },
+      {
+       "word": "the",
+       "start": 80.77,
+       "end": 80.845,
+       "filmStart": 212.062,
+       "filmEnd": 212.137
+      },
+      {
+       "word": "weaver's",
+       "start": 80.92,
+       "end": 81.42,
+       "filmStart": 212.212,
+       "filmEnd": 212.712
+      },
+      {
+       "word": "foot",
+       "start": 81.52,
+       "end": 81.9,
+       "filmStart": 212.812,
+       "filmEnd": 213.192
+      }
+     ],
+     "syllablesPerSecond": 3.24,
+     "wpm": 126
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "name": "Four hundred hooks",
+   "start": 214.875,
+   "end": 251.6667,
+   "duration": 36.7917,
+   "startFrame": 5157,
+   "frames": 883,
+   "lines": [
+    {
+     "id": "s06_1",
+     "text": "One needle, one hook, one choice. Now stack them.",
+     "wav": "audio/narration/s06_1.wav",
+     "start": 0.72,
+     "end": 4.135,
+     "filmStart": 215.595,
+     "filmEnd": 219.01,
+     "wavLead": 0.05,
+     "pauseAfter": 1.35,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "One needle, one hook, one choice.",
+       "start": 0.72,
+       "end": 2.675,
+       "filmStart": 215.595,
+       "filmEnd": 217.55
+      },
+      {
+       "text": "Now stack them.",
+       "start": 3.235,
+       "end": 4.135,
+       "filmStart": 218.11,
+       "filmEnd": 219.01
+      }
+     ],
+     "words": [
+      {
+       "word": "One",
+       "start": 0.72,
+       "end": 1.04,
+       "filmStart": 215.595,
+       "filmEnd": 215.915
+      },
+      {
+       "word": "needle",
+       "start": 1.09,
+       "end": 1.44,
+       "filmStart": 215.965,
+       "filmEnd": 216.315
+      },
+      {
+       "word": "one",
+       "start": 1.515,
+       "end": 1.69,
+       "filmStart": 216.39,
+       "filmEnd": 216.565
+      },
+      {
+       "word": "hook",
+       "start": 1.74,
+       "end": 1.935,
+       "filmStart": 216.615,
+       "filmEnd": 216.81
+      },
+      {
+       "word": "one",
+       "start": 2.015,
+       "end": 2.19,
+       "filmStart": 216.89,
+       "filmEnd": 217.065
+      },
+      {
+       "word": "choice",
+       "start": 2.265,
+       "end": 2.675,
+       "filmStart": 217.14,
+       "filmEnd": 217.55
+      },
+      {
+       "word": "Now",
+       "start": 3.235,
+       "end": 3.485,
+       "filmStart": 218.11,
+       "filmEnd": 218.36
+      },
+      {
+       "word": "stack",
+       "start": 3.535,
+       "end": 3.85,
+       "filmStart": 218.41,
+       "filmEnd": 218.725
+      },
+      {
+       "word": "them",
+       "start": 3.91,
+       "end": 4.13,
+       "filmStart": 218.785,
+       "filmEnd": 219.005
+      }
+     ],
+     "syllablesPerSecond": 3.5,
+     "wpm": 161
+    },
+    {
+     "id": "s06_2",
+     "text": "Eight needles, one above the other, each wrapped around its own hook. The top needle holds the nearest hook, the bottom needle the farthest, and none of them touches a hook that is not its own.",
+     "wav": "audio/narration/s06_2.wav",
+     "start": 5.485,
+     "end": 20.025,
+     "filmStart": 220.36,
+     "filmEnd": 234.9,
+     "wavLead": 0.05,
+     "pauseAfter": 0.96,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Eight needles, one above the other, each wrapped around its own hook.",
+       "start": 5.485,
+       "end": 10.44,
+       "filmStart": 220.36,
+       "filmEnd": 225.315
+      },
+      {
+       "text": "The top needle holds the nearest hook, the bottom needle the farthest, and none of them touches a hook that is not its own.",
+       "start": 11.16,
+       "end": 20.025,
+       "filmStart": 226.035,
+       "filmEnd": 234.9
+      }
+     ],
+     "words": [
+      {
+       "word": "Eight",
+       "start": 5.485,
+       "end": 5.88,
+       "filmStart": 220.36,
+       "filmEnd": 220.755
+      },
+      {
+       "word": "needles",
+       "start": 5.955,
+       "end": 6.565,
+       "filmStart": 220.83,
+       "filmEnd": 221.44
+      },
+      {
+       "word": "one",
+       "start": 6.705,
+       "end": 6.93,
+       "filmStart": 221.58,
+       "filmEnd": 221.805
+      },
+      {
+       "word": "above",
+       "start": 6.98,
+       "end": 7.305,
+       "filmStart": 221.855,
+       "filmEnd": 222.18
+      },
+      {
+       "word": "the",
+       "start": 7.355,
+       "end": 7.455,
+       "filmStart": 222.23,
+       "filmEnd": 222.33
+      },
+      {
+       "word": "other",
+       "start": 7.53,
+       "end": 7.895,
+       "filmStart": 222.405,
+       "filmEnd": 222.77
+      },
+      {
+       "word": "each",
+       "start": 8.205,
+       "end": 8.555,
+       "filmStart": 223.08,
+       "filmEnd": 223.43
+      },
+      {
+       "word": "wrapped",
+       "start": 8.655,
+       "end": 9.005,
+       "filmStart": 223.53,
+       "filmEnd": 223.88
+      },
+      {
+       "word": "around",
+       "start": 9.055,
+       "end": 9.455,
+       "filmStart": 223.93,
+       "filmEnd": 224.33
+      },
+      {
+       "word": "its",
+       "start": 9.48,
+       "end": 9.63,
+       "filmStart": 224.355,
+       "filmEnd": 224.505
+      },
+      {
+       "word": "own",
+       "start": 9.705,
+       "end": 9.98,
+       "filmStart": 224.58,
+       "filmEnd": 224.855
+      },
+      {
+       "word": "hook",
+       "start": 10.055,
+       "end": 10.44,
+       "filmStart": 224.93,
+       "filmEnd": 225.315
+      },
+      {
+       "word": "The",
+       "start": 11.16,
+       "end": 11.31,
+       "filmStart": 226.035,
+       "filmEnd": 226.185
+      },
+      {
+       "word": "top",
+       "start": 11.39,
+       "end": 11.69,
+       "filmStart": 226.265,
+       "filmEnd": 226.565
+      },
+      {
+       "word": "needle",
+       "start": 11.765,
+       "end": 12.19,
+       "filmStart": 226.64,
+       "filmEnd": 227.065
+      },
+      {
+       "word": "holds",
+       "start": 12.265,
+       "end": 12.69,
+       "filmStart": 227.14,
+       "filmEnd": 227.565
+      },
+      {
+       "word": "the",
+       "start": 12.765,
+       "end": 12.84,
+       "filmStart": 227.64,
+       "filmEnd": 227.715
+      },
+      {
+       "word": "nearest",
+       "start": 12.94,
+       "end": 13.49,
+       "filmStart": 227.815,
+       "filmEnd": 228.365
+      },
+      {
+       "word": "hook",
+       "start": 13.565,
+       "end": 13.895,
+       "filmStart": 228.44,
+       "filmEnd": 228.77
+      },
+      {
+       "word": "the",
+       "start": 14.44,
+       "end": 14.515,
+       "filmStart": 229.315,
+       "filmEnd": 229.39
+      },
+      {
+       "word": "bottom",
+       "start": 14.59,
+       "end": 15.04,
+       "filmStart": 229.465,
+       "filmEnd": 229.915
+      },
+      {
+       "word": "needle",
+       "start": 15.115,
+       "end": 15.49,
+       "filmStart": 229.99,
+       "filmEnd": 230.365
+      },
+      {
+       "word": "the",
+       "start": 15.54,
+       "end": 15.615,
+       "filmStart": 230.415,
+       "filmEnd": 230.49
+      },
+      {
+       "word": "farthest",
+       "start": 15.715,
+       "end": 16.46,
+       "filmStart": 230.59,
+       "filmEnd": 231.335
+      },
+      {
+       "word": "and",
+       "start": 16.965,
+       "end": 17.065,
+       "filmStart": 231.84,
+       "filmEnd": 231.94
+      },
+      {
+       "word": "none",
+       "start": 17.14,
+       "end": 17.315,
+       "filmStart": 232.015,
+       "filmEnd": 232.19
+      },
+      {
+       "word": "of",
+       "start": 17.34,
+       "end": 17.39,
+       "filmStart": 232.215,
+       "filmEnd": 232.265
+      },
+      {
+       "word": "them",
+       "start": 17.44,
+       "end": 17.615,
+       "filmStart": 232.315,
+       "filmEnd": 232.49
+      },
+      {
+       "word": "touches",
+       "start": 17.69,
+       "end": 18.165,
+       "filmStart": 232.565,
+       "filmEnd": 233.04
+      },
+      {
+       "word": "a",
+       "start": 18.24,
+       "end": 18.29,
+       "filmStart": 233.115,
+       "filmEnd": 233.165
+      },
+      {
+       "word": "hook",
+       "start": 18.365,
+       "end": 18.66,
+       "filmStart": 233.24,
+       "filmEnd": 233.535
+      },
+      {
+       "word": "that",
+       "start": 18.74,
+       "end": 18.865,
+       "filmStart": 233.615,
+       "filmEnd": 233.74
+      },
+      {
+       "word": "is",
+       "start": 18.94,
+       "end": 19.065,
+       "filmStart": 233.815,
+       "filmEnd": 233.94
+      },
+      {
+       "word": "not",
+       "start": 19.14,
+       "end": 19.34,
+       "filmStart": 234.015,
+       "filmEnd": 234.215
+      },
+      {
+       "word": "its",
+       "start": 19.39,
+       "end": 19.59,
+       "filmStart": 234.265,
+       "filmEnd": 234.465
+      },
+      {
+       "word": "own",
+       "start": 19.665,
+       "end": 20.025,
+       "filmStart": 234.54,
+       "filmEnd": 234.9
+      }
+     ],
+     "syllablesPerSecond": 3.33,
+     "wpm": 151
+    },
+    {
+     "id": "s06_3",
+     "text": "Repeat that fifty times, front to back, and you have four hundred hooks, and four hundred places where a card can say yes or no.",
+     "wav": "audio/narration/s06_3.wav",
+     "start": 20.985,
+     "end": 30.26,
+     "filmStart": 235.86,
+     "filmEnd": 245.135,
+     "wavLead": 0.05,
+     "pauseAfter": 0.96,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Repeat that fifty times, front to back, and you have four hundred hooks, and four hundred places where a card can say yes or no.",
+       "start": 20.985,
+       "end": 30.26,
+       "filmStart": 235.86,
+       "filmEnd": 245.135
+      }
+     ],
+     "words": [
+      {
+       "word": "Repeat",
+       "start": 20.985,
+       "end": 21.565,
+       "filmStart": 235.86,
+       "filmEnd": 236.44
+      },
+      {
+       "word": "that",
+       "start": 21.635,
+       "end": 21.835,
+       "filmStart": 236.51,
+       "filmEnd": 236.71
+      },
+      {
+       "word": "fifty",
+       "start": 21.91,
+       "end": 22.285,
+       "filmStart": 236.785,
+       "filmEnd": 237.16
+      },
+      {
+       "word": "times",
+       "start": 22.36,
+       "end": 22.915,
+       "filmStart": 237.235,
+       "filmEnd": 237.79
+      },
+      {
+       "word": "front",
+       "start": 23.285,
+       "end": 23.485,
+       "filmStart": 238.16,
+       "filmEnd": 238.36
+      },
+      {
+       "word": "to",
+       "start": 23.535,
+       "end": 23.585,
+       "filmStart": 238.41,
+       "filmEnd": 238.46
+      },
+      {
+       "word": "back",
+       "start": 23.66,
+       "end": 24.055,
+       "filmStart": 238.535,
+       "filmEnd": 238.93
+      },
+      {
+       "word": "and",
+       "start": 24.51,
+       "end": 24.585,
+       "filmStart": 239.385,
+       "filmEnd": 239.46
+      },
+      {
+       "word": "you",
+       "start": 24.635,
+       "end": 24.685,
+       "filmStart": 239.51,
+       "filmEnd": 239.56
+      },
+      {
+       "word": "have",
+       "start": 24.735,
+       "end": 24.935,
+       "filmStart": 239.61,
+       "filmEnd": 239.81
+      },
+      {
+       "word": "four",
+       "start": 25.035,
+       "end": 25.235,
+       "filmStart": 239.91,
+       "filmEnd": 240.11
+      },
+      {
+       "word": "hundred",
+       "start": 25.285,
+       "end": 25.635,
+       "filmStart": 240.16,
+       "filmEnd": 240.51
+      },
+      {
+       "word": "hooks",
+       "start": 25.71,
+       "end": 26.135,
+       "filmStart": 240.585,
+       "filmEnd": 241.01
+      },
+      {
+       "word": "and",
+       "start": 26.635,
+       "end": 26.735,
+       "filmStart": 241.51,
+       "filmEnd": 241.61
+      },
+      {
+       "word": "four",
+       "start": 26.835,
+       "end": 27.06,
+       "filmStart": 241.71,
+       "filmEnd": 241.935
+      },
+      {
+       "word": "hundred",
+       "start": 27.11,
+       "end": 27.37,
+       "filmStart": 241.985,
+       "filmEnd": 242.245
+      },
+      {
+       "word": "places",
+       "start": 27.46,
+       "end": 28.01,
+       "filmStart": 242.335,
+       "filmEnd": 242.885
+      },
+      {
+       "word": "where",
+       "start": 28.035,
+       "end": 28.16,
+       "filmStart": 242.91,
+       "filmEnd": 243.035
+      },
+      {
+       "word": "a",
+       "start": 28.185,
+       "end": 28.235,
+       "filmStart": 243.06,
+       "filmEnd": 243.11
+      },
+      {
+       "word": "card",
+       "start": 28.31,
+       "end": 28.675,
+       "filmStart": 243.185,
+       "filmEnd": 243.55
+      },
+      {
+       "word": "can",
+       "start": 28.76,
+       "end": 28.96,
+       "filmStart": 243.635,
+       "filmEnd": 243.835
+      },
+      {
+       "word": "say",
+       "start": 29.035,
+       "end": 29.26,
+       "filmStart": 243.91,
+       "filmEnd": 244.135
+      },
+      {
+       "word": "yes",
+       "start": 29.335,
+       "end": 29.66,
+       "filmStart": 244.21,
+       "filmEnd": 244.535
+      },
+      {
+       "word": "or",
+       "start": 29.735,
+       "end": 29.835,
+       "filmStart": 244.61,
+       "filmEnd": 244.71
+      },
+      {
+       "word": "no",
+       "start": 29.885,
+       "end": 30.26,
+       "filmStart": 244.76,
+       "filmEnd": 245.135
+      }
+     ],
+     "syllablesPerSecond": 3.23,
+     "wpm": 162
+    },
+    {
+     "id": "s06_4",
+     "text": "All of them are read at once, in a single push.",
+     "wav": "audio/narration/s06_4.wav",
+     "start": 31.22,
+     "end": 34.66,
+     "filmStart": 246.095,
+     "filmEnd": 249.535,
+     "wavLead": 0.05,
+     "pauseAfter": 2.1,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "All of them are read at once, in a single push.",
+       "start": 31.22,
+       "end": 34.66,
+       "filmStart": 246.095,
+       "filmEnd": 249.535
+      }
+     ],
+     "words": [
+      {
+       "word": "All",
+       "start": 31.22,
+       "end": 31.59,
+       "filmStart": 246.095,
+       "filmEnd": 246.465
+      },
+      {
+       "word": "of",
+       "start": 31.64,
+       "end": 31.74,
+       "filmStart": 246.515,
+       "filmEnd": 246.615
+      },
+      {
+       "word": "them",
+       "start": 31.79,
+       "end": 31.99,
+       "filmStart": 246.665,
+       "filmEnd": 246.865
+      },
+      {
+       "word": "are",
+       "start": 32.065,
+       "end": 32.165,
+       "filmStart": 246.94,
+       "filmEnd": 247.04
+      },
+      {
+       "word": "read",
+       "start": 32.24,
+       "end": 32.465,
+       "filmStart": 247.115,
+       "filmEnd": 247.34
+      },
+      {
+       "word": "at",
+       "start": 32.515,
+       "end": 32.615,
+       "filmStart": 247.39,
+       "filmEnd": 247.49
+      },
+      {
+       "word": "once",
+       "start": 32.69,
+       "end": 33.16,
+       "filmStart": 247.565,
+       "filmEnd": 248.035
+      },
+      {
+       "word": "in",
+       "start": 33.365,
+       "end": 33.465,
+       "filmStart": 248.24,
+       "filmEnd": 248.34
+      },
+      {
+       "word": "a",
+       "start": 33.515,
+       "end": 33.565,
+       "filmStart": 248.39,
+       "filmEnd": 248.44
+      },
+      {
+       "word": "single",
+       "start": 33.665,
+       "end": 34.07,
+       "filmStart": 248.54,
+       "filmEnd": 248.945
+      },
+      {
+       "word": "push",
+       "start": 34.165,
+       "end": 34.66,
+       "filmStart": 249.04,
+       "filmEnd": 249.535
+      }
+     ],
+     "syllablesPerSecond": 3.49,
+     "wpm": 192
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "name": "The square cylinder",
+   "start": 251.6667,
+   "end": 300.875,
+   "duration": 49.2083,
+   "startFrame": 6040,
+   "frames": 1181,
+   "lines": [
+    {
+     "id": "s07_1",
+     "text": "The cards are pressed by this block. Weavers call it the cylinder, although it is square. Each face is drilled, so a needle that finds a hole has somewhere to go.",
+     "wav": "audio/narration/s07_1.wav",
+     "start": 0.8,
+     "end": 12.895,
+     "filmStart": 252.467,
+     "filmEnd": 264.562,
+     "wavLead": 0.05,
+     "pauseAfter": 0.96,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "The cards are pressed by this block.",
+       "start": 0.8,
+       "end": 3.02,
+       "filmStart": 252.467,
+       "filmEnd": 254.687
+      },
+      {
+       "text": "Weavers call it the cylinder, although it is square.",
+       "start": 3.5,
+       "end": 6.915,
+       "filmStart": 255.167,
+       "filmEnd": 258.582
+      },
+      {
+       "text": "Each face is drilled, so a needle that finds a hole has somewhere to go.",
+       "start": 7.395,
+       "end": 12.895,
+       "filmStart": 259.062,
+       "filmEnd": 264.562
+      }
+     ],
+     "words": [
+      {
+       "word": "The",
+       "start": 0.8,
+       "end": 0.99,
+       "filmStart": 252.467,
+       "filmEnd": 252.657
+      },
+      {
+       "word": "cards",
+       "start": 1.07,
+       "end": 1.495,
+       "filmStart": 252.737,
+       "filmEnd": 253.162
+      },
+      {
+       "word": "are",
+       "start": 1.52,
+       "end": 1.56,
+       "filmStart": 253.187,
+       "filmEnd": 253.227
+      },
+      {
+       "word": "pressed",
+       "start": 1.645,
+       "end": 2.02,
+       "filmStart": 253.312,
+       "filmEnd": 253.687
+      },
+      {
+       "word": "by",
+       "start": 2.095,
+       "end": 2.245,
+       "filmStart": 253.762,
+       "filmEnd": 253.912
+      },
+      {
+       "word": "this",
+       "start": 2.295,
+       "end": 2.505,
+       "filmStart": 253.962,
+       "filmEnd": 254.172
+      },
+      {
+       "word": "block",
+       "start": 2.595,
+       "end": 3.02,
+       "filmStart": 254.262,
+       "filmEnd": 254.687
+      },
+      {
+       "word": "Weavers",
+       "start": 3.5,
+       "end": 4.03,
+       "filmStart": 255.167,
+       "filmEnd": 255.697
+      },
+      {
+       "word": "call",
+       "start": 4.12,
+       "end": 4.42,
+       "filmStart": 255.787,
+       "filmEnd": 256.087
+      },
+      {
+       "word": "it",
+       "start": 4.47,
+       "end": 4.51,
+       "filmStart": 256.137,
+       "filmEnd": 256.177
+      },
+      {
+       "word": "the",
+       "start": 4.595,
+       "end": 4.67,
+       "filmStart": 256.262,
+       "filmEnd": 256.337
+      },
+      {
+       "word": "cylinder",
+       "start": 4.77,
+       "end": 5.405,
+       "filmStart": 256.437,
+       "filmEnd": 257.072
+      },
+      {
+       "word": "although",
+       "start": 5.595,
+       "end": 5.995,
+       "filmStart": 257.262,
+       "filmEnd": 257.662
+      },
+      {
+       "word": "it",
+       "start": 6.045,
+       "end": 6.12,
+       "filmStart": 257.712,
+       "filmEnd": 257.787
+      },
+      {
+       "word": "is",
+       "start": 6.195,
+       "end": 6.295,
+       "filmStart": 257.862,
+       "filmEnd": 257.962
+      },
+      {
+       "word": "square",
+       "start": 6.37,
+       "end": 6.915,
+       "filmStart": 258.037,
+       "filmEnd": 258.582
+      },
+      {
+       "word": "Each",
+       "start": 7.395,
+       "end": 7.805,
+       "filmStart": 259.062,
+       "filmEnd": 259.472
+      },
+      {
+       "word": "face",
+       "start": 7.88,
+       "end": 8.305,
+       "filmStart": 259.547,
+       "filmEnd": 259.972
+      },
+      {
+       "word": "is",
+       "start": 8.38,
+       "end": 8.53,
+       "filmStart": 260.047,
+       "filmEnd": 260.197
+      },
+      {
+       "word": "drilled",
+       "start": 8.63,
+       "end": 9.195,
+       "filmStart": 260.297,
+       "filmEnd": 260.862
+      },
+      {
+       "word": "so",
+       "start": 9.63,
+       "end": 9.805,
+       "filmStart": 261.297,
+       "filmEnd": 261.472
+      },
+      {
+       "word": "a",
+       "start": 9.855,
+       "end": 9.905,
+       "filmStart": 261.522,
+       "filmEnd": 261.572
+      },
+      {
+       "word": "needle",
+       "start": 9.98,
+       "end": 10.405,
+       "filmStart": 261.647,
+       "filmEnd": 262.072
+      },
+      {
+       "word": "that",
+       "start": 10.455,
+       "end": 10.605,
+       "filmStart": 262.122,
+       "filmEnd": 262.272
+      },
+      {
+       "word": "finds",
+       "start": 10.68,
+       "end": 11.005,
+       "filmStart": 262.347,
+       "filmEnd": 262.672
+      },
+      {
+       "word": "a",
+       "start": 11.055,
+       "end": 11.105,
+       "filmStart": 262.722,
+       "filmEnd": 262.772
+      },
+      {
+       "word": "hole",
+       "start": 11.18,
+       "end": 11.555,
+       "filmStart": 262.847,
+       "filmEnd": 263.222
+      },
+      {
+       "word": "has",
+       "start": 11.63,
+       "end": 11.805,
+       "filmStart": 263.297,
+       "filmEnd": 263.472
+      },
+      {
+       "word": "somewhere",
+       "start": 11.88,
+       "end": 12.245,
+       "filmStart": 263.547,
+       "filmEnd": 263.912
+      },
+      {
+       "word": "to",
+       "start": 12.33,
+       "end": 12.405,
+       "filmStart": 263.997,
+       "filmEnd": 264.072
+      },
+      {
+       "word": "go",
+       "start": 12.48,
+       "end": 12.895,
+       "filmStart": 264.147,
+       "filmEnd": 264.562
+      }
+     ],
+     "syllablesPerSecond": 3.32,
+     "wpm": 154
+    },
+    {
+     "id": "s07_2",
+     "text": "Watch it work. The knives rise, carrying the chosen hooks, and a curved iron track swings the block away.",
+     "wav": "audio/narration/s07_2.wav",
+     "start": 13.855,
+     "end": 22.1,
+     "filmStart": 265.522,
+     "filmEnd": 273.767,
+     "wavLead": 0.05,
+     "pauseAfter": 2.2,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Watch it work.",
+       "start": 13.855,
+       "end": 14.865,
+       "filmStart": 265.522,
+       "filmEnd": 266.532
+      },
+      {
+       "text": "The knives rise, carrying the chosen hooks, and a curved iron track swings the block away.",
+       "start": 15.825,
+       "end": 22.1,
+       "filmStart": 267.492,
+       "filmEnd": 273.767
+      }
+     ],
+     "words": [
+      {
+       "word": "Watch",
+       "start": 13.855,
+       "end": 14.275,
+       "filmStart": 265.522,
+       "filmEnd": 265.942
+      },
+      {
+       "word": "it",
+       "start": 14.325,
+       "end": 14.4,
+       "filmStart": 265.992,
+       "filmEnd": 266.067
+      },
+      {
+       "word": "work",
+       "start": 14.475,
+       "end": 14.865,
+       "filmStart": 266.142,
+       "filmEnd": 266.532
+      },
+      {
+       "word": "The",
+       "start": 15.825,
+       "end": 15.955,
+       "filmStart": 267.492,
+       "filmEnd": 267.622
+      },
+      {
+       "word": "knives",
+       "start": 16.03,
+       "end": 16.48,
+       "filmStart": 267.697,
+       "filmEnd": 268.147
+      },
+      {
+       "word": "rise",
+       "start": 16.555,
+       "end": 17.11,
+       "filmStart": 268.222,
+       "filmEnd": 268.777
+      },
+      {
+       "word": "carrying",
+       "start": 17.255,
+       "end": 17.705,
+       "filmStart": 268.922,
+       "filmEnd": 269.372
+      },
+      {
+       "word": "the",
+       "start": 17.73,
+       "end": 17.775,
+       "filmStart": 269.397,
+       "filmEnd": 269.442
+      },
+      {
+       "word": "chosen",
+       "start": 17.855,
+       "end": 18.33,
+       "filmStart": 269.522,
+       "filmEnd": 269.997
+      },
+      {
+       "word": "hooks",
+       "start": 18.405,
+       "end": 18.795,
+       "filmStart": 270.072,
+       "filmEnd": 270.462
+      },
+      {
+       "word": "and",
+       "start": 19.03,
+       "end": 19.105,
+       "filmStart": 270.697,
+       "filmEnd": 270.772
+      },
+      {
+       "word": "a",
+       "start": 19.13,
+       "end": 19.17,
+       "filmStart": 270.797,
+       "filmEnd": 270.837
+      },
+      {
+       "word": "curved",
+       "start": 19.28,
+       "end": 19.705,
+       "filmStart": 270.947,
+       "filmEnd": 271.372
+      },
+      {
+       "word": "iron",
+       "start": 19.78,
+       "end": 20.13,
+       "filmStart": 271.447,
+       "filmEnd": 271.797
+      },
+      {
+       "word": "track",
+       "start": 20.205,
+       "end": 20.63,
+       "filmStart": 271.872,
+       "filmEnd": 272.297
+      },
+      {
+       "word": "swings",
+       "start": 20.73,
+       "end": 21.125,
+       "filmStart": 272.397,
+       "filmEnd": 272.792
+      },
+      {
+       "word": "the",
+       "start": 21.18,
+       "end": 21.23,
+       "filmStart": 272.847,
+       "filmEnd": 272.897
+      },
+      {
+       "word": "block",
+       "start": 21.305,
+       "end": 21.605,
+       "filmStart": 272.972,
+       "filmEnd": 273.272
+      },
+      {
+       "word": "away",
+       "start": 21.655,
+       "end": 22.1,
+       "filmStart": 273.322,
+       "filmEnd": 273.767
+      }
+     ],
+     "syllablesPerSecond": 3.16,
+     "wpm": 146
+    },
+    {
+     "id": "s07_3",
+     "text": "On the way out, a catch grabs its top corner. The block keeps moving, the corner cannot, and so it turns. A quarter turn, and the next card is facing the needles.",
+     "wav": "audio/narration/s07_3.wav",
+     "start": 24.3,
+     "end": 38.495,
+     "filmStart": 275.967,
+     "filmEnd": 290.162,
+     "wavLead": 0.05,
+     "pauseAfter": 1.65,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "On the way out, a catch grabs its top corner.",
+       "start": 24.3,
+       "end": 27.65,
+       "filmStart": 275.967,
+       "filmEnd": 279.317
+      },
+      {
+       "text": "The block keeps moving, the corner cannot, and so it turns.",
+       "start": 28.61,
+       "end": 32.895,
+       "filmStart": 280.277,
+       "filmEnd": 284.562
+      },
+      {
+       "text": "A quarter turn, and the next card is facing the needles.",
+       "start": 34.545,
+       "end": 38.495,
+       "filmStart": 286.212,
+       "filmEnd": 290.162
+      }
+     ],
+     "words": [
+      {
+       "word": "On",
+       "start": 24.3,
+       "end": 24.495,
+       "filmStart": 275.967,
+       "filmEnd": 276.162
+      },
+      {
+       "word": "the",
+       "start": 24.52,
+       "end": 24.57,
+       "filmStart": 276.187,
+       "filmEnd": 276.237
+      },
+      {
+       "word": "way",
+       "start": 24.645,
+       "end": 24.87,
+       "filmStart": 276.312,
+       "filmEnd": 276.537
+      },
+      {
+       "word": "out",
+       "start": 24.945,
+       "end": 25.265,
+       "filmStart": 276.612,
+       "filmEnd": 276.932
+      },
+      {
+       "word": "a",
+       "start": 25.37,
+       "end": 25.41,
+       "filmStart": 277.037,
+       "filmEnd": 277.077
+      },
+      {
+       "word": "catch",
+       "start": 25.545,
+       "end": 25.955,
+       "filmStart": 277.212,
+       "filmEnd": 277.622
+      },
+      {
+       "word": "grabs",
+       "start": 26.07,
+       "end": 26.495,
+       "filmStart": 277.737,
+       "filmEnd": 278.162
+      },
+      {
+       "word": "its",
+       "start": 26.545,
+       "end": 26.715,
+       "filmStart": 278.212,
+       "filmEnd": 278.382
+      },
+      {
+       "word": "top",
+       "start": 26.795,
+       "end": 27.035,
+       "filmStart": 278.462,
+       "filmEnd": 278.702
+      },
+      {
+       "word": "corner",
+       "start": 27.145,
+       "end": 27.65,
+       "filmStart": 278.812,
+       "filmEnd": 279.317
+      },
+      {
+       "word": "The",
+       "start": 28.61,
+       "end": 28.74,
+       "filmStart": 280.277,
+       "filmEnd": 280.407
+      },
+      {
+       "word": "block",
+       "start": 28.815,
+       "end": 29.15,
+       "filmStart": 280.482,
+       "filmEnd": 280.817
+      },
+      {
+       "word": "keeps",
+       "start": 29.24,
+       "end": 29.59,
+       "filmStart": 280.907,
+       "filmEnd": 281.257
+      },
+      {
+       "word": "moving",
+       "start": 29.69,
+       "end": 30.28,
+       "filmStart": 281.357,
+       "filmEnd": 281.947
+      },
+      {
+       "word": "the",
+       "start": 30.44,
+       "end": 30.505,
+       "filmStart": 282.107,
+       "filmEnd": 282.172
+      },
+      {
+       "word": "corner",
+       "start": 30.59,
+       "end": 30.965,
+       "filmStart": 282.257,
+       "filmEnd": 282.632
+      },
+      {
+       "word": "cannot",
+       "start": 31.065,
+       "end": 31.605,
+       "filmStart": 282.732,
+       "filmEnd": 283.272
+      },
+      {
+       "word": "and",
+       "start": 31.715,
+       "end": 31.815,
+       "filmStart": 283.382,
+       "filmEnd": 283.482
+      },
+      {
+       "word": "so",
+       "start": 31.89,
+       "end": 32.09,
+       "filmStart": 283.557,
+       "filmEnd": 283.757
+      },
+      {
+       "word": "it",
+       "start": 32.14,
+       "end": 32.18,
+       "filmStart": 283.807,
+       "filmEnd": 283.847
+      },
+      {
+       "word": "turns",
+       "start": 32.29,
+       "end": 32.895,
+       "filmStart": 283.957,
+       "filmEnd": 284.562
+      },
+      {
+       "word": "A",
+       "start": 34.545,
+       "end": 34.67,
+       "filmStart": 286.212,
+       "filmEnd": 286.337
+      },
+      {
+       "word": "quarter",
+       "start": 34.76,
+       "end": 35.175,
+       "filmStart": 286.427,
+       "filmEnd": 286.842
+      },
+      {
+       "word": "turn",
+       "start": 35.285,
+       "end": 35.835,
+       "filmStart": 286.952,
+       "filmEnd": 287.502
+      },
+      {
+       "word": "and",
+       "start": 35.935,
+       "end": 36.01,
+       "filmStart": 287.602,
+       "filmEnd": 287.677
+      },
+      {
+       "word": "the",
+       "start": 36.035,
+       "end": 36.085,
+       "filmStart": 287.702,
+       "filmEnd": 287.752
+      },
+      {
+       "word": "next",
+       "start": 36.16,
+       "end": 36.525,
+       "filmStart": 287.827,
+       "filmEnd": 288.192
+      },
+      {
+       "word": "card",
+       "start": 36.61,
+       "end": 36.96,
+       "filmStart": 288.277,
+       "filmEnd": 288.627
+      },
+      {
+       "word": "is",
+       "start": 37.01,
+       "end": 37.16,
+       "filmStart": 288.677,
+       "filmEnd": 288.827
+      },
+      {
+       "word": "facing",
+       "start": 37.235,
+       "end": 37.71,
+       "filmStart": 288.902,
+       "filmEnd": 289.377
+      },
+      {
+       "word": "the",
+       "start": 37.76,
+       "end": 37.81,
+       "filmStart": 289.427,
+       "filmEnd": 289.477
+      },
+      {
+       "word": "needles",
+       "start": 37.885,
+       "end": 38.495,
+       "filmStart": 289.552,
+       "filmEnd": 290.162
+      }
+     ],
+     "syllablesPerSecond": 3.37,
+     "wpm": 153
+    },
+    {
+     "id": "s07_4",
+     "text": "The pedal comes up. The knives fall, the block swings back in, and the next card is read.",
+     "wav": "audio/narration/s07_4.wav",
+     "start": 40.145,
+     "end": 47.09,
+     "filmStart": 291.812,
+     "filmEnd": 298.757,
+     "wavLead": 0.05,
+     "pauseAfter": 2.1,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "The pedal comes up.",
+       "start": 40.145,
+       "end": 41.415,
+       "filmStart": 291.812,
+       "filmEnd": 293.082
+      },
+      {
+       "text": "The knives fall, the block swings back in, and the next card is read.",
+       "start": 42.375,
+       "end": 47.09,
+       "filmStart": 294.042,
+       "filmEnd": 298.757
+      }
+     ],
+     "words": [
+      {
+       "word": "The",
+       "start": 40.145,
+       "end": 40.3,
+       "filmStart": 291.812,
+       "filmEnd": 291.967
+      },
+      {
+       "word": "pedal",
+       "start": 40.375,
+       "end": 40.735,
+       "filmStart": 292.042,
+       "filmEnd": 292.402
+      },
+      {
+       "word": "comes",
+       "start": 40.825,
+       "end": 41.125,
+       "filmStart": 292.492,
+       "filmEnd": 292.792
+      },
+      {
+       "word": "up",
+       "start": 41.175,
+       "end": 41.4,
+       "filmStart": 292.842,
+       "filmEnd": 293.067
+      },
+      {
+       "word": "The",
+       "start": 42.375,
+       "end": 42.505,
+       "filmStart": 294.042,
+       "filmEnd": 294.172
+      },
+      {
+       "word": "knives",
+       "start": 42.58,
+       "end": 43.055,
+       "filmStart": 294.247,
+       "filmEnd": 294.722
+      },
+      {
+       "word": "fall",
+       "start": 43.13,
+       "end": 43.54,
+       "filmStart": 294.797,
+       "filmEnd": 295.207
+      },
+      {
+       "word": "the",
+       "start": 43.705,
+       "end": 43.755,
+       "filmStart": 295.372,
+       "filmEnd": 295.422
+      },
+      {
+       "word": "block",
+       "start": 43.83,
+       "end": 44.155,
+       "filmStart": 295.497,
+       "filmEnd": 295.822
+      },
+      {
+       "word": "swings",
+       "start": 44.23,
+       "end": 44.64,
+       "filmStart": 295.897,
+       "filmEnd": 296.307
+      },
+      {
+       "word": "back",
+       "start": 44.73,
+       "end": 45.03,
+       "filmStart": 296.397,
+       "filmEnd": 296.697
+      },
+      {
+       "word": "in",
+       "start": 45.08,
+       "end": 45.38,
+       "filmStart": 296.747,
+       "filmEnd": 297.047
+      },
+      {
+       "word": "and",
+       "start": 45.48,
+       "end": 45.555,
+       "filmStart": 297.147,
+       "filmEnd": 297.222
+      },
+      {
+       "word": "the",
+       "start": 45.58,
+       "end": 45.63,
+       "filmStart": 297.247,
+       "filmEnd": 297.297
+      },
+      {
+       "word": "next",
+       "start": 45.68,
+       "end": 46.005,
+       "filmStart": 297.347,
+       "filmEnd": 297.672
+      },
+      {
+       "word": "card",
+       "start": 46.08,
+       "end": 46.43,
+       "filmStart": 297.747,
+       "filmEnd": 298.097
+      },
+      {
+       "word": "is",
+       "start": 46.48,
+       "end": 46.63,
+       "filmStart": 298.147,
+       "filmEnd": 298.297
+      },
+      {
+       "word": "read",
+       "start": 46.705,
+       "end": 47.08,
+       "filmStart": 298.372,
+       "filmEnd": 298.747
+      }
+     ],
+     "syllablesPerSecond": 3.17,
+     "wpm": 167
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "name": "One pick, slowly",
+   "start": 300.875,
+   "end": 342.9167,
+   "duration": 42.0417,
+   "startFrame": 7221,
+   "frames": 1009,
+   "lines": [
+    {
+     "id": "s08_1",
+     "text": "Now put the whole loom together, and take one pick slowly.",
+     "wav": "audio/narration/s08_1.wav",
+     "start": 1.28,
+     "end": 5.63,
+     "filmStart": 302.155,
+     "filmEnd": 306.505,
+     "wavLead": 0.05,
+     "pauseAfter": 1.25,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Now put the whole loom together, and take one pick slowly.",
+       "start": 1.28,
+       "end": 5.63,
+       "filmStart": 302.155,
+       "filmEnd": 306.505
+      }
+     ],
+     "words": [
+      {
+       "word": "Now",
+       "start": 1.28,
+       "end": 1.64,
+       "filmStart": 302.155,
+       "filmEnd": 302.515
+      },
+      {
+       "word": "put",
+       "start": 1.725,
+       "end": 1.855,
+       "filmStart": 302.6,
+       "filmEnd": 302.73
+      },
+      {
+       "word": "the",
+       "start": 1.95,
+       "end": 2.025,
+       "filmStart": 302.825,
+       "filmEnd": 302.9
+      },
+      {
+       "word": "whole",
+       "start": 2.1,
+       "end": 2.4,
+       "filmStart": 302.975,
+       "filmEnd": 303.275
+      },
+      {
+       "word": "loom",
+       "start": 2.475,
+       "end": 2.725,
+       "filmStart": 303.35,
+       "filmEnd": 303.6
+      },
+      {
+       "word": "together",
+       "start": 2.8,
+       "end": 3.32,
+       "filmStart": 303.675,
+       "filmEnd": 304.195
+      },
+      {
+       "word": "and",
+       "start": 3.8,
+       "end": 3.9,
+       "filmStart": 304.675,
+       "filmEnd": 304.775
+      },
+      {
+       "word": "take",
+       "start": 3.975,
+       "end": 4.25,
+       "filmStart": 304.85,
+       "filmEnd": 305.125
+      },
+      {
+       "word": "one",
+       "start": 4.3,
+       "end": 4.575,
+       "filmStart": 305.175,
+       "filmEnd": 305.45
+      },
+      {
+       "word": "pick",
+       "start": 4.65,
+       "end": 4.9,
+       "filmStart": 305.525,
+       "filmEnd": 305.775
+      },
+      {
+       "word": "slowly",
+       "start": 4.975,
+       "end": 5.595,
+       "filmStart": 305.85,
+       "filmEnd": 306.47
+      }
+     ],
+     "syllablesPerSecond": 3.22,
+     "wpm": 152
+    },
+    {
+     "id": "s08_2",
+     "text": "The card has already been read. The choice is made before the foot moves.",
+     "wav": "audio/narration/s08_2.wav",
+     "start": 6.88,
+     "end": 12.255,
+     "filmStart": 307.755,
+     "filmEnd": 313.13,
+     "wavLead": 0.05,
+     "pauseAfter": 1.35,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "The card has already been read.",
+       "start": 6.88,
+       "end": 9.045,
+       "filmStart": 307.755,
+       "filmEnd": 309.92
+      },
+      {
+       "text": "The choice is made before the foot moves.",
+       "start": 9.525,
+       "end": 12.255,
+       "filmStart": 310.4,
+       "filmEnd": 313.13
+      }
+     ],
+     "words": [
+      {
+       "word": "The",
+       "start": 6.88,
+       "end": 7.075,
+       "filmStart": 307.755,
+       "filmEnd": 307.95
+      },
+      {
+       "word": "card",
+       "start": 7.175,
+       "end": 7.6,
+       "filmStart": 308.05,
+       "filmEnd": 308.475
+      },
+      {
+       "word": "has",
+       "start": 7.65,
+       "end": 7.825,
+       "filmStart": 308.525,
+       "filmEnd": 308.7
+      },
+      {
+       "word": "already",
+       "start": 7.9,
+       "end": 8.3,
+       "filmStart": 308.775,
+       "filmEnd": 309.175
+      },
+      {
+       "word": "been",
+       "start": 8.375,
+       "end": 8.6,
+       "filmStart": 309.25,
+       "filmEnd": 309.475
+      },
+      {
+       "word": "read",
+       "start": 8.675,
+       "end": 9.04,
+       "filmStart": 309.55,
+       "filmEnd": 309.915
+      },
+      {
+       "word": "The",
+       "start": 9.525,
+       "end": 9.64,
+       "filmStart": 310.4,
+       "filmEnd": 310.515
+      },
+      {
+       "word": "choice",
+       "start": 9.74,
+       "end": 10.115,
+       "filmStart": 310.615,
+       "filmEnd": 310.99
+      },
+      {
+       "word": "is",
+       "start": 10.19,
+       "end": 10.34,
+       "filmStart": 311.065,
+       "filmEnd": 311.215
+      },
+      {
+       "word": "made",
+       "start": 10.44,
+       "end": 10.825,
+       "filmStart": 311.315,
+       "filmEnd": 311.7
+      },
+      {
+       "word": "before",
+       "start": 10.89,
+       "end": 11.19,
+       "filmStart": 311.765,
+       "filmEnd": 312.065
+      },
+      {
+       "word": "the",
+       "start": 11.24,
+       "end": 11.315,
+       "filmStart": 312.115,
+       "filmEnd": 312.19
+      },
+      {
+       "word": "foot",
+       "start": 11.415,
+       "end": 11.665,
+       "filmStart": 312.29,
+       "filmEnd": 312.54
+      },
+      {
+       "word": "moves",
+       "start": 11.74,
+       "end": 12.255,
+       "filmStart": 312.615,
+       "filmEnd": 313.13
+      }
+     ],
+     "syllablesPerSecond": 3.47,
+     "wpm": 156
+    },
+    {
+     "id": "s08_3",
+     "text": "Foot down. The chosen hooks rise. Up here, the next card turns into place. Down there, the shed opens.",
+     "wav": "audio/narration/s08_3.wav",
+     "start": 13.605,
+     "end": 24.01,
+     "filmStart": 314.48,
+     "filmEnd": 324.885,
+     "wavLead": 0.05,
+     "pauseAfter": 1.45,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Foot down.",
+       "start": 13.605,
+       "end": 14.505,
+       "filmStart": 314.48,
+       "filmEnd": 315.38
+      },
+      {
+       "text": "The chosen hooks rise.",
+       "start": 15.545,
+       "end": 17.14,
+       "filmStart": 316.42,
+       "filmEnd": 318.015
+      },
+      {
+       "text": "Up here, the next card turns into place.",
+       "start": 18.69,
+       "end": 21.195,
+       "filmStart": 319.565,
+       "filmEnd": 322.07
+      },
+      {
+       "text": "Down there, the shed opens.",
+       "start": 22.235,
+       "end": 24.01,
+       "filmStart": 323.11,
+       "filmEnd": 324.885
+      }
+     ],
+     "words": [
+      {
+       "word": "Foot",
+       "start": 13.605,
+       "end": 13.9,
+       "filmStart": 314.48,
+       "filmEnd": 314.775
+      },
+      {
+       "word": "down",
+       "start": 14.05,
+       "end": 14.475,
+       "filmStart": 314.925,
+       "filmEnd": 315.35
+      },
+      {
+       "word": "The",
+       "start": 15.545,
+       "end": 15.66,
+       "filmStart": 316.42,
+       "filmEnd": 316.535
+      },
+      {
+       "word": "chosen",
+       "start": 15.735,
+       "end": 16.185,
+       "filmStart": 316.61,
+       "filmEnd": 317.06
+      },
+      {
+       "word": "hooks",
+       "start": 16.26,
+       "end": 16.56,
+       "filmStart": 317.135,
+       "filmEnd": 317.435
+      },
+      {
+       "word": "rise",
+       "start": 16.635,
+       "end": 17.14,
+       "filmStart": 317.51,
+       "filmEnd": 318.015
+      },
+      {
+       "word": "Up",
+       "start": 18.69,
+       "end": 18.935,
+       "filmStart": 319.565,
+       "filmEnd": 319.81
+      },
+      {
+       "word": "here",
+       "start": 18.985,
+       "end": 19.21,
+       "filmStart": 319.86,
+       "filmEnd": 320.085
+      },
+      {
+       "word": "the",
+       "start": 19.26,
+       "end": 19.31,
+       "filmStart": 320.135,
+       "filmEnd": 320.185
+      },
+      {
+       "word": "next",
+       "start": 19.36,
+       "end": 19.66,
+       "filmStart": 320.235,
+       "filmEnd": 320.535
+      },
+      {
+       "word": "card",
+       "start": 19.71,
+       "end": 19.965,
+       "filmStart": 320.585,
+       "filmEnd": 320.84
+      },
+      {
+       "word": "turns",
+       "start": 20.06,
+       "end": 20.435,
+       "filmStart": 320.935,
+       "filmEnd": 321.31
+      },
+      {
+       "word": "into",
+       "start": 20.46,
+       "end": 20.62,
+       "filmStart": 321.335,
+       "filmEnd": 321.495
+      },
+      {
+       "word": "place",
+       "start": 20.71,
+       "end": 21.195,
+       "filmStart": 321.585,
+       "filmEnd": 322.07
+      },
+      {
+       "word": "Down",
+       "start": 22.235,
+       "end": 22.69,
+       "filmStart": 323.11,
+       "filmEnd": 323.565
+      },
+      {
+       "word": "there",
+       "start": 22.74,
+       "end": 22.94,
+       "filmStart": 323.615,
+       "filmEnd": 323.815
+      },
+      {
+       "word": "the",
+       "start": 22.99,
+       "end": 23.04,
+       "filmStart": 323.865,
+       "filmEnd": 323.915
+      },
+      {
+       "word": "shed",
+       "start": 23.14,
+       "end": 23.365,
+       "filmStart": 324.015,
+       "filmEnd": 324.24
+      },
+      {
+       "word": "opens",
+       "start": 23.415,
+       "end": 24.01,
+       "filmStart": 324.29,
+       "filmEnd": 324.885
+      }
+     ],
+     "syllablesPerSecond": 3.25,
+     "wpm": 138
+    },
+    {
+     "id": "s08_4",
+     "text": "The shuttle crosses.",
+     "wav": "audio/narration/s08_4.wav",
+     "start": 25.46,
+     "end": 26.7,
+     "filmStart": 326.335,
+     "filmEnd": 327.575,
+     "wavLead": 0.05,
+     "pauseAfter": 2.4,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "The shuttle crosses.",
+       "start": 25.46,
+       "end": 26.7,
+       "filmStart": 326.335,
+       "filmEnd": 327.575
+      }
+     ],
+     "words": [
+      {
+       "word": "The",
+       "start": 25.46,
+       "end": 25.65,
+       "filmStart": 326.335,
+       "filmEnd": 326.525
+      },
+      {
+       "word": "shuttle",
+       "start": 25.75,
+       "end": 26.05,
+       "filmStart": 326.625,
+       "filmEnd": 326.925
+      },
+      {
+       "word": "crosses",
+       "start": 26.1,
+       "end": 26.7,
+       "filmStart": 326.975,
+       "filmEnd": 327.575
+      }
+     ],
+     "syllablesPerSecond": 4.03,
+     "wpm": 145
+    },
+    {
+     "id": "s08_5",
+     "text": "Foot up. The weights pull the threads back down. The reed beats.",
+     "wav": "audio/narration/s08_5.wav",
+     "start": 29.1,
+     "end": 35.1,
+     "filmStart": 329.975,
+     "filmEnd": 335.975,
+     "wavLead": 0.05,
+     "pauseAfter": 1.45,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Foot up.",
+       "start": 29.1,
+       "end": 29.685,
+       "filmStart": 329.975,
+       "filmEnd": 330.56
+      },
+      {
+       "text": "The weights pull the threads back down.",
+       "start": 30.565,
+       "end": 32.76,
+       "filmStart": 331.44,
+       "filmEnd": 333.635
+      },
+      {
+       "text": "The reed beats.",
+       "start": 34.11,
+       "end": 35.1,
+       "filmStart": 334.985,
+       "filmEnd": 335.975
+      }
+     ],
+     "words": [
+      {
+       "word": "Foot",
+       "start": 29.1,
+       "end": 29.395,
+       "filmStart": 329.975,
+       "filmEnd": 330.27
+      },
+      {
+       "word": "up",
+       "start": 29.445,
+       "end": 29.67,
+       "filmStart": 330.32,
+       "filmEnd": 330.545
+      },
+      {
+       "word": "The",
+       "start": 30.565,
+       "end": 30.675,
+       "filmStart": 331.44,
+       "filmEnd": 331.55
+      },
+      {
+       "word": "weights",
+       "start": 30.75,
+       "end": 31.115,
+       "filmStart": 331.625,
+       "filmEnd": 331.99
+      },
+      {
+       "word": "pull",
+       "start": 31.2,
+       "end": 31.375,
+       "filmStart": 332.075,
+       "filmEnd": 332.25
+      },
+      {
+       "word": "the",
+       "start": 31.4,
+       "end": 31.45,
+       "filmStart": 332.275,
+       "filmEnd": 332.325
+      },
+      {
+       "word": "threads",
+       "start": 31.525,
+       "end": 31.915,
+       "filmStart": 332.4,
+       "filmEnd": 332.79
+      },
+      {
+       "word": "back",
+       "start": 31.975,
+       "end": 32.23,
+       "filmStart": 332.85,
+       "filmEnd": 333.105
+      },
+      {
+       "word": "down",
+       "start": 32.325,
+       "end": 32.76,
+       "filmStart": 333.2,
+       "filmEnd": 333.635
+      },
+      {
+       "word": "The",
+       "start": 34.11,
+       "end": 34.22,
+       "filmStart": 334.985,
+       "filmEnd": 335.095
+      },
+      {
+       "word": "reed",
+       "start": 34.295,
+       "end": 34.57,
+       "filmStart": 335.17,
+       "filmEnd": 335.445
+      },
+      {
+       "word": "beats",
+       "start": 34.645,
+       "end": 35.1,
+       "filmStart": 335.52,
+       "filmEnd": 335.975
+      }
+     ],
+     "syllablesPerSecond": 3.18,
+     "wpm": 151
+    },
+    {
+     "id": "s08_6",
+     "text": "And the next card is already against the needles.",
+     "wav": "audio/narration/s08_6.wav",
+     "start": 36.55,
+     "end": 39.94,
+     "filmStart": 337.425,
+     "filmEnd": 340.815,
+     "wavLead": 0.05,
+     "pauseAfter": 2.1,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "And the next card is already against the needles.",
+       "start": 36.55,
+       "end": 39.94,
+       "filmStart": 337.425,
+       "filmEnd": 340.815
+      }
+     ],
+     "words": [
+      {
+       "word": "And",
+       "start": 36.55,
+       "end": 36.77,
+       "filmStart": 337.425,
+       "filmEnd": 337.645
+      },
+      {
+       "word": "the",
+       "start": 36.795,
+       "end": 36.845,
+       "filmStart": 337.67,
+       "filmEnd": 337.72
+      },
+      {
+       "word": "next",
+       "start": 36.92,
+       "end": 37.31,
+       "filmStart": 337.795,
+       "filmEnd": 338.185
+      },
+      {
+       "word": "card",
+       "start": 37.395,
+       "end": 37.815,
+       "filmStart": 338.27,
+       "filmEnd": 338.69
+      },
+      {
+       "word": "is",
+       "start": 37.945,
+       "end": 38.07,
+       "filmStart": 338.82,
+       "filmEnd": 338.945
+      },
+      {
+       "word": "already",
+       "start": 38.145,
+       "end": 38.595,
+       "filmStart": 339.02,
+       "filmEnd": 339.47
+      },
+      {
+       "word": "against",
+       "start": 38.67,
+       "end": 39.095,
+       "filmStart": 339.545,
+       "filmEnd": 339.97
+      },
+      {
+       "word": "the",
+       "start": 39.17,
+       "end": 39.22,
+       "filmStart": 340.045,
+       "filmEnd": 340.095
+      },
+      {
+       "word": "needles",
+       "start": 39.295,
+       "end": 39.94,
+       "filmStart": 340.17,
+       "filmEnd": 340.815
+      }
+     ],
+     "syllablesPerSecond": 3.83,
+     "wpm": 159
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "name": "One hook, three threads",
+   "start": 342.9167,
+   "end": 359.375,
+   "duration": 16.4583,
+   "startFrame": 8230,
+   "frames": 395,
+   "lines": [
+    {
+     "id": "s09_1",
+     "text": "There are four hundred hooks, but twelve hundred threads. So each hook pulls three cords, to three threads, spaced across the cloth.",
+     "wav": "audio/narration/s09_1.wav",
+     "start": 0.72,
+     "end": 8.44,
+     "filmStart": 343.637,
+     "filmEnd": 351.357,
+     "wavLead": 0.05,
+     "pauseAfter": 1.04,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "There are four hundred hooks, but twelve hundred threads.",
+       "start": 0.72,
+       "end": 3.42,
+       "filmStart": 343.637,
+       "filmEnd": 346.337
+      },
+      {
+       "text": "So each hook pulls three cords, to three threads, spaced across the cloth.",
+       "start": 3.9,
+       "end": 8.44,
+       "filmStart": 346.817,
+       "filmEnd": 351.357
+      }
+     ],
+     "words": [
+      {
+       "word": "There",
+       "start": 0.72,
+       "end": 0.935,
+       "filmStart": 343.637,
+       "filmEnd": 343.852
+      },
+      {
+       "word": "are",
+       "start": 0.96,
+       "end": 1.01,
+       "filmStart": 343.877,
+       "filmEnd": 343.927
+      },
+      {
+       "word": "four",
+       "start": 1.11,
+       "end": 1.31,
+       "filmStart": 344.027,
+       "filmEnd": 344.227
+      },
+      {
+       "word": "hundred",
+       "start": 1.36,
+       "end": 1.685,
+       "filmStart": 344.277,
+       "filmEnd": 344.602
+      },
+      {
+       "word": "hooks",
+       "start": 1.735,
+       "end": 2.085,
+       "filmStart": 344.652,
+       "filmEnd": 345.002
+      },
+      {
+       "word": "but",
+       "start": 2.16,
+       "end": 2.285,
+       "filmStart": 345.077,
+       "filmEnd": 345.202
+      },
+      {
+       "word": "twelve",
+       "start": 2.335,
+       "end": 2.585,
+       "filmStart": 345.252,
+       "filmEnd": 345.502
+      },
+      {
+       "word": "hundred",
+       "start": 2.61,
+       "end": 2.87,
+       "filmStart": 345.527,
+       "filmEnd": 345.787
+      },
+      {
+       "word": "threads",
+       "start": 2.96,
+       "end": 3.42,
+       "filmStart": 345.877,
+       "filmEnd": 346.337
+      },
+      {
+       "word": "So",
+       "start": 3.9,
+       "end": 4.195,
+       "filmStart": 346.817,
+       "filmEnd": 347.112
+      },
+      {
+       "word": "each",
+       "start": 4.27,
+       "end": 4.495,
+       "filmStart": 347.187,
+       "filmEnd": 347.412
+      },
+      {
+       "word": "hook",
+       "start": 4.545,
+       "end": 4.73,
+       "filmStart": 347.462,
+       "filmEnd": 347.647
+      },
+      {
+       "word": "pulls",
+       "start": 4.795,
+       "end": 5.12,
+       "filmStart": 347.712,
+       "filmEnd": 348.037
+      },
+      {
+       "word": "three",
+       "start": 5.195,
+       "end": 5.395,
+       "filmStart": 348.112,
+       "filmEnd": 348.312
+      },
+      {
+       "word": "cords",
+       "start": 5.47,
+       "end": 5.97,
+       "filmStart": 348.387,
+       "filmEnd": 348.887
+      },
+      {
+       "word": "to",
+       "start": 6.045,
+       "end": 6.12,
+       "filmStart": 348.962,
+       "filmEnd": 349.037
+      },
+      {
+       "word": "three",
+       "start": 6.195,
+       "end": 6.395,
+       "filmStart": 349.112,
+       "filmEnd": 349.312
+      },
+      {
+       "word": "threads",
+       "start": 6.47,
+       "end": 6.895,
+       "filmStart": 349.387,
+       "filmEnd": 349.812
+      },
+      {
+       "word": "spaced",
+       "start": 7.195,
+       "end": 7.595,
+       "filmStart": 350.112,
+       "filmEnd": 350.512
+      },
+      {
+       "word": "across",
+       "start": 7.62,
+       "end": 7.895,
+       "filmStart": 350.537,
+       "filmEnd": 350.812
+      },
+      {
+       "word": "the",
+       "start": 7.945,
+       "end": 7.985,
+       "filmStart": 350.862,
+       "filmEnd": 350.902
+      },
+      {
+       "word": "cloth",
+       "start": 8.045,
+       "end": 8.425,
+       "filmStart": 350.962,
+       "filmEnd": 351.342
+      }
+     ],
+     "syllablesPerSecond": 3.45,
+     "wpm": 171
+    },
+    {
+     "id": "s09_2",
+     "text": "One choice, made three times. That is why the pattern repeats from side to side.",
+     "wav": "audio/narration/s09_2.wav",
+     "start": 9.48,
+     "end": 14.955,
+     "filmStart": 352.397,
+     "filmEnd": 357.872,
+     "wavLead": 0.05,
+     "pauseAfter": 1.5,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "One choice, made three times.",
+       "start": 9.48,
+       "end": 11.565,
+       "filmStart": 352.397,
+       "filmEnd": 354.482
+      },
+      {
+       "text": "That is why the pattern repeats from side to side.",
+       "start": 12.125,
+       "end": 14.955,
+       "filmStart": 355.042,
+       "filmEnd": 357.872
+      }
+     ],
+     "words": [
+      {
+       "word": "One",
+       "start": 9.48,
+       "end": 9.85,
+       "filmStart": 352.397,
+       "filmEnd": 352.767
+      },
+      {
+       "word": "choice",
+       "start": 9.95,
+       "end": 10.42,
+       "filmStart": 352.867,
+       "filmEnd": 353.337
+      },
+      {
+       "word": "made",
+       "start": 10.5,
+       "end": 10.68,
+       "filmStart": 353.417,
+       "filmEnd": 353.597
+      },
+      {
+       "word": "three",
+       "start": 10.8,
+       "end": 10.975,
+       "filmStart": 353.717,
+       "filmEnd": 353.892
+      },
+      {
+       "word": "times",
+       "start": 11.025,
+       "end": 11.565,
+       "filmStart": 353.942,
+       "filmEnd": 354.482
+      },
+      {
+       "word": "That",
+       "start": 12.125,
+       "end": 12.395,
+       "filmStart": 355.042,
+       "filmEnd": 355.312
+      },
+      {
+       "word": "is",
+       "start": 12.445,
+       "end": 12.545,
+       "filmStart": 355.362,
+       "filmEnd": 355.462
+      },
+      {
+       "word": "why",
+       "start": 12.595,
+       "end": 12.745,
+       "filmStart": 355.512,
+       "filmEnd": 355.662
+      },
+      {
+       "word": "the",
+       "start": 12.77,
+       "end": 12.82,
+       "filmStart": 355.687,
+       "filmEnd": 355.737
+      },
+      {
+       "word": "pattern",
+       "start": 12.87,
+       "end": 13.195,
+       "filmStart": 355.787,
+       "filmEnd": 356.112
+      },
+      {
+       "word": "repeats",
+       "start": 13.245,
+       "end": 13.645,
+       "filmStart": 356.162,
+       "filmEnd": 356.562
+      },
+      {
+       "word": "from",
+       "start": 13.695,
+       "end": 13.845,
+       "filmStart": 356.612,
+       "filmEnd": 356.762
+      },
+      {
+       "word": "side",
+       "start": 13.945,
+       "end": 14.345,
+       "filmStart": 356.862,
+       "filmEnd": 357.262
+      },
+      {
+       "word": "to",
+       "start": 14.395,
+       "end": 14.47,
+       "filmStart": 357.312,
+       "filmEnd": 357.387
+      },
+      {
+       "word": "side",
+       "start": 14.545,
+       "end": 14.945,
+       "filmStart": 357.462,
+       "filmEnd": 357.862
+      }
+     ],
+     "syllablesPerSecond": 3.46,
+     "wpm": 166
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "name": "From picture to card",
+   "start": 359.375,
+   "end": 415.4167,
+   "duration": 56.0417,
+   "startFrame": 8625,
+   "frames": 1345,
+   "lines": [
+    {
+     "id": "s10_1",
+     "text": "Where do the holes come from? From a drawing.",
+     "wav": "audio/narration/s10_1.wav",
+     "start": 0.72,
+     "end": 4.28,
+     "filmStart": 360.095,
+     "filmEnd": 363.655,
+     "wavLead": 0.05,
+     "pauseAfter": 0.8,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Where do the holes come from?",
+       "start": 0.72,
+       "end": 2.555,
+       "filmStart": 360.095,
+       "filmEnd": 361.93
+      },
+      {
+       "text": "From a drawing.",
+       "start": 3.195,
+       "end": 4.28,
+       "filmStart": 362.57,
+       "filmEnd": 363.655
+      }
+     ],
+     "words": [
+      {
+       "word": "Where",
+       "start": 0.72,
+       "end": 1.015,
+       "filmStart": 360.095,
+       "filmEnd": 360.39
+      },
+      {
+       "word": "do",
+       "start": 1.04,
+       "end": 1.14,
+       "filmStart": 360.415,
+       "filmEnd": 360.515
+      },
+      {
+       "word": "the",
+       "start": 1.165,
+       "end": 1.215,
+       "filmStart": 360.54,
+       "filmEnd": 360.59
+      },
+      {
+       "word": "holes",
+       "start": 1.29,
+       "end": 1.71,
+       "filmStart": 360.665,
+       "filmEnd": 361.085
+      },
+      {
+       "word": "come",
+       "start": 1.79,
+       "end": 2.04,
+       "filmStart": 361.165,
+       "filmEnd": 361.415
+      },
+      {
+       "word": "from",
+       "start": 2.115,
+       "end": 2.555,
+       "filmStart": 361.49,
+       "filmEnd": 361.93
+      },
+      {
+       "word": "From",
+       "start": 3.195,
+       "end": 3.415,
+       "filmStart": 362.57,
+       "filmEnd": 362.79
+      },
+      {
+       "word": "a",
+       "start": 3.465,
+       "end": 3.515,
+       "filmStart": 362.84,
+       "filmEnd": 362.89
+      },
+      {
+       "word": "drawing",
+       "start": 3.59,
+       "end": 4.21,
+       "filmStart": 362.965,
+       "filmEnd": 363.585
+      }
+     ],
+     "syllablesPerSecond": 3.42,
+     "wpm": 158
+    },
+    {
+     "id": "s10_2",
+     "text": "The design is painted on squared paper. Each column is a hook. Each line is one pick, and so, one card.",
+     "wav": "audio/narration/s10_2.wav",
+     "start": 5.08,
+     "end": 13.7,
+     "filmStart": 364.455,
+     "filmEnd": 373.075,
+     "wavLead": 0.05,
+     "pauseAfter": 0.8,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "The design is painted on squared paper.",
+       "start": 5.08,
+       "end": 7.845,
+       "filmStart": 364.455,
+       "filmEnd": 367.22
+      },
+      {
+       "text": "Each column is a hook.",
+       "start": 8.325,
+       "end": 9.82,
+       "filmStart": 367.7,
+       "filmEnd": 369.195
+      },
+      {
+       "text": "Each line is one pick, and so, one card.",
+       "start": 10.3,
+       "end": 13.7,
+       "filmStart": 369.675,
+       "filmEnd": 373.075
+      }
+     ],
+     "words": [
+      {
+       "word": "The",
+       "start": 5.08,
+       "end": 5.25,
+       "filmStart": 364.455,
+       "filmEnd": 364.625
+      },
+      {
+       "word": "design",
+       "start": 5.325,
+       "end": 5.85,
+       "filmStart": 364.7,
+       "filmEnd": 365.225
+      },
+      {
+       "word": "is",
+       "start": 5.9,
+       "end": 6.005,
+       "filmStart": 365.275,
+       "filmEnd": 365.38
+      },
+      {
+       "word": "painted",
+       "start": 6.1,
+       "end": 6.625,
+       "filmStart": 365.475,
+       "filmEnd": 366.0
+      },
+      {
+       "word": "on",
+       "start": 6.675,
+       "end": 6.8,
+       "filmStart": 366.05,
+       "filmEnd": 366.175
+      },
+      {
+       "word": "squared",
+       "start": 6.875,
+       "end": 7.26,
+       "filmStart": 366.25,
+       "filmEnd": 366.635
+      },
+      {
+       "word": "paper",
+       "start": 7.35,
+       "end": 7.845,
+       "filmStart": 366.725,
+       "filmEnd": 367.22
+      },
+      {
+       "word": "Each",
+       "start": 8.325,
+       "end": 8.645,
+       "filmStart": 367.7,
+       "filmEnd": 368.02
+      },
+      {
+       "word": "column",
+       "start": 8.73,
+       "end": 9.13,
+       "filmStart": 368.105,
+       "filmEnd": 368.505
+      },
+      {
+       "word": "is",
+       "start": 9.18,
+       "end": 9.28,
+       "filmStart": 368.555,
+       "filmEnd": 368.655
+      },
+      {
+       "word": "a",
+       "start": 9.33,
+       "end": 9.38,
+       "filmStart": 368.705,
+       "filmEnd": 368.755
+      },
+      {
+       "word": "hook",
+       "start": 9.455,
+       "end": 9.82,
+       "filmStart": 368.83,
+       "filmEnd": 369.195
+      },
+      {
+       "word": "Each",
+       "start": 10.3,
+       "end": 10.67,
+       "filmStart": 369.675,
+       "filmEnd": 370.045
+      },
+      {
+       "word": "line",
+       "start": 10.745,
+       "end": 11.12,
+       "filmStart": 370.12,
+       "filmEnd": 370.495
+      },
+      {
+       "word": "is",
+       "start": 11.17,
+       "end": 11.32,
+       "filmStart": 370.545,
+       "filmEnd": 370.695
+      },
+      {
+       "word": "one",
+       "start": 11.395,
+       "end": 11.67,
+       "filmStart": 370.77,
+       "filmEnd": 371.045
+      },
+      {
+       "word": "pick",
+       "start": 11.745,
+       "end": 12.11,
+       "filmStart": 371.12,
+       "filmEnd": 371.485
+      },
+      {
+       "word": "and",
+       "start": 12.195,
+       "end": 12.32,
+       "filmStart": 371.57,
+       "filmEnd": 371.695
+      },
+      {
+       "word": "so",
+       "start": 12.42,
+       "end": 12.745,
+       "filmStart": 371.795,
+       "filmEnd": 372.12
+      },
+      {
+       "word": "one",
+       "start": 12.87,
+       "end": 13.145,
+       "filmStart": 372.245,
+       "filmEnd": 372.52
+      },
+      {
+       "word": "card",
+       "start": 13.22,
+       "end": 13.7,
+       "filmStart": 372.595,
+       "filmEnd": 373.075
+      }
+     ],
+     "syllablesPerSecond": 3.26,
+     "wpm": 146
+    },
+    {
+     "id": "s10_3",
+     "text": "To make a card, take one line, and cut it into groups of eight. Stand each group on end. That is one column of holes.",
+     "wav": "audio/narration/s10_3.wav",
+     "start": 14.5,
+     "end": 24.385,
+     "filmStart": 373.875,
+     "filmEnd": 383.76,
+     "wavLead": 0.05,
+     "pauseAfter": 0.96,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "To make a card, take one line, and cut it into groups of eight.",
+       "start": 14.5,
+       "end": 18.595,
+       "filmStart": 373.875,
+       "filmEnd": 377.97
+      },
+      {
+       "text": "Stand each group on end.",
+       "start": 19.395,
+       "end": 21.445,
+       "filmStart": 378.77,
+       "filmEnd": 380.82
+      },
+      {
+       "text": "That is one column of holes.",
+       "start": 22.245,
+       "end": 24.385,
+       "filmStart": 381.62,
+       "filmEnd": 383.76
+      }
+     ],
+     "words": [
+      {
+       "word": "To",
+       "start": 14.5,
+       "end": 14.695,
+       "filmStart": 373.875,
+       "filmEnd": 374.07
+      },
+      {
+       "word": "make",
+       "start": 14.745,
+       "end": 14.945,
+       "filmStart": 374.12,
+       "filmEnd": 374.32
+      },
+      {
+       "word": "a",
+       "start": 14.97,
+       "end": 15.01,
+       "filmStart": 374.345,
+       "filmEnd": 374.385
+      },
+      {
+       "word": "card",
+       "start": 15.095,
+       "end": 15.62,
+       "filmStart": 374.47,
+       "filmEnd": 374.995
+      },
+      {
+       "word": "take",
+       "start": 15.745,
+       "end": 16.02,
+       "filmStart": 375.12,
+       "filmEnd": 375.395
+      },
+      {
+       "word": "one",
+       "start": 16.095,
+       "end": 16.32,
+       "filmStart": 375.47,
+       "filmEnd": 375.695
+      },
+      {
+       "word": "line",
+       "start": 16.395,
+       "end": 16.795,
+       "filmStart": 375.77,
+       "filmEnd": 376.17
+      },
+      {
+       "word": "and",
+       "start": 16.845,
+       "end": 16.925,
+       "filmStart": 376.22,
+       "filmEnd": 376.3
+      },
+      {
+       "word": "cut",
+       "start": 17.045,
+       "end": 17.27,
+       "filmStart": 376.42,
+       "filmEnd": 376.645
+      },
+      {
+       "word": "it",
+       "start": 17.32,
+       "end": 17.395,
+       "filmStart": 376.695,
+       "filmEnd": 376.77
+      },
+      {
+       "word": "into",
+       "start": 17.42,
+       "end": 17.62,
+       "filmStart": 376.795,
+       "filmEnd": 376.995
+      },
+      {
+       "word": "groups",
+       "start": 17.695,
+       "end": 18.07,
+       "filmStart": 377.07,
+       "filmEnd": 377.445
+      },
+      {
+       "word": "of",
+       "start": 18.095,
+       "end": 18.17,
+       "filmStart": 377.47,
+       "filmEnd": 377.545
+      },
+      {
+       "word": "eight",
+       "start": 18.245,
+       "end": 18.595,
+       "filmStart": 377.62,
+       "filmEnd": 377.97
+      },
+      {
+       "word": "Stand",
+       "start": 19.395,
+       "end": 20.01,
+       "filmStart": 378.77,
+       "filmEnd": 379.385
+      },
+      {
+       "word": "each",
+       "start": 20.135,
+       "end": 20.44,
+       "filmStart": 379.51,
+       "filmEnd": 379.815
+      },
+      {
+       "word": "group",
+       "start": 20.535,
+       "end": 20.835,
+       "filmStart": 379.91,
+       "filmEnd": 380.21
+      },
+      {
+       "word": "on",
+       "start": 20.885,
+       "end": 21.01,
+       "filmStart": 380.26,
+       "filmEnd": 380.385
+      },
+      {
+       "word": "end",
+       "start": 21.085,
+       "end": 21.445,
+       "filmStart": 380.46,
+       "filmEnd": 380.82
+      },
+      {
+       "word": "That",
+       "start": 22.245,
+       "end": 22.56,
+       "filmStart": 381.62,
+       "filmEnd": 381.935
+      },
+      {
+       "word": "is",
+       "start": 22.635,
+       "end": 22.785,
+       "filmStart": 382.01,
+       "filmEnd": 382.16
+      },
+      {
+       "word": "one",
+       "start": 22.885,
+       "end": 23.16,
+       "filmStart": 382.26,
+       "filmEnd": 382.535
+      },
+      {
+       "word": "column",
+       "start": 23.235,
+       "end": 23.635,
+       "filmStart": 382.61,
+       "filmEnd": 383.01
+      },
+      {
+       "word": "of",
+       "start": 23.66,
+       "end": 23.735,
+       "filmStart": 383.035,
+       "filmEnd": 383.11
+      },
+      {
+       "word": "holes",
+       "start": 23.81,
+       "end": 24.385,
+       "filmStart": 383.185,
+       "filmEnd": 383.76
+      }
+     ],
+     "syllablesPerSecond": 3.26,
+     "wpm": 162
+    },
+    {
+     "id": "s10_4",
+     "text": "That is why a card never looks like the picture.",
+     "wav": "audio/narration/s10_4.wav",
+     "start": 25.345,
+     "end": 28.68,
+     "filmStart": 384.72,
+     "filmEnd": 388.055,
+     "wavLead": 0.05,
+     "pauseAfter": 1.04,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "That is why a card never looks like the picture.",
+       "start": 25.345,
+       "end": 28.68,
+       "filmStart": 384.72,
+       "filmEnd": 388.055
+      }
+     ],
+     "words": [
+      {
+       "word": "That",
+       "start": 25.345,
+       "end": 25.69,
+       "filmStart": 384.72,
+       "filmEnd": 385.065
+      },
+      {
+       "word": "is",
+       "start": 25.765,
+       "end": 25.89,
+       "filmStart": 385.14,
+       "filmEnd": 385.265
+      },
+      {
+       "word": "why",
+       "start": 25.965,
+       "end": 26.19,
+       "filmStart": 385.34,
+       "filmEnd": 385.565
+      },
+      {
+       "word": "a",
+       "start": 26.24,
+       "end": 26.29,
+       "filmStart": 385.615,
+       "filmEnd": 385.665
+      },
+      {
+       "word": "card",
+       "start": 26.39,
+       "end": 26.84,
+       "filmStart": 385.765,
+       "filmEnd": 386.215
+      },
+      {
+       "word": "never",
+       "start": 26.915,
+       "end": 27.24,
+       "filmStart": 386.29,
+       "filmEnd": 386.615
+      },
+      {
+       "word": "looks",
+       "start": 27.315,
+       "end": 27.615,
+       "filmStart": 386.69,
+       "filmEnd": 386.99
+      },
+      {
+       "word": "like",
+       "start": 27.665,
+       "end": 27.845,
+       "filmStart": 387.04,
+       "filmEnd": 387.22
+      },
+      {
+       "word": "the",
+       "start": 27.915,
+       "end": 27.96,
+       "filmStart": 387.29,
+       "filmEnd": 387.335
+      },
+      {
+       "word": "picture",
+       "start": 28.04,
+       "end": 28.67,
+       "filmStart": 387.415,
+       "filmEnd": 388.045
+      }
+     ],
+     "syllablesPerSecond": 3.6,
+     "wpm": 180
+    },
+    {
+     "id": "s10_5",
+     "text": "There is one more trick. A large shape punched as one solid block would leave loose threads lying across the cloth. So even inside a flower, each thread is tied down, once every eight picks.",
+     "wav": "audio/narration/s10_5.wav",
+     "start": 29.72,
+     "end": 43.785,
+     "filmStart": 389.095,
+     "filmEnd": 403.16,
+     "wavLead": 0.05,
+     "pauseAfter": 0.96,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "There is one more trick.",
+       "start": 29.72,
+       "end": 31.065,
+       "filmStart": 389.095,
+       "filmEnd": 390.44
+      },
+      {
+       "text": "A large shape punched as one solid block would leave loose threads lying across the cloth.",
+       "start": 31.705,
+       "end": 37.715,
+       "filmStart": 391.08,
+       "filmEnd": 397.09
+      },
+      {
+       "text": "So even inside a flower, each thread is tied down, once every eight picks.",
+       "start": 38.195,
+       "end": 43.785,
+       "filmStart": 397.57,
+       "filmEnd": 403.16
+      }
+     ],
+     "words": [
+      {
+       "word": "There",
+       "start": 29.72,
+       "end": 29.915,
+       "filmStart": 389.095,
+       "filmEnd": 389.29
+      },
+      {
+       "word": "is",
+       "start": 29.965,
+       "end": 30.065,
+       "filmStart": 389.34,
+       "filmEnd": 389.44
+      },
+      {
+       "word": "one",
+       "start": 30.14,
+       "end": 30.34,
+       "filmStart": 389.515,
+       "filmEnd": 389.715
+      },
+      {
+       "word": "more",
+       "start": 30.39,
+       "end": 30.59,
+       "filmStart": 389.765,
+       "filmEnd": 389.965
+      },
+      {
+       "word": "trick",
+       "start": 30.665,
+       "end": 31.065,
+       "filmStart": 390.04,
+       "filmEnd": 390.44
+      },
+      {
+       "word": "A",
+       "start": 31.705,
+       "end": 31.83,
+       "filmStart": 391.08,
+       "filmEnd": 391.205
+      },
+      {
+       "word": "large",
+       "start": 31.905,
+       "end": 32.305,
+       "filmStart": 391.28,
+       "filmEnd": 391.68
+      },
+      {
+       "word": "shape",
+       "start": 32.405,
+       "end": 32.59,
+       "filmStart": 391.78,
+       "filmEnd": 391.965
+      },
+      {
+       "word": "punched",
+       "start": 32.755,
+       "end": 33.18,
+       "filmStart": 392.13,
+       "filmEnd": 392.555
+      },
+      {
+       "word": "as",
+       "start": 33.255,
+       "end": 33.38,
+       "filmStart": 392.63,
+       "filmEnd": 392.755
+      },
+      {
+       "word": "one",
+       "start": 33.48,
+       "end": 33.755,
+       "filmStart": 392.855,
+       "filmEnd": 393.13
+      },
+      {
+       "word": "solid",
+       "start": 33.88,
+       "end": 34.27,
+       "filmStart": 393.255,
+       "filmEnd": 393.645
+      },
+      {
+       "word": "block",
+       "start": 34.355,
+       "end": 34.725,
+       "filmStart": 393.73,
+       "filmEnd": 394.1
+      },
+      {
+       "word": "would",
+       "start": 34.805,
+       "end": 34.93,
+       "filmStart": 394.18,
+       "filmEnd": 394.305
+      },
+      {
+       "word": "leave",
+       "start": 35.005,
+       "end": 35.33,
+       "filmStart": 394.38,
+       "filmEnd": 394.705
+      },
+      {
+       "word": "loose",
+       "start": 35.405,
+       "end": 35.675,
+       "filmStart": 394.78,
+       "filmEnd": 395.05
+      },
+      {
+       "word": "threads",
+       "start": 35.755,
+       "end": 36.23,
+       "filmStart": 395.13,
+       "filmEnd": 395.605
+      },
+      {
+       "word": "lying",
+       "start": 36.305,
+       "end": 36.655,
+       "filmStart": 395.68,
+       "filmEnd": 396.03
+      },
+      {
+       "word": "across",
+       "start": 36.705,
+       "end": 37.105,
+       "filmStart": 396.08,
+       "filmEnd": 396.48
+      },
+      {
+       "word": "the",
+       "start": 37.155,
+       "end": 37.195,
+       "filmStart": 396.53,
+       "filmEnd": 396.57
+      },
+      {
+       "word": "cloth",
+       "start": 37.28,
+       "end": 37.705,
+       "filmStart": 396.655,
+       "filmEnd": 397.08
+      },
+      {
+       "word": "So",
+       "start": 38.195,
+       "end": 38.43,
+       "filmStart": 397.57,
+       "filmEnd": 397.805
+      },
+      {
+       "word": "even",
+       "start": 38.505,
+       "end": 38.755,
+       "filmStart": 397.88,
+       "filmEnd": 398.13
+      },
+      {
+       "word": "inside",
+       "start": 38.78,
+       "end": 39.255,
+       "filmStart": 398.155,
+       "filmEnd": 398.63
+      },
+      {
+       "word": "a",
+       "start": 39.28,
+       "end": 39.32,
+       "filmStart": 398.655,
+       "filmEnd": 398.695
+      },
+      {
+       "word": "flower",
+       "start": 39.38,
+       "end": 39.84,
+       "filmStart": 398.755,
+       "filmEnd": 399.215
+      },
+      {
+       "word": "each",
+       "start": 40.23,
+       "end": 40.505,
+       "filmStart": 399.605,
+       "filmEnd": 399.88
+      },
+      {
+       "word": "thread",
+       "start": 40.58,
+       "end": 40.805,
+       "filmStart": 399.955,
+       "filmEnd": 400.18
+      },
+      {
+       "word": "is",
+       "start": 40.855,
+       "end": 40.955,
+       "filmStart": 400.23,
+       "filmEnd": 400.33
+      },
+      {
+       "word": "tied",
+       "start": 41.03,
+       "end": 41.395,
+       "filmStart": 400.405,
+       "filmEnd": 400.77
+      },
+      {
+       "word": "down",
+       "start": 41.48,
+       "end": 41.895,
+       "filmStart": 400.855,
+       "filmEnd": 401.27
+      },
+      {
+       "word": "once",
+       "start": 42.23,
+       "end": 42.52,
+       "filmStart": 401.605,
+       "filmEnd": 401.895
+      },
+      {
+       "word": "every",
+       "start": 42.605,
+       "end": 42.98,
+       "filmStart": 401.98,
+       "filmEnd": 402.355
+      },
+      {
+       "word": "eight",
+       "start": 43.03,
+       "end": 43.235,
+       "filmStart": 402.405,
+       "filmEnd": 402.61
+      },
+      {
+       "word": "picks",
+       "start": 43.33,
+       "end": 43.785,
+       "filmStart": 402.705,
+       "filmEnd": 403.16
+      }
+     ],
+     "syllablesPerSecond": 3.17,
+     "wpm": 151
+    },
+    {
+     "id": "s10_6",
+     "text": "Then the cards are laced edge to edge, the last one to the first. A longer chain makes a longer pattern. There is no limit.",
+     "wav": "audio/narration/s10_6.wav",
+     "start": 44.745,
+     "end": 54.38,
+     "filmStart": 404.12,
+     "filmEnd": 413.755,
+     "wavLead": 0.05,
+     "pauseAfter": 1.65,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Then the cards are laced edge to edge, the last one to the first.",
+       "start": 44.745,
+       "end": 49.255,
+       "filmStart": 404.12,
+       "filmEnd": 408.63
+      },
+      {
+       "text": "A longer chain makes a longer pattern.",
+       "start": 49.815,
+       "end": 52.445,
+       "filmStart": 409.19,
+       "filmEnd": 411.82
+      },
+      {
+       "text": "There is no limit.",
+       "start": 53.085,
+       "end": 54.38,
+       "filmStart": 412.46,
+       "filmEnd": 413.755
+      }
+     ],
+     "words": [
+      {
+       "word": "Then",
+       "start": 44.745,
+       "end": 45.065,
+       "filmStart": 404.12,
+       "filmEnd": 404.44
+      },
+      {
+       "word": "the",
+       "start": 45.115,
+       "end": 45.165,
+       "filmStart": 404.49,
+       "filmEnd": 404.54
+      },
+      {
+       "word": "cards",
+       "start": 45.265,
+       "end": 45.74,
+       "filmStart": 404.64,
+       "filmEnd": 405.115
+      },
+      {
+       "word": "are",
+       "start": 45.79,
+       "end": 45.865,
+       "filmStart": 405.165,
+       "filmEnd": 405.24
+      },
+      {
+       "word": "laced",
+       "start": 45.94,
+       "end": 46.31,
+       "filmStart": 405.315,
+       "filmEnd": 405.685
+      },
+      {
+       "word": "edge",
+       "start": 46.39,
+       "end": 46.64,
+       "filmStart": 405.765,
+       "filmEnd": 406.015
+      },
+      {
+       "word": "to",
+       "start": 46.715,
+       "end": 46.83,
+       "filmStart": 406.09,
+       "filmEnd": 406.205
+      },
+      {
+       "word": "edge",
+       "start": 46.915,
+       "end": 47.33,
+       "filmStart": 406.29,
+       "filmEnd": 406.705
+      },
+      {
+       "word": "the",
+       "start": 47.54,
+       "end": 47.615,
+       "filmStart": 406.915,
+       "filmEnd": 406.99
+      },
+      {
+       "word": "last",
+       "start": 47.69,
+       "end": 48.09,
+       "filmStart": 407.065,
+       "filmEnd": 407.465
+      },
+      {
+       "word": "one",
+       "start": 48.14,
+       "end": 48.315,
+       "filmStart": 407.515,
+       "filmEnd": 407.69
+      },
+      {
+       "word": "to",
+       "start": 48.39,
+       "end": 48.44,
+       "filmStart": 407.765,
+       "filmEnd": 407.815
+      },
+      {
+       "word": "the",
+       "start": 48.49,
+       "end": 48.565,
+       "filmStart": 407.865,
+       "filmEnd": 407.94
+      },
+      {
+       "word": "first",
+       "start": 48.665,
+       "end": 49.255,
+       "filmStart": 408.04,
+       "filmEnd": 408.63
+      },
+      {
+       "word": "A",
+       "start": 49.815,
+       "end": 49.98,
+       "filmStart": 409.19,
+       "filmEnd": 409.355
+      },
+      {
+       "word": "longer",
+       "start": 50.055,
+       "end": 50.48,
+       "filmStart": 409.43,
+       "filmEnd": 409.855
+      },
+      {
+       "word": "chain",
+       "start": 50.58,
+       "end": 51.005,
+       "filmStart": 409.955,
+       "filmEnd": 410.38
+      },
+      {
+       "word": "makes",
+       "start": 51.08,
+       "end": 51.38,
+       "filmStart": 410.455,
+       "filmEnd": 410.755
+      },
+      {
+       "word": "a",
+       "start": 51.43,
+       "end": 51.48,
+       "filmStart": 410.805,
+       "filmEnd": 410.855
+      },
+      {
+       "word": "longer",
+       "start": 51.555,
+       "end": 51.855,
+       "filmStart": 410.93,
+       "filmEnd": 411.23
+      },
+      {
+       "word": "pattern",
+       "start": 51.955,
+       "end": 52.445,
+       "filmStart": 411.33,
+       "filmEnd": 411.82
+      },
+      {
+       "word": "There",
+       "start": 53.085,
+       "end": 53.32,
+       "filmStart": 412.46,
+       "filmEnd": 412.695
+      },
+      {
+       "word": "is",
+       "start": 53.395,
+       "end": 53.545,
+       "filmStart": 412.77,
+       "filmEnd": 412.92
+      },
+      {
+       "word": "no",
+       "start": 53.62,
+       "end": 53.82,
+       "filmStart": 412.995,
+       "filmEnd": 413.195
+      },
+      {
+       "word": "limit",
+       "start": 53.895,
+       "end": 54.38,
+       "filmStart": 413.27,
+       "filmEnd": 413.755
+      }
+     ],
+     "syllablesPerSecond": 3.44,
+     "wpm": 159
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "name": "Running",
+   "start": 415.4167,
+   "end": 445.9167,
+   "duration": 30.5,
+   "startFrame": 9970,
+   "frames": 732,
+   "lines": [
+    {
+     "id": "s11_1",
+     "text": "And now, the loom can run.",
+     "wav": "audio/narration/s11_1.wav",
+     "start": 1.12,
+     "end": 3.16,
+     "filmStart": 416.537,
+     "filmEnd": 418.577,
+     "wavLead": 0.05,
+     "pauseAfter": 2.2,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "And now, the loom can run.",
+       "start": 1.12,
+       "end": 3.16,
+       "filmStart": 416.537,
+       "filmEnd": 418.577
+      }
+     ],
+     "words": [
+      {
+       "word": "And",
+       "start": 1.12,
+       "end": 1.365,
+       "filmStart": 416.537,
+       "filmEnd": 416.782
+      },
+      {
+       "word": "now",
+       "start": 1.415,
+       "end": 1.76,
+       "filmStart": 416.832,
+       "filmEnd": 417.177
+      },
+      {
+       "word": "the",
+       "start": 1.94,
+       "end": 2.015,
+       "filmStart": 417.357,
+       "filmEnd": 417.432
+      },
+      {
+       "word": "loom",
+       "start": 2.09,
+       "end": 2.405,
+       "filmStart": 417.507,
+       "filmEnd": 417.822
+      },
+      {
+       "word": "can",
+       "start": 2.49,
+       "end": 2.665,
+       "filmStart": 417.907,
+       "filmEnd": 418.082
+      },
+      {
+       "word": "run",
+       "start": 2.74,
+       "end": 3.155,
+       "filmStart": 418.157,
+       "filmEnd": 418.572
+      }
+     ],
+     "syllablesPerSecond": 2.94,
+     "wpm": 176
+    },
+    {
+     "id": "s11_2",
+     "text": "Foot. Shuttle. Reed. Card.",
+     "wav": "audio/narration/s11_2.wav",
+     "start": 5.36,
+     "end": 8.55,
+     "filmStart": 420.777,
+     "filmEnd": 423.967,
+     "wavLead": 0.05,
+     "pauseAfter": 4.5,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Foot.",
+       "start": 5.36,
+       "end": 5.605,
+       "filmStart": 420.777,
+       "filmEnd": 421.022
+      },
+      {
+       "text": "Shuttle.",
+       "start": 6.26,
+       "end": 6.54,
+       "filmStart": 421.677,
+       "filmEnd": 421.957
+      },
+      {
+       "text": "Reed.",
+       "start": 7.16,
+       "end": 7.775,
+       "filmStart": 422.577,
+       "filmEnd": 423.192
+      },
+      {
+       "text": "Card.",
+       "start": 8.06,
+       "end": 8.55,
+       "filmStart": 423.477,
+       "filmEnd": 423.967
+      }
+     ],
+     "words": [
+      {
+       "word": "Foot",
+       "start": 5.36,
+       "end": 5.605,
+       "filmStart": 420.777,
+       "filmEnd": 421.022
+      },
+      {
+       "word": "Shuttle",
+       "start": 6.26,
+       "end": 6.54,
+       "filmStart": 421.677,
+       "filmEnd": 421.957
+      },
+      {
+       "word": "Reed",
+       "start": 7.16,
+       "end": 7.775,
+       "filmStart": 422.577,
+       "filmEnd": 423.192
+      },
+      {
+       "word": "Card",
+       "start": 8.06,
+       "end": 8.535,
+       "filmStart": 423.477,
+       "filmEnd": 423.952
+      }
+     ],
+     "syllablesPerSecond": 3.07,
+     "wpm": 82
+    },
+    {
+     "id": "s11_3",
+     "text": "Four hundred and eighty cards. Nearly two hundred thousand choices, each one punched once, and repeated as often as the weaver likes.",
+     "wav": "audio/narration/s11_3.wav",
+     "start": 13.05,
+     "end": 23.46,
+     "filmStart": 428.467,
+     "filmEnd": 438.877,
+     "wavLead": 0.05,
+     "pauseAfter": 7.0,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Four hundred and eighty cards.",
+       "start": 13.05,
+       "end": 15.13,
+       "filmStart": 428.467,
+       "filmEnd": 430.547
+      },
+      {
+       "text": "Nearly two hundred thousand choices, each one punched once, and repeated as often as the weaver likes.",
+       "start": 15.69,
+       "end": 23.46,
+       "filmStart": 431.107,
+       "filmEnd": 438.877
+      }
+     ],
+     "words": [
+      {
+       "word": "Four",
+       "start": 13.05,
+       "end": 13.47,
+       "filmStart": 428.467,
+       "filmEnd": 428.887
+      },
+      {
+       "word": "hundred",
+       "start": 13.545,
+       "end": 13.945,
+       "filmStart": 428.962,
+       "filmEnd": 429.362
+      },
+      {
+       "word": "and",
+       "start": 13.97,
+       "end": 14.045,
+       "filmStart": 429.387,
+       "filmEnd": 429.462
+      },
+      {
+       "word": "eighty",
+       "start": 14.12,
+       "end": 14.465,
+       "filmStart": 429.537,
+       "filmEnd": 429.882
+      },
+      {
+       "word": "cards",
+       "start": 14.57,
+       "end": 15.13,
+       "filmStart": 429.987,
+       "filmEnd": 430.547
+      },
+      {
+       "word": "Nearly",
+       "start": 15.69,
+       "end": 16.06,
+       "filmStart": 431.107,
+       "filmEnd": 431.477
+      },
+      {
+       "word": "two",
+       "start": 16.175,
+       "end": 16.375,
+       "filmStart": 431.592,
+       "filmEnd": 431.792
+      },
+      {
+       "word": "hundred",
+       "start": 16.45,
+       "end": 16.735,
+       "filmStart": 431.867,
+       "filmEnd": 432.152
+      },
+      {
+       "word": "thousand",
+       "start": 16.85,
+       "end": 17.325,
+       "filmStart": 432.267,
+       "filmEnd": 432.742
+      },
+      {
+       "word": "choices",
+       "start": 17.4,
+       "end": 18.105,
+       "filmStart": 432.817,
+       "filmEnd": 433.522
+      },
+      {
+       "word": "each",
+       "start": 18.5,
+       "end": 18.825,
+       "filmStart": 433.917,
+       "filmEnd": 434.242
+      },
+      {
+       "word": "one",
+       "start": 18.9,
+       "end": 19.175,
+       "filmStart": 434.317,
+       "filmEnd": 434.592
+      },
+      {
+       "word": "punched",
+       "start": 19.25,
+       "end": 19.65,
+       "filmStart": 434.667,
+       "filmEnd": 435.067
+      },
+      {
+       "word": "once",
+       "start": 19.725,
+       "end": 20.16,
+       "filmStart": 435.142,
+       "filmEnd": 435.577
+      },
+      {
+       "word": "and",
+       "start": 20.525,
+       "end": 20.625,
+       "filmStart": 435.942,
+       "filmEnd": 436.042
+      },
+      {
+       "word": "repeated",
+       "start": 20.675,
+       "end": 21.325,
+       "filmStart": 436.092,
+       "filmEnd": 436.742
+      },
+      {
+       "word": "as",
+       "start": 21.4,
+       "end": 21.53,
+       "filmStart": 436.817,
+       "filmEnd": 436.947
+      },
+      {
+       "word": "often",
+       "start": 21.65,
+       "end": 22.125,
+       "filmStart": 437.067,
+       "filmEnd": 437.542
+      },
+      {
+       "word": "as",
+       "start": 22.2,
+       "end": 22.345,
+       "filmStart": 437.617,
+       "filmEnd": 437.762
+      },
+      {
+       "word": "the",
+       "start": 22.4,
+       "end": 22.475,
+       "filmStart": 437.817,
+       "filmEnd": 437.892
+      },
+      {
+       "word": "weaver",
+       "start": 22.55,
+       "end": 22.925,
+       "filmStart": 437.967,
+       "filmEnd": 438.342
+      },
+      {
+       "word": "likes",
+       "start": 23.0,
+       "end": 23.46,
+       "filmStart": 438.417,
+       "filmEnd": 438.877
+      }
+     ],
+     "syllablesPerSecond": 3.25,
+     "wpm": 128
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "name": "Flowers and leaves",
+   "start": 445.9167,
+   "end": 524.75,
+   "duration": 78.8333,
+   "startFrame": 10702,
+   "frames": 1892,
+   "lines": [
+    {
+     "id": "s12_1",
+     "text": "Joseph Marie Jacquard did not invent the punched card. Bouchon, Falcon and Vaucanson had built the pieces, decades before. In 1804, he put them together into something one weaver could run, and the mechanics of Lyon made it dependable.",
+     "wav": "audio/narration/s12_1.wav",
+     "start": 1.76,
+     "end": 22.185,
+     "filmStart": 447.677,
+     "filmEnd": 468.102,
+     "wavLead": 0.05,
+     "pauseAfter": 1.45,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "Joseph Marie Jacquard did not invent the punched card.",
+       "start": 1.76,
+       "end": 5.615,
+       "filmStart": 447.677,
+       "filmEnd": 451.532
+      },
+      {
+       "text": "Bouchon, Falcon and Vaucanson had built the pieces, decades before.",
+       "start": 6.255,
+       "end": 12.515,
+       "filmStart": 452.172,
+       "filmEnd": 458.432
+      },
+      {
+       "text": "In 1804, he put them together into something one weaver could run, and the mechanics of Lyon made it dependable.",
+       "start": 13.075,
+       "end": 22.185,
+       "filmStart": 458.992,
+       "filmEnd": 468.102
+      }
+     ],
+     "words": [
+      {
+       "word": "Joseph",
+       "start": 1.76,
+       "end": 2.405,
+       "filmStart": 447.677,
+       "filmEnd": 448.322
+      },
+      {
+       "word": "Marie",
+       "start": 2.48,
+       "end": 2.78,
+       "filmStart": 448.397,
+       "filmEnd": 448.697
+      },
+      {
+       "word": "Jacquard",
+       "start": 2.855,
+       "end": 3.48,
+       "filmStart": 448.772,
+       "filmEnd": 449.397
+      },
+      {
+       "word": "did",
+       "start": 3.555,
+       "end": 3.705,
+       "filmStart": 449.472,
+       "filmEnd": 449.622
+      },
+      {
+       "word": "not",
+       "start": 3.78,
+       "end": 4.02,
+       "filmStart": 449.697,
+       "filmEnd": 449.937
+      },
+      {
+       "word": "invent",
+       "start": 4.105,
+       "end": 4.49,
+       "filmStart": 450.022,
+       "filmEnd": 450.407
+      },
+      {
+       "word": "the",
+       "start": 4.58,
+       "end": 4.62,
+       "filmStart": 450.497,
+       "filmEnd": 450.537
+      },
+      {
+       "word": "punched",
+       "start": 4.705,
+       "end": 5.125,
+       "filmStart": 450.622,
+       "filmEnd": 451.042
+      },
+      {
+       "word": "card",
+       "start": 5.205,
+       "end": 5.615,
+       "filmStart": 451.122,
+       "filmEnd": 451.532
+      },
+      {
+       "word": "Bouchon",
+       "start": 6.255,
+       "end": 7.125,
+       "filmStart": 452.172,
+       "filmEnd": 453.042
+      },
+      {
+       "word": "Falcon",
+       "start": 7.59,
+       "end": 8.24,
+       "filmStart": 453.507,
+       "filmEnd": 454.157
+      },
+      {
+       "word": "and",
+       "start": 8.29,
+       "end": 8.365,
+       "filmStart": 454.207,
+       "filmEnd": 454.282
+      },
+      {
+       "word": "Vaucanson",
+       "start": 8.44,
+       "end": 9.415,
+       "filmStart": 454.357,
+       "filmEnd": 455.332
+      },
+      {
+       "word": "had",
+       "start": 9.49,
+       "end": 9.675,
+       "filmStart": 455.407,
+       "filmEnd": 455.592
+      },
+      {
+       "word": "built",
+       "start": 9.765,
+       "end": 10.035,
+       "filmStart": 455.682,
+       "filmEnd": 455.952
+      },
+      {
+       "word": "the",
+       "start": 10.09,
+       "end": 10.135,
+       "filmStart": 456.007,
+       "filmEnd": 456.052
+      },
+      {
+       "word": "pieces",
+       "start": 10.215,
+       "end": 10.94,
+       "filmStart": 456.132,
+       "filmEnd": 456.857
+      },
+      {
+       "word": "decades",
+       "start": 11.24,
+       "end": 11.885,
+       "filmStart": 457.157,
+       "filmEnd": 457.802
+      },
+      {
+       "word": "before",
+       "start": 11.965,
+       "end": 12.51,
+       "filmStart": 457.882,
+       "filmEnd": 458.427
+      },
+      {
+       "word": "In",
+       "start": 13.075,
+       "end": 13.3,
+       "filmStart": 458.992,
+       "filmEnd": 459.217
+      },
+      {
+       "word": "1804",
+       "start": 13.375,
+       "end": 14.585,
+       "filmStart": 459.292,
+       "filmEnd": 460.502
+      },
+      {
+       "word": "he",
+       "start": 14.975,
+       "end": 15.1,
+       "filmStart": 460.892,
+       "filmEnd": 461.017
+      },
+      {
+       "word": "put",
+       "start": 15.175,
+       "end": 15.32,
+       "filmStart": 461.092,
+       "filmEnd": 461.237
+      },
+      {
+       "word": "them",
+       "start": 15.425,
+       "end": 15.575,
+       "filmStart": 461.342,
+       "filmEnd": 461.492
+      },
+      {
+       "word": "together",
+       "start": 15.65,
+       "end": 16.175,
+       "filmStart": 461.567,
+       "filmEnd": 462.092
+      },
+      {
+       "word": "into",
+       "start": 16.225,
+       "end": 16.45,
+       "filmStart": 462.142,
+       "filmEnd": 462.367
+      },
+      {
+       "word": "something",
+       "start": 16.525,
+       "end": 17.0,
+       "filmStart": 462.442,
+       "filmEnd": 462.917
+      },
+      {
+       "word": "one",
+       "start": 17.075,
+       "end": 17.325,
+       "filmStart": 462.992,
+       "filmEnd": 463.242
+      },
+      {
+       "word": "weaver",
+       "start": 17.4,
+       "end": 17.755,
+       "filmStart": 463.317,
+       "filmEnd": 463.672
+      },
+      {
+       "word": "could",
+       "start": 17.85,
+       "end": 18.05,
+       "filmStart": 463.767,
+       "filmEnd": 463.967
+      },
+      {
+       "word": "run",
+       "start": 18.125,
+       "end": 18.53,
+       "filmStart": 464.042,
+       "filmEnd": 464.447
+      },
+      {
+       "word": "and",
+       "start": 19.075,
+       "end": 19.15,
+       "filmStart": 464.992,
+       "filmEnd": 465.067
+      },
+      {
+       "word": "the",
+       "start": 19.175,
+       "end": 19.225,
+       "filmStart": 465.092,
+       "filmEnd": 465.142
+      },
+      {
+       "word": "mechanics",
+       "start": 19.275,
+       "end": 20.0,
+       "filmStart": 465.192,
+       "filmEnd": 465.917
+      },
+      {
+       "word": "of",
+       "start": 20.05,
+       "end": 20.15,
+       "filmStart": 465.967,
+       "filmEnd": 466.067
+      },
+      {
+       "word": "Lyon",
+       "start": 20.225,
+       "end": 20.8,
+       "filmStart": 466.142,
+       "filmEnd": 466.717
+      },
+      {
+       "word": "made",
+       "start": 20.9,
+       "end": 21.175,
+       "filmStart": 466.817,
+       "filmEnd": 467.092
+      },
+      {
+       "word": "it",
+       "start": 21.225,
+       "end": 21.265,
+       "filmStart": 467.142,
+       "filmEnd": 467.182
+      },
+      {
+       "word": "dependable",
+       "start": 21.375,
+       "end": 22.185,
+       "filmStart": 467.292,
+       "filmEnd": 468.102
+      }
+     ],
+     "syllablesPerSecond": 3.33,
+     "wpm": 122
+    },
+    {
+     "id": "s12_2",
+     "text": "In 1843, Ada Lovelace reached for it to explain a computing engine that had never been built. It weaves algebraical patterns, she wrote, just as the Jacquard loom weaves flowers and leaves.",
+     "wav": "audio/narration/s12_2.wav",
+     "start": 23.635,
+     "end": 39.97,
+     "filmStart": 469.552,
+     "filmEnd": 485.887,
+     "wavLead": 0.05,
+     "pauseAfter": 2.4,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "In 1843, Ada Lovelace reached for it to explain a computing engine that had never been built.",
+       "start": 23.635,
+       "end": 31.68,
+       "filmStart": 469.552,
+       "filmEnd": 477.597
+      },
+      {
+       "text": "It weaves algebraical patterns, she wrote, just as the Jacquard loom weaves flowers and leaves.",
+       "start": 32.4,
+       "end": 39.97,
+       "filmStart": 478.317,
+       "filmEnd": 485.887
+      }
+     ],
+     "words": [
+      {
+       "word": "In",
+       "start": 23.635,
+       "end": 23.88,
+       "filmStart": 469.552,
+       "filmEnd": 469.797
+      },
+      {
+       "word": "1843",
+       "start": 23.955,
+       "end": 25.435,
+       "filmStart": 469.872,
+       "filmEnd": 471.352
+      },
+      {
+       "word": "Ada",
+       "start": 25.98,
+       "end": 26.33,
+       "filmStart": 471.897,
+       "filmEnd": 472.247
+      },
+      {
+       "word": "Lovelace",
+       "start": 26.405,
+       "end": 26.98,
+       "filmStart": 472.322,
+       "filmEnd": 472.897
+      },
+      {
+       "word": "reached",
+       "start": 27.08,
+       "end": 27.48,
+       "filmStart": 472.997,
+       "filmEnd": 473.397
+      },
+      {
+       "word": "for",
+       "start": 27.555,
+       "end": 27.68,
+       "filmStart": 473.472,
+       "filmEnd": 473.597
+      },
+      {
+       "word": "it",
+       "start": 27.73,
+       "end": 27.77,
+       "filmStart": 473.647,
+       "filmEnd": 473.687
+      },
+      {
+       "word": "to",
+       "start": 27.88,
+       "end": 27.98,
+       "filmStart": 473.797,
+       "filmEnd": 473.897
+      },
+      {
+       "word": "explain",
+       "start": 28.055,
+       "end": 28.68,
+       "filmStart": 473.972,
+       "filmEnd": 474.597
+      },
+      {
+       "word": "a",
+       "start": 28.73,
+       "end": 28.77,
+       "filmStart": 474.647,
+       "filmEnd": 474.687
+      },
+      {
+       "word": "computing",
+       "start": 28.83,
+       "end": 29.51,
+       "filmStart": 474.747,
+       "filmEnd": 475.427
+      },
+      {
+       "word": "engine",
+       "start": 29.605,
+       "end": 30.155,
+       "filmStart": 475.522,
+       "filmEnd": 476.072
+      },
+      {
+       "word": "that",
+       "start": 30.23,
+       "end": 30.305,
+       "filmStart": 476.147,
+       "filmEnd": 476.222
+      },
+      {
+       "word": "had",
+       "start": 30.355,
+       "end": 30.53,
+       "filmStart": 476.272,
+       "filmEnd": 476.447
+      },
+      {
+       "word": "never",
+       "start": 30.605,
+       "end": 30.905,
+       "filmStart": 476.522,
+       "filmEnd": 476.822
+      },
+      {
+       "word": "been",
+       "start": 30.98,
+       "end": 31.205,
+       "filmStart": 476.897,
+       "filmEnd": 477.122
+      },
+      {
+       "word": "built",
+       "start": 31.28,
+       "end": 31.68,
+       "filmStart": 477.197,
+       "filmEnd": 477.597
+      },
+      {
+       "word": "It",
+       "start": 32.4,
+       "end": 32.61,
+       "filmStart": 478.317,
+       "filmEnd": 478.527
+      },
+      {
+       "word": "weaves",
+       "start": 32.685,
+       "end": 33.075,
+       "filmStart": 478.602,
+       "filmEnd": 478.992
+      },
+      {
+       "word": "algebraical",
+       "start": 33.16,
+       "end": 34.165,
+       "filmStart": 479.077,
+       "filmEnd": 480.082
+      },
+      {
+       "word": "patterns",
+       "start": 34.26,
+       "end": 34.95,
+       "filmStart": 480.177,
+       "filmEnd": 480.867
+      },
+      {
+       "word": "she",
+       "start": 35.26,
+       "end": 35.41,
+       "filmStart": 481.177,
+       "filmEnd": 481.327
+      },
+      {
+       "word": "wrote",
+       "start": 35.485,
+       "end": 35.83,
+       "filmStart": 481.402,
+       "filmEnd": 481.747
+      },
+      {
+       "word": "just",
+       "start": 36.41,
+       "end": 36.71,
+       "filmStart": 482.327,
+       "filmEnd": 482.627
+      },
+      {
+       "word": "as",
+       "start": 36.76,
+       "end": 36.885,
+       "filmStart": 482.677,
+       "filmEnd": 482.802
+      },
+      {
+       "word": "the",
+       "start": 36.935,
+       "end": 37.01,
+       "filmStart": 482.852,
+       "filmEnd": 482.927
+      },
+      {
+       "word": "Jacquard",
+       "start": 37.11,
+       "end": 37.685,
+       "filmStart": 483.027,
+       "filmEnd": 483.602
+      },
+      {
+       "word": "loom",
+       "start": 37.76,
+       "end": 38.01,
+       "filmStart": 483.677,
+       "filmEnd": 483.927
+      },
+      {
+       "word": "weaves",
+       "start": 38.085,
+       "end": 38.485,
+       "filmStart": 484.002,
+       "filmEnd": 484.402
+      },
+      {
+       "word": "flowers",
+       "start": 38.585,
+       "end": 39.16,
+       "filmStart": 484.502,
+       "filmEnd": 485.077
+      },
+      {
+       "word": "and",
+       "start": 39.235,
+       "end": 39.335,
+       "filmStart": 485.152,
+       "filmEnd": 485.252
+      },
+      {
+       "word": "leaves",
+       "start": 39.41,
+       "end": 39.97,
+       "filmStart": 485.327,
+       "filmEnd": 485.887
+      }
+     ],
+     "syllablesPerSecond": 3.14,
+     "wpm": 127
+    },
+    {
+     "id": "s12_3",
+     "text": "One last thing. Silk like this was usually woven face down. All this time, we have been looking at the back.",
+     "wav": "audio/narration/s12_3.wav",
+     "start": 42.37,
+     "end": 52.015,
+     "filmStart": 488.287,
+     "filmEnd": 497.932,
+     "wavLead": 0.05,
+     "pauseAfter": 3.4,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "One last thing.",
+       "start": 42.37,
+       "end": 43.77,
+       "filmStart": 488.287,
+       "filmEnd": 489.687
+      },
+      {
+       "text": "Silk like this was usually woven face down.",
+       "start": 44.73,
+       "end": 48.39,
+       "filmStart": 490.647,
+       "filmEnd": 494.307
+      },
+      {
+       "text": "All this time, we have been looking at the back.",
+       "start": 49.11,
+       "end": 52.015,
+       "filmStart": 495.027,
+       "filmEnd": 497.932
+      }
+     ],
+     "words": [
+      {
+       "word": "One",
+       "start": 42.37,
+       "end": 42.79,
+       "filmStart": 488.287,
+       "filmEnd": 488.707
+      },
+      {
+       "word": "last",
+       "start": 42.865,
+       "end": 43.315,
+       "filmStart": 488.782,
+       "filmEnd": 489.232
+      },
+      {
+       "word": "thing",
+       "start": 43.39,
+       "end": 43.77,
+       "filmStart": 489.307,
+       "filmEnd": 489.687
+      },
+      {
+       "word": "Silk",
+       "start": 44.73,
+       "end": 45.23,
+       "filmStart": 490.647,
+       "filmEnd": 491.147
+      },
+      {
+       "word": "like",
+       "start": 45.28,
+       "end": 45.505,
+       "filmStart": 491.197,
+       "filmEnd": 491.422
+      },
+      {
+       "word": "this",
+       "start": 45.605,
+       "end": 45.855,
+       "filmStart": 491.522,
+       "filmEnd": 491.772
+      },
+      {
+       "word": "was",
+       "start": 45.93,
+       "end": 46.105,
+       "filmStart": 491.847,
+       "filmEnd": 492.022
+      },
+      {
+       "word": "usually",
+       "start": 46.18,
+       "end": 46.68,
+       "filmStart": 492.097,
+       "filmEnd": 492.597
+      },
+      {
+       "word": "woven",
+       "start": 46.78,
+       "end": 47.305,
+       "filmStart": 492.697,
+       "filmEnd": 493.222
+      },
+      {
+       "word": "face",
+       "start": 47.405,
+       "end": 47.83,
+       "filmStart": 493.322,
+       "filmEnd": 493.747
+      },
+      {
+       "word": "down",
+       "start": 47.905,
+       "end": 48.39,
+       "filmStart": 493.822,
+       "filmEnd": 494.307
+      },
+      {
+       "word": "All",
+       "start": 49.11,
+       "end": 49.42,
+       "filmStart": 495.027,
+       "filmEnd": 495.337
+      },
+      {
+       "word": "this",
+       "start": 49.495,
+       "end": 49.72,
+       "filmStart": 495.412,
+       "filmEnd": 495.637
+      },
+      {
+       "word": "time",
+       "start": 49.795,
+       "end": 50.245,
+       "filmStart": 495.712,
+       "filmEnd": 496.162
+      },
+      {
+       "word": "we",
+       "start": 50.345,
+       "end": 50.445,
+       "filmStart": 496.262,
+       "filmEnd": 496.362
+      },
+      {
+       "word": "have",
+       "start": 50.47,
+       "end": 50.555,
+       "filmStart": 496.387,
+       "filmEnd": 496.472
+      },
+      {
+       "word": "been",
+       "start": 50.645,
+       "end": 50.82,
+       "filmStart": 496.562,
+       "filmEnd": 496.737
+      },
+      {
+       "word": "looking",
+       "start": 50.895,
+       "end": 51.22,
+       "filmStart": 496.812,
+       "filmEnd": 497.137
+      },
+      {
+       "word": "at",
+       "start": 51.27,
+       "end": 51.31,
+       "filmStart": 497.187,
+       "filmEnd": 497.227
+      },
+      {
+       "word": "the",
+       "start": 51.395,
+       "end": 51.47,
+       "filmStart": 497.312,
+       "filmEnd": 497.387
+      },
+      {
+       "word": "back",
+       "start": 51.545,
+       "end": 52.015,
+       "filmStart": 497.462,
+       "filmEnd": 497.932
+      }
+     ],
+     "syllablesPerSecond": 3.26,
+     "wpm": 141
+    },
+    {
+     "id": "s12_4",
+     "text": "This is the front.",
+     "wav": "audio/narration/s12_4.wav",
+     "start": 55.415,
+     "end": 56.795,
+     "filmStart": 501.332,
+     "filmEnd": 502.712,
+     "wavLead": 0.05,
+     "pauseAfter": 22.0,
+     "source": "kokoro",
+     "sentences": [
+      {
+       "text": "This is the front.",
+       "start": 55.415,
+       "end": 56.795,
+       "filmStart": 501.332,
+       "filmEnd": 502.712
+      }
+     ],
+     "words": [
+      {
+       "word": "This",
+       "start": 55.415,
+       "end": 55.885,
+       "filmStart": 501.332,
+       "filmEnd": 501.802
+      },
+      {
+       "word": "is",
+       "start": 55.96,
+       "end": 56.085,
+       "filmStart": 501.877,
+       "filmEnd": 502.002
+      },
+      {
+       "word": "the",
+       "start": 56.135,
+       "end": 56.21,
+       "filmStart": 502.052,
+       "filmEnd": 502.127
+      },
+      {
+       "word": "front",
+       "start": 56.31,
+       "end": 56.785,
+       "filmStart": 502.227,
+       "filmEnd": 502.702
+      }
+     ],
+     "syllablesPerSecond": 2.9,
+     "wpm": 174
+    }
+   ]
+  }
+ ]
+}

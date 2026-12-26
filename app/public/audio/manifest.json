@@ -1,0 +1,106 @@
+{
+  "about": "Made in code by film/audio/export_app.py, no samples. files: pick one at random. Loops: play from loopStart to loopEnd (seconds).",
+  "cues": {
+    "treadle": {
+      "files": [
+        "treadle-1.wav",
+        "treadle-2.wav",
+        "treadle-3.wav",
+        "treadle-4.wav"
+      ],
+      "gain": 0.6
+    },
+    "griffe-up": {
+      "files": [
+        "griffe-up-1.wav",
+        "griffe-up-2.wav",
+        "griffe-up-3.wav",
+        "griffe-up-4.wav"
+      ],
+      "gain": 0.6
+    },
+    "cylinder-turn": {
+      "files": [
+        "cylinder-turn-1.wav",
+        "cylinder-turn-2.wav",
+        "cylinder-turn-3.wav",
+        "cylinder-turn-4.wav"
+      ],
+      "gain": 0.75
+    },
+    "shuttle": {
+      "files": [
+        "shuttle-1.wav",
+        "shuttle-2.wav",
+        "shuttle-3.wav",
+        "shuttle-4.wav"
+      ],
+      "gain": 0.75
+    },
+    "beat": {
+      "files": [
+        "beat-1.wav",
+        "beat-2.wav",
+        "beat-3.wav",
+        "beat-4.wav"
+      ],
+      "gain": 1.0
+    },
+    "card-press": {
+      "files": [
+        "card-press-1.wav",
+        "card-press-2.wav",
+        "card-press-3.wav",
+        "card-press-4.wav"
+      ],
+      "gain": 0.6
+    },
+    "griffe-down": {
+      "files": [
+        "griffe-down-1.wav",
+        "griffe-down-2.wav",
+        "griffe-down-3.wav",
+        "griffe-down-4.wav"
+      ],
+      "gain": 0.7
+    }
+  },
+  "ui": {
+    "punch": {
+      "files": [
+        "punch-1.wav",
+        "punch-2.wav",
+        "punch-3.wav",
+        "punch-4.wav"
+      ],
+      "gain": 0.8
+    },
+    "click": {
+      "files": [
+        "click-1.wav",
+        "click-2.wav",
+        "click-3.wav"
+      ],
+      "gain": 0.5
+    },
+    "turn-over": {
+      "files": [
+        "turn-over-1.wav",
+        "turn-over-2.wav"
+      ],
+      "gain": 0.7
+    }
+  },
+  "ambience": {
+    "file": "room.mp3",
+    "gain": 0.6,
+    "loopStart": 0.25,
+    "loopEnd": 16.25
+  },
+  "music": {
+    "file": "music.mp3",
+    "gain": 0.5,
+    "loopStart": 0.25,
+    "loopEnd": 66.25
+  }
+}

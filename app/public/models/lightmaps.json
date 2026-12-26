@@ -1,0 +1,29 @@
+{
+ "gain": 4.0,
+ "encoding": "srgb",
+ "nodes": {
+  "RoomWalls": "lm_room.webp",
+  "RoomFloor": "lm_room.webp",
+  "RoomCeiling": "lm_room.webp",
+  "RoomWindow": "lm_room.webp",
+  "LoomFrame": "lm_loom.webp",
+  "LoomFrameStand": "lm_loom.webp",
+  "LoomFrameStandFront": "lm_loom.webp",
+  "BreastBeam": "lm_loom.webp",
+  "LeaseRods": "lm_loom.webp",
+  "ComberBoard": "lm_loom.webp",
+  "Bench": "lm_loom.webp",
+  "CardCradle": "lm_loom.webp",
+  "CardCradleHigh": "lm_loom.webp",
+  "MachineFrame": "lm_loom.webp",
+  "MachineFrameFront": "lm_loom.webp",
+  "PropLamp": "lm_props.webp",
+  "PropWarpBrake": "lm_props.webp",
+  "PropRack": "lm_props.webp",
+  "PropRackCards": "lm_props.webp",
+  "PropTable": "lm_props.webp",
+  "PropQuills": "lm_props.webp",
+  "PropStool": "lm_props.webp",
+  "PropWinder": "lm_props.webp"
+ }
+}

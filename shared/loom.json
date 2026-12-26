@@ -1,0 +1,32 @@
+{
+  "_doc": "Single source of truth for dimensions. Millimetres unless named otherwise. From docs/MECHANISM.md section 10. World: origin on the floor under the fell, centre of the cloth. +X = weaver's right, +Y = towards the back of the loom, +Z = up (Blender). glTF/three.js: (x, z, -y).",
+  "rows": 8, "columns": 50, "columnGapAfter": 26, "columnGap": 14,
+  "machine": {
+    "_doc": "Local frame: u = towards the springs (world +X), v = up from the top of the rest board, w = along the columns (world +Y, column 1 nearest the weaver). u=0 is the front face of the needle board.",
+    "originWorld": { "x": -137.5, "yCentre": 350, "z": 2655 },
+    "columnPitch": 6.85, "needleRowPitch": 6.85, "hookRowPitch": 25,
+    "hookRow1U": 50, "hookWire": 2.2, "hookHeight": 345, "crookReach": 7, "lowerBendLeg": 120, "lowerBendWidth": 10,
+    "needleRow1V": 288, "needleRow8V": 240.05, "needleWire": 1.7, "needlePointU": -12, "needleLoopEndU": 308,
+    "needleTravel": 9, "needleBoard": { "thick": 12, "high": 70, "long": 420 },
+    "springBoxU": [295, 345], "spring": { "diameter": 5, "rest": 35, "pushed": 26 },
+    "knife": { "count": 8, "deep": 22, "thick": 1.8, "leanDeg": 20, "topV": 339, "gapToHook": 1 },
+    "griffeStroke": 96, "idleLift": 6, "antiTwistGridV": 5,
+    "restBoard": { "thick": 19, "wide": 230, "long": 400 },
+    "cylinder": { "face": 62, "length": 430, "centreU": -34, "centreV": 264, "bore": 5.2, "boreDepth": 15, "pegBase": 9, "pegHigh": 13, "travel": 80, "pivotAbove": 420 },
+    "topShaft": { "drumRadius": 60, "pulleyRadius": 150 }
+  },
+  "card": { "length": 416, "width": 62, "thick": 1.2, "hole": 4.5, "pegHole": 9, "lacingHole": 4, "minChain": 8 },
+  "loom": {
+    "frameLength": 2600, "frameWidth": 1300, "postHeight": 1850, "estaseTop": 2000,
+    "clothLineZ": 1000, "mailRestZ": 955, "comberZ": 1185, "lingoTopZ": 755, "lingoLength": 300, "lingoDiameter": 3,
+    "fellY": 0, "mailY": 350, "breastRoller": { "y": -420, "z": 970 }, "clothBeam": { "y": -360, "z": 800, "diameter": 150 }, "warpBeam": { "y": 1750, "z": 900, "diameter": 200 },
+    "clothWidth": 720, "reedBack": 230, "sleyPivotZ": 1950, "shuttle": [250, 35, 25],
+    "treadle": { "length": 1900, "hingeY": 1600, "drop": 240 }, "machineTopZ": 3450, "ceilingZ": 4200
+  },
+  "film": { "repeats": 3, "warpEnds": 1200 },
+  "palette": {
+    "_doc": "warp gold = lifted = hole. weft blue = Raymond blue, the Prussian-blue silk dye of Lyon. madder = a blank pushing back.",
+    "warpGold": "#E3A93B", "weftBlue": "#1D3E73", "madder": "#B8352A", "pasteboard": "#D9C49A",
+    "walnut": "#4A2E1C", "brass": "#B58A3C", "iron": "#3B3E42", "limewash": "#D8D3C4", "night": "#0E1420", "paper": "#F1ECDD"
+  }
+}

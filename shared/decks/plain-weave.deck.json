@@ -1,0 +1,4 @@
+{"format": "jacquard-deck", "version": 1, "name": "Plain weave", "about": "Two cards, over and under: the oldest cloth there is.", "columns": 1, "tie": "straight", "repeats": 20, "warp": "#E9DFC6", "shuttles": [{"name": "Slate", "color": "#4C6272"}], "cards": [
+{"holes":"55"},
+{"holes":"aa"}
+]}

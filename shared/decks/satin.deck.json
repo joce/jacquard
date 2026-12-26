@@ -1,0 +1,10 @@
+{"format": "jacquard-deck", "version": 1, "name": "Satin", "about": "One hole in eight, scattered so that no line shows: the long floats make silk shine.", "columns": 1, "tie": "straight", "repeats": 20, "warp": "#E3A93B", "shuttles": [{"name": "Sea green", "color": "#1F6B63"}], "cards": [
+{"holes":"80"},
+{"holes":"10"},
+{"holes":"02"},
+{"holes":"40"},
+{"holes":"08"},
+{"holes":"01"},
+{"holes":"20"},
+{"holes":"04"}
+]}

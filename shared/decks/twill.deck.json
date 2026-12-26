@@ -1,0 +1,6 @@
+{"format": "jacquard-deck", "version": 1, "name": "Twill", "about": "Each card moves the same holes one thread to the right, so a diagonal line climbs the cloth.", "columns": 1, "tie": "straight", "repeats": 20, "warp": "#E9DFC6", "shuttles": [{"name": "Indigo", "color": "#26355E"}], "cards": [
+{"holes":"cc"},
+{"holes":"66"},
+{"holes":"33"},
+{"holes":"99"}
+]}

@@ -1,0 +1,5 @@
+{
+ "about": "The tune of the film. One column = one eighth note, high bit = top row = highest string (D5), low bit = D4.",
+ "columns": 64,
+ "holes": "01000002040000001000002010000000200010008000000040000000200000000100000204001000200000102000800008001000200040008000000000000000"
+}

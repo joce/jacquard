@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+film/models/
+film/renders/
+*.blend1
+*.log
+film/audio/narration/
+film/lookdev/*.png
+film/lookdev/phases/

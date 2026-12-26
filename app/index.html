@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Punch your own cards, press the treadle and watch a Jacquard loom weave them, line by line.">
+<meta name="theme-color" content="#2c1a10">
+<title>The Jacquard loom</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='7' width='30' height='18' rx='1.500' fill='%23D9C49A'/%3E%3Cg fill='%231a120b'%3E%3Ccircle cx='8' cy='12' r='2.200'/%3E%3Ccircle cx='16' cy='16' r='2.200'/%3E%3Ccircle cx='24' cy='12' r='2.200'/%3E%3Ccircle cx='8' cy='20' r='2.200'/%3E%3C/g%3E%3C/svg%3E">
+<style>#curtain{position:fixed;inset:0;z-index:90;background:#1b100a}</style>
+</head>
+<body>
+<div id="app"><canvas id="loom" aria-label="The loom" role="img"></canvas></div>
+<div id="curtain" role="status"><div><h1>The Jacquard loom</h1><div class="thread"><i></i></div><p>Threading the loom</p></div></div>
+<noscript>This loom needs JavaScript.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

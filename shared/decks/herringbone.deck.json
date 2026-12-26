@@ -1,0 +1,6 @@
+{"format": "jacquard-deck", "version": 1, "name": "Herringbone", "about": "A twill that turns back every eight threads. Still only four cards.", "columns": 2, "tie": "straight", "repeats": 12, "warp": "#D8CDB4", "shuttles": [{"name": "Walnut", "color": "#4A3426"}], "cards": [
+{"holes":"cc99"},
+{"holes":"6633"},
+{"holes":"3366"},
+{"holes":"99cc"}
+]}
