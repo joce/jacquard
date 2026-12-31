@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { installLightmaps } from './common'
+import { newRods, pegPlates, roundOff } from './round'
 import { CLOTH_Y, CYL, layout, LM, MACH, MM, MX, MY, MZ, PAL } from './dims'
 
 export interface Model {
@@ -95,6 +96,9 @@ export async function loadModel(onProgress: (f: number) => void): Promise<Model>
     if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh)
     rest.set(o, { p: o.position.clone(), q: o.quaternion.clone() })
   })
+  if (!greybox) for (const m of meshes) if (/^(LoomFrameStand|CardBatten|Cylinder|Hammer|Catch|CardCradle|Griffe|MachineFrame|NeedleBoard|NeedleRack|TopShaft|LeaseRods|WarpBeam|ClothBeam|BreastBeam)/.test(m.name) && m.geometry.attributes.position.count < 6000) {
+    const g = m.name.startsWith('NeedleBoard') && (m.material as THREE.Material).name === 'brass' ? pegPlates() : roundOff(/^(CardCradle|MachineFrame|LoomFrameStand)/.test(m.name) ? newRods(m.geometry) : m.geometry); if (g !== m.geometry) { m.geometry.dispose(); m.geometry = g }
+  }
   onProgress(1)
   return { group, parts, rest, greybox, meshes }
 }
@@ -172,7 +176,6 @@ function standIn(): THREE.Group {
   const Y = CLOTH_Y - LM.sleyPivotZ * MM
   for (const x of [-0.53, 0.53]) box(sl, 0.035, 1.0, 0.03, x, Y / 2, 0.02, walnut)
   box(sl, 1.3, 0.05, 0.035, 0, Y + 0.075, 0.02, walnut); box(sl, 1.3, 0.09, 0.075, 0, Y - 0.082, 0.035, walnut)
-  for (let i = -120; i <= 120; i++) box(sl, 0.0006, 0.10, 0.006, i * 0.0031, Y, 0.043, iron).castShadow = false
   const sh = node('Shuttle', -0.525, -0.986, 0.0275, sl); box(sh, 0.25, 0.025, 0.035, 0, 0.0125, 0, light)
   const tr = node('Treadle', 0.12, 0.09, -1.6); box(tr, 0.09, 0.035, 1.9, 0, 0, 0.95, walnut); box(tr, 0.5, 0.03, 0.09, 0.15, 0.03, 1.84, walnut)
   const cc = node('CardCradle')

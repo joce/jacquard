@@ -1,7 +1,10 @@
-/** Cords, mails, weights and warp ends. One instance per warp end; the hook that drives it is looked up in a texture. */
+/** Cords, mails, weights and warp ends, those of the selvage too. One instance per warp end; the hook that drives it is looked up in a texture. */
 import * as THREE from 'three'
 import type { LoomRuntime } from '../core/contract'
+import { edgeRow, edgeThreads, SPARE_COLUMN } from '../core/edge'
 import { COMBER_Y, layout, LINGO_LEN, LINGO_Y, MAIL_Y } from './dims'
+import { GLSL_YARN } from './threads'
+import { shedWarp } from './yarn'
 import { bound, GLSL_RIBBON, GLSL_RIBBON_FRAG, instanced, patch, ribbonGeometry, type Patch } from './common'
 
 const MAX_ENDS = 4096
@@ -33,7 +36,10 @@ export interface Harness {
   group: THREE.Group
   warp: THREE.Mesh
   sync(loom: LoomRuntime): void
-  frame(camera: THREE.PerspectiveCamera): void
+  /** `near`: between these x and in front of this z threads.ts draws the warp, so that it runs on into the cloth */
+  frame(camera: THREE.PerspectiveCamera, near: THREE.Vector3 | null): void
+  /** hook, x and a random number for every thread, those of the selvage first */
+  readonly ends: THREE.IUniform
   setQuality(q: number): void
   /** meshes with every material this module may switch to, for compiling ahead */
   variants(): THREE.Object3D[]
@@ -42,53 +48,80 @@ export interface Harness {
   endX(i: number): number
 }
 
-export function buildHarness(): Harness {
+export function buildHarness(row: THREE.IUniform): Harness {
   const group = new THREE.Group()
   const data = new Float32Array(MAX_ENDS * 4)
   const tex = new THREE.DataTexture(data, 256, MAX_ENDS / 256, THREE.RGBAFormat, THREE.FloatType)
   tex.needsUpdate = true
-  const u = { uEnds: { value: tex }, uEndCount: { value: 0 }, uFlip: { value: 0 } }
+  const u = { uRow: row, uEnds: { value: tex }, uEndCount: { value: 0 }, uFlip: { value: 0 }, uCutOff: { value: new THREE.Vector3() }, uShedW: { value: new THREE.Vector2() } }
   const L = layout
 
   /**
    * Two ways to draw a sheet of threads. [0] far: soft filtered lines blended over each other, which stay even at any distance.
    * [1] near: plain solid ribbons smoothed by multisampling, nearest first, so that hidden threads cost nothing and depth is right.
    */
-  const ribbonMat = (key: string, vMain: string, mat: THREE.MeshStandardMaterialParameters, fr: Partial<Patch>) =>
+  const ribbonMat = (key: string, vMain: string, mat: THREE.MeshStandardMaterialParameters, { solid: own, ...fr }: Partial<Patch> & { solid?: Partial<Patch> }) =>
     [false, true].map((solid) => {
       const m = new THREE.MeshStandardMaterial({ transparent: !solid, depthWrite: solid, side: THREE.DoubleSide, ...mat })
       if (solid) (m.defines ??= {}).J_SOLID = 1
       return patch(m, {
         key: `${key}${solid ? 's' : 'b'}`, vPars: GLSL_RIBBON + ENDS, vMain: HEAD + vMain, fPars: FRAG, uniforms: u,
-        fNormal: 'normal = jRibN(normalize(vViewPosition));', ...fr, fColor: solid ? fr.fColor!.replace(/if \(diffuseColor\.a[^;]*discard;/, '') : fr.fColor,
+        fNormal: 'normal = jRibN(normalize(vViewPosition));', ...fr, fColor: solid ? fr.fColor!.replace(/if \(diffuseColor\.a[^;]*discard;/, '') : fr.fColor, ...(solid ? own : {}),
       })
     })
 
   // Warp: round the beam, over and under the lease rods, through the mail, to the fell.
+  const REED_MARK = 0.45 // which point of the last stretch that is
   const warpV = (pts: string, n: number) => /* glsl */ `
     float TT[${n}] = float[${n}](${pts});
     float s = TT[int(position.z + .5)];
     float par = mod(floor(x / max(uPitch, 1e-5) + 1000.), 2.) * 2. - 1.;
     vec3 K[8];
-    K[0] = vec3(x, ${f(L.warpBeam.y)}, ${f(L.warpBeam.z - L.warpBeam.r)});
-    K[1] = vec3(x, ${f(L.warpBeam.y + L.warpBeam.r * 0.7071)}, ${f(L.warpBeam.z - L.warpBeam.r * 0.7071)});
+    /* it leaves the wound beam at the top; the last bit of the way round lies in the winding */
+    K[0] = vec3(x, ${f(L.warpBeam.y + L.warpBeam.r * 0.955)}, ${f(L.warpBeam.z - L.warpBeam.r * 0.25)});
+    K[1] = vec3(x, ${f(L.warpBeam.y + L.warpBeam.r * 0.9925)}, ${f(L.warpBeam.z - L.warpBeam.r * 0.10)});
     K[2] = vec3(x, ${f(L.warpBeam.y + L.warpBeam.r)}, ${f(L.warpBeam.z)});
-    K[3] = vec3(x, ${f(L.lease[1].y)} + par * ${f(L.leaseR + 0.0004)}, ${f(L.lease[1].z)});
-    K[4] = vec3(x, ${f(L.lease[0].y)} - par * ${f(L.leaseR + 0.0004)}, ${f(L.lease[0].z)});
+    float rw = min(uPitch * .33, .0016);
+    K[3] = vec3(x, ${f(L.lease[1].y)} + par * (${f(L.leaseR)} + rw), ${f(L.lease[1].z)});
+    K[4] = vec3(x, ${f(L.lease[0].y)} - par * (${f(L.leaseR)} + rw), ${f(L.lease[0].z)});
     K[5] = vec3(x, jMailY(row) + lift, jMailZ(row));
     K[6] = vec3(x, jClothY, 0.);
     K[7] = K[6];
     int k = min(int(floor(s)), 5); float fr = s - float(k);
     vec3 A = K[k], B = K[k + 1];
+    if (k == 5) {
+      /* one point of the thread lies exactly in the reed, where the threads of a gap are pressed together to make room for the blades */
+      float at = clamp(1. + uReedLay.w / A.z, .02, .998), mid = ${f(REED_MARK)}, c = (floor((x - uReedLay.y) / uReedLay.x) + .5) * uReedLay.x + uReedLay.y;
+      vec3 R = mix(A, B, at); R.x = c + (x - c) * uReedLay.z;
+      if (fr <= mid) { B = R; fr = fr / mid; } else { A = R; fr = (fr - mid) / (1. - mid); }
+    }
     vec3 P = mix(A, B, fr); vec3 T = B - A;
+    /* from here on threads.ts has it: all further points come together there */
+    if (k == 5 && P.z > uCutOff.z && x > uCutOff.x && x < uCutOff.y) { if (A.z > uCutOff.z) { B = A; A = K[5]; T = B - A; } float t = (uCutOff.z - A.z) / (B.z - A.z); P = mix(A, B, t); }
+    if (k == 5) fr = (P.z - K[5].z) / -K[5].z;
     float env = (k == 5 || k == 4 || k == 2) ? sin(fr * 3.14159) : 0.;
     P.y += env * uTremble * (.0016 * sin(uTime * 88. + rnd * 40.) + .0010 * sin(uTime * 61. + x * 60.));
     if (k == 4) P.y -= env * .0025 * (1. - vK.y);
-    jPos = jRibbon(P, T, position.y, min(uPitch * .33, .0016) * (1. + 1.6 * st.b));
+    jLeastPx = 1.1 * st.b;
+    #ifdef J_SOLID
+      /* flat yarn: how wide it looks depends on where one looks from */
+      { vec3 t = normalize(T), s = normalize(cross(t, cameraPosition - P)); jPos = jRibbon(P, T, position.y, length(vec2(uShedW.x * s.x, uShedW.y * length(s.yz)))); vUp = mat3(viewMatrix) * normalize(vec3(0., 1., 0.) - t * t.y); }
+    #else
+      jPos = jRibbon(P, T, position.y, min(uPitch * .33, .0016)); vUp = vec3(0.);
+    #endif
     vWZ = P.z;
   `
-  const warpF: Partial<Patch> = {
-    vPars: GLSL_RIBBON + ENDS + 'out float vWZ;', fPars: FRAG + 'in float vWZ; uniform vec3 uWarpColor;',
+  const warpF: Partial<Patch> & { solid: Partial<Patch> } = {
+    vPars: GLSL_RIBBON + ENDS + 'out float vWZ; out vec3 vUp; uniform vec2 uShedW; uniform vec3 uCutOff;', fPars: FRAG + GLSL_YARN + 'in float vWZ; in vec3 vUp; uniform vec3 uWarpColor; uniform vec2 uShedW; uniform vec4 uRow; vec3 yCol;',
+    solid: {
+      fNormal: /* glsl */ `yCol = diffuseColor.rgb; float yw = uPitch / max(1e-7, uPx * length(vViewPosition));
+        if (yw < 10.5) normal = jRibN(normalize(vViewPosition)); /* too small for any of this to show */ else { vec3 T = normalize(vRibT), S = normalize(vUp), B = cross(T, S), v = normalize(vViewPosition); float x = clamp(vRib.x * vRib.y / max(vRib.z, .6), -1., 1.);
+          float q = atan(dot(v, B) / uShedW.x, dot(v, S) / uShedW.y) + asin(x) * sign(dot(cross(T, v), normalize(vRibS))); normal = normalize(S * cos(q) / uShedW.y + B * sin(q) / uShedW.x);
+          /* the ribbon stands in the middle of the thread, but one sees the front of it */
+          float ct = dot(v, T); vec3 si = normalize(vRibS); float front = sqrt(max(0., 1. - x * x)) * uShedW.x * uShedW.y / length(vec2(uShedW.x * dot(si, B), uShedW.y * dot(si, S))) * ct / sqrt(max(.01, 1. - ct * ct));
+          jYarn(normal, T, S, uShedW.x, uShedW.y, (vWZ + front) / uPitch - uRow.x, yw, diffuseColor.rgb); }`,
+      fOut: 'outgoingLight -= totalSpecular * .8; outgoingLight += jSheen(normalize(vRibT), geometryViewDir, normal, yCol, reflectedLight.directDiffuse / max(diffuseColor.rgb, vec3(.02)), 0., 1.) * mix(1., .35, uDim);',
+    },
     fColor: /* glsl */ `
       diffuseColor.rgb = uWarpColor * (.86 + .28 * vK.z) * mix(1., .16, uDim * (1. - vK.x));
       diffuseColor.a = jCover(); if (diffuseColor.a < .004) discard;`,
@@ -160,7 +193,7 @@ export function buildHarness(): Harness {
     new THREE.MeshStandardMaterial({ color: '#dfe9e4', roughness: 0.08, metalness: 0.1, transparent: true }), {
       key: 'mail', uniforms: u, vPars: ENDS + 'out float vAl;',
       vMain: HEAD + /* glsl */ `
-        float sx = min(.0019, uPitch * 8. * .40); vec3 sc = vec3(sx, .0135, .0010);
+        float sx = min(max(.0019, (min(uPitch * .33, .0016) + .0003) / .54), uPitch * 8. * .40); /* the eye is wide enough for its thread */ vec3 sc = vec3(sx, .0135, .0010);
         vec3 c = vec3(x, jMailY(row) + lift, jMailZ(row));
         float g = max(1., .8 * uPx * distance(cameraPosition, c) / sx);
         vAl = 1. / g;
@@ -176,20 +209,28 @@ export function buildHarness(): Harness {
   const bounds = () => { bound(lingoes, 0, 0.7, -0.35, 0.50); bound(mails, 0, 1, -0.35, 0.42); bound(cords, 0, 1.8, -0.35, 1); bound(warp, 0, 1, -0.9, 1.05) }
   bounds()
 
-  let key = '', n = 0, pitch = 0.0006, hi = 1
+  // Fine threads are blended and leave no depth, so the blur of the distance would take them for the floor below. This sheet, seen by nobody, tells it where the lower threads are.
+  const place = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), patch(new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }), {
+    key: 'place', vMain: 'float zb = -.35 * (.5 - position.y) - .0005; jPos = vec3(position.x * uWidth, jMailY(3.5) - (jMailY(3.5) - jClothY) * (1. + zb / .35) - .0015, zb);' }))
+  place.material.transparent = true; place.renderOrder = 20; place.frustumCulled = false; place.name = 'gen_place'; group.add(place)
+
+  /** all threads, and how many of them stand in the selvage at each side */
+  let key = '', n = 0, edge = 2, pitch = 0.0006, hi = 1
 
   return {
-    group, warp,
+    group, warp, ends: u.uEnds,
     dispose: () => tex.dispose(),
     variants: () => [...warpMat.flat(), ...cordMat.flat(), ...lingoMat].map((m) => new THREE.Mesh(warp.geometry, m)),
-    endX: (i) => (i - (n - 1) / 2) * pitch,
+    endX: (i) => (i + edge - (n - 1) / 2) * pitch,
     sync(loom) {
       const d = loom.deck
       const k = `${loom.ends}|${d.columns}|${d.tie}|${d.repeats}|${loom.threadPitch}`
       if (k === key) return
-      key = k; n = Math.min(MAX_ENDS, loom.ends); pitch = loom.threadPitch * 0.001
+      key = k; edge = edgeThreads(loom.threadPitch); n = Math.min(MAX_ENDS, loom.ends + 2 * edge); pitch = loom.threadPitch * 0.001
+      const last = loom.hookOfEnd(loom.ends - 1)
       for (let i = 0; i < n; i++) {
-        data[i * 4] = loom.hookOfEnd(i)
+        const e = i - edge
+        data[i * 4] = e >= 0 && e < loom.ends ? loom.hookOfEnd(e) : SPARE_COLUMN * 8 + edgeRow(e, loom.ends, last)
         data[i * 4 + 1] = (i - (n - 1) / 2) * pitch
         const h = Math.sin(i * 127.1 + 3.7) * 43758.5453
         data[i * 4 + 2] = h - Math.floor(h)
@@ -198,16 +239,17 @@ export function buildHarness(): Harness {
       u.uEndCount.value = n
       for (const m of all) (m.geometry as THREE.InstancedBufferGeometry).instanceCount = n
     },
-    frame(cam) {
+    frame(cam, near) {
 
       const px = (2 * Math.tan((cam.fov * Math.PI) / 360)) / 900
       const dz = Math.max(0, cam.position.z - 0.02, -0.4 - cam.position.z)
       const out = Math.abs(cam.position.x) - (n * pitch) / 2
       const wide = pitch / (px * Math.max(0.05, Math.hypot(Math.max(0, out), cam.position.y - MAIL_Y, dz)))
-      const k = (wide > 3.2 || (out > 0.1 && wide > 1.1)) ? 1 : 0
+      const [sw, sh] = shedWarp(pitch); u.uShedW.value.set(sw, sh); if (near) u.uCutOff.value.copy(near); else u.uCutOff.value.set(0, 0, 9)
+      const k = near || (wide > 3.2 || (out > 0.1 && wide > 1.1)) ? 1 : 0
       // blended: far threads first; solid: near threads first
       u.uFlip.value = cam.position.x < 0 !== (k === 1) ? 1 : 0
-      warp.material = warpMat[hi][k]; cords.material = cordMat[hi][k]; lingoes.material = lingoMat[k]
+      warp.material = warpMat[hi][k]; cords.material = cordMat[hi][k]; lingoes.material = lingoMat[k]; place.visible = k === 0
     },
     setQuality(q) {
       hi = q > 0 ? 1 : 0

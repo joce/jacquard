@@ -44,7 +44,7 @@ export function buildSection(cards: { mesh: THREE.InstancedBufferGeometry; unifo
     float r = clamp(floor((q.x + 23.975) / 6.85 + .5), 0., 7.); float d = q.x + 23.975 - r * 6.85;
     float px = max(fwidth(q.y), 1e-4); float in_ = clamp((15. - q.y) / px + .5, 0., 1.);
     c = mix(c, jBore(c, d, 2.6), in_);
-    float ax = length(p); c = mix(c, vec3(.20, .21, .23), clamp((7. - ax) / max(fwidth(ax), 1e-4) + .5, 0., 1.));
+    float ax = length(p); c = mix(c, vec3(.34, .35, .37) * (.75 + .5 * smoothstep(-7., 7., p.y - p.x)) * (1. - .5 * smoothstep(6., 7., ax)), clamp((7. - ax) / max(fwidth(ax), 1e-4) + .5, 0., 1.));
     diffuseColor.rgb = c;`)
   prism.matrixAutoUpdate = false
   const nb = MACH.needleBoard

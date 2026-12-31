@@ -14,8 +14,8 @@ import { launch, open } from './browser.ts'
 const OUT = process.env.DIST ?? 'build/app/dist'
 mkdirSync(OUT, { recursive: true })
 if (!process.env.DIST) await build({ logLevel: 'error', build: { outDir: OUT, emptyOutDir: true } })
-const server = await preview({ logLevel: 'error', build: { outDir: OUT }, preview: { port: 5181, strictPort: true } })
-process.env.APP_URL = 'http://localhost:5181/'
+const server = await preview({ logLevel: 'error', build: { outDir: OUT }, preview: { port: Number(process.env.PORT ?? 5181), strictPort: true } })
+process.env.APP_URL = `http://localhost:${process.env.PORT ?? 5181}/`
 const browser = await launch()
 const only = process.argv[2]
 let bad = 0
@@ -466,6 +466,35 @@ await check('phone: tap punches, drag scrolls', async p => {
 await check('the 3D loom starts without errors', async p => {
   await p.keyboard.press('r'); await until(p, 'loom.pickCount >= 1', 30_000)
   for (let i = 1; i <= 8; i++) { await p.keyboard.press(String(i)); await p.waitForTimeout(400) }
+}, { query: '' })
+
+/** Looks straight down on the finished cloth in the real picture and compares the colour in the middle of every crossing with what was woven. -> [crossings, wrong ones] */
+const LOOK = `(async threads => {
+  const { loom, ctx } = jacquard, s = ctx.scene, D = s.debug, pitch = loom.threadPitch / 1000, n = loom.ends, edge = 2, T = D.THREE, cv = document.getElementById('loom'), dir = D.dir, was = dir.update.bind(dir)
+  loom.pause(); loom.scrub(.45); D.threads.setQuality(threads ? 2 : 0)
+  dir.update = (...a) => { was(...a); const c = dir.cam; c.up.set(0, 0, -1); c.position.set(window.LX, 1.26, .1); c.lookAt(window.LX, 1, .1); c.up.set(0, 1, 0); c.fov = 40; c.near = .05; c.clearViewOffset(); c.updateProjectionMatrix(); c.updateMatrixWorld(true); dir.ap = 0 }
+  let all = 0, bad = 0; const flat = document.createElement('canvas'); flat.width = cv.width; flat.height = cv.height; const g = flat.getContext('2d', { willReadFrequently: true })
+  for (const x of [-.27, -.1, .1, .27]) {
+    window.LX = x; for (let i = 0; i < 3; i++) s.render(.016)
+    g.drawImage(cv, 0, 0); const px = g.getImageData(0, 0, cv.width, cv.height)
+    for (let k = loom.pickCount - 1; k > loom.pickCount - 24; k--) for (let i = -edge; i < n + edge; i++) {
+      const v = new T.Vector3((i + .5 - n / 2) * pitch, 1, (loom.pickCount + 1 - k - .5) * pitch).project(dir.cam); if (Math.abs(v.x) > .9 || Math.abs(v.y) > .9) continue
+      const q = 4 * (Math.round((.5 - v.y / 2) * cv.height) * cv.width + Math.round((.5 + v.x / 2) * cv.width)), h = i < 0 || i >= n ? -1 : loom.hookOfEnd(i)
+      const up = h < 0 ? ((i + k) % 2 + 2) % 2 === 0 : (loom.cloth.at(k - loom.clothStart).holes[h >> 3] & (128 >> (h & 7))) !== 0
+      all++; if (px.data[q] > px.data[q + 2] !== up) bad++
+    }
+  }
+  dir.update = was; D.threads.setQuality(D.q); return [all, bad]
+})`
+const look = (p: Page, threads: boolean): Promise<[number, number]> => p.evaluate(`${LOOK}(${threads})`) as Promise<[number, number]>
+await check('real threads and the sheet show what was woven, also after opening the page again', async p => {
+  for (const n of [5, 8, 1]) {
+    await ask(p, `(store.load({ ...store.deck, preset: undefined, columns: 2, tie: 'straight', repeats: 7, warp: '#E3A93B', shuttles: [{ name: 'blue', color: '#1D3E73' }], cards: Array.from({ length: ${n} }, (_, k) => ({ holes: Uint8Array.from([(k * 97 + 45) & 255, (k * 61 + 178) & 255]), shuttle: 0 })) }, 'x'), loom.weave(31, .5), 1)`)
+    await until(p, 'loom.pickCount >= 31'); await p.waitForTimeout(2000) // until the blending of the quick weaving has died away
+    for (const threads of [true, false]) { const [all, wrong] = await look(p, threads); assert.ok(all > 2500, `only ${all} crossings seen`); assert.ok(wrong <= all * 0.002, `${n} cards, ${threads ? 'threads' : 'sheet'}: ${wrong} of ${all} crossings wrong`) }
+  }
+  const woven = await ask<number>(p, 'loom.pickCount'); await p.waitForTimeout(3000); await p.reload(); await p.waitForFunction(() => 'jacquard' in window, null, { timeout: 90_000 }); await p.waitForFunction(() => !document.getElementById('curtain'), null, { timeout: 20_000 })
+  assert.equal(await ask(p, 'loom.pickCount'), woven); const [all, wrong] = await look(p, true); assert.ok(all > 2500 && wrong <= all * 0.002, `after opening again: ${wrong} of ${all} crossings wrong`)
 }, { query: '' })
 
 await check('graphics lost for real, at every stage of a line: the cloth comes back', async p => {

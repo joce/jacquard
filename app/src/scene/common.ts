@@ -18,7 +18,8 @@ export const U = {
   uCut: { value: 0 }, uCutZ: { value: 1 }, uCutCol: { value: 0 },
   uPitch: { value: 0.0006 }, uWidth: { value: 0.72 },
   uWarpColor: { value: new THREE.Color('#E3A93B') },
-  uReed: { value: 0 },
+  /** reed: distance between blades, shift, how much threads are pressed together in a gap, and how far it stands behind the cloth (metres) */
+  uReedLay: { value: new THREE.Vector4(0.0042, 0, 1, 0) },
   uGlow: { value: 1 },
   uSunGain: { value: 0.6 },
   /** half width of the sun shadow map in metres, so that soft edges keep their size */
@@ -26,8 +27,8 @@ export const U = {
 }
 
 export const GLSL_STATE = /* glsl */ `
-uniform float uTime, uPx, uDim, uQuiver, uTremble, uSway, uCut, uCutZ, uCutCol, uPitch, uWidth, uReed;
-uniform vec4 uCyc;
+uniform float uTime, uPx, uDim, uQuiver, uTremble, uSway, uCut, uCutZ, uCutCol, uPitch, uWidth;
+uniform vec4 uCyc, uReedLay;
 uniform sampler2D uState;
 float jSm(float a, float b, float x){ float t = clamp((x-a)/(b-a), 0., 1.); return t*t*(3.-2.*t); }
 float jHash(float n){ return fract(sin(n*12.9898)*43758.5453); }
@@ -55,7 +56,7 @@ const float jMY = ${MY.toFixed(5)};
 const float jClothY = ${CLOTH_Y.toFixed(5)};
 float jMailZ(float r){ return ${MAIL_Z.toFixed(5)} + (3.5 - r) * ${HARNESS_ROW.toFixed(5)}; }
 /* mails at rest hang in the plane of the lower shed, so the shuttle runs clear of every row */
-float jMailY(float r){ return jClothY - ${((CLOTH_Y - MAIL_Y) / -MAIL_Z).toFixed(5)} * abs(jMailZ(r)); }
+float jMailY(float r){ return jClothY - ${((CLOTH_Y - MAIL_Y) / -MAIL_Z).toFixed(5)} * abs(jMailZ(r)) + 1.7 * max(0., min(uPitch * .33, .0016) - .0007); }
 /* how much light a column gets in the cutaway: 0 = in front of the cut and hidden, 1 at the cut, dim far behind */
 float jFade(float col){
   float d = col - uCutCol;
@@ -69,10 +70,11 @@ export const GLSL_RIBBON = /* glsl */ `
 varying vec4 vRib;   /* side -1..1, half width px incl. filter, real radius px, alpha */
 varying vec3 vRibS;  /* side vector in view space */
 varying vec3 vRibT;
+float jLeastPx = 0.; /* a highlighted thread is never drawn thinner than this */
 vec3 jRibbon(vec3 p, vec3 tangent, float side, float radius){
   vec3 v = cameraPosition - p; float d = length(v);
   float px = max(uPx * d, 1e-7);
-  float rp = radius / px;
+  float rp = max(radius / px, jLeastPx);
   #ifdef J_SOLID
     float hw = max(rp, .55);
   #else
@@ -106,6 +108,8 @@ export interface Patch {
   vPars?: string; fPars?: string
   /** sets jPos and jNor in world space (the mesh itself sits at the origin); runs first */
   vMain?: string
+  /** may move worldPosition, the place where the sun's shadow is looked up */
+  vShadow?: string
   /** after map_fragment: may change diffuseColor or discard */
   fColor?: string
   /** after normal_fragment_begin: may change `normal` (view space) */
@@ -151,6 +155,7 @@ export function patch<T extends THREE.Material>(mat: T, p: Patch): T {
         .replace('#include <begin_vertex>', 'vec3 transformed = jPos;')
         .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = jNor;')
     }
+    if (p.vShadow) sh.vertexShader = sh.vertexShader.replace('#include <worldpos_vertex>', `#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\n${p.vShadow}\n#endif`)
     let f = sh.fragmentShader
     f = f.replace('void main() {', `uniform float uTime, uDim, uCut, uCutZ, uCutCol, uPitch, uWidth, uGlow, uPx; uniform vec4 uCyc; uniform sampler2D uState;\n${p.fPars ?? ''}\nvoid main() {`)
     if (p.fColor) f = f.replace('#include <map_fragment>', `#include <map_fragment>\n${p.fColor}`)

@@ -1,49 +1,35 @@
-/** The weft in progress: from the selvage it was last beaten in, across the shed to the shuttle, then drawn straight and beaten. */
+/** The weft in progress: one thread with the last line: round the outermost warp thread in a bow, across the shed to the shuttle, then drawn straight and beaten. The way it takes is worked out in beat.ts. */
 import * as THREE from 'three'
-import { CLOTH_Y } from './dims'
+import { TURN, WEFT_POINTS, weftPath, weftRadius, type V3 } from './beat'
+import { GLSL_HOLE, type Cloth } from './cloth'
 import { GLSL_RIBBON, GLSL_RIBBON_FRAG, patch, ribbonGeometry, silk } from './common'
 
-export interface Weft { mesh: THREE.Mesh; frame(p: number, dir: number, halfWidth: number, shuttleX: number, shuttleZ: number, reed: number, color: string, pitch: number): void }
+export interface Weft { mesh: THREE.Mesh; frame(p: number, dir: number, halfWidth: number, color: string, pitch: number, dry: boolean): void }
 
-export function buildWeft(): Weft {
-  const u = { uW0: { value: new THREE.Vector4() }, uW1: { value: new THREE.Vector4() }, uWCol: { value: new THREE.Color() } }
-  const mat = patch(new THREE.MeshStandardMaterial({ transparent: true, side: THREE.DoubleSide, roughness: 0.4 }), {
-    key: 'weft', uniforms: u, vPars: GLSL_RIBBON + 'uniform vec4 uW0, uW1; out float vShow;',
-    /* uW0: start x, end x, end z, slack; uW1: radius, straight 0..1, y drop at the shed, visible */
+export function buildWeft(cloth: Cloth['uniforms']): Weft {
+  const path: V3[] = [], full: number[] = []
+  const u = { ...cloth, uWay: { value: Array.from({ length: WEFT_POINTS }, () => new THREE.Vector4()) }, uWCol: { value: new THREE.Color() } }
+  const mat = patch(new THREE.MeshStandardMaterial({ alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.8 }) /* soft edges by coverage: a blended rim would hide the threads behind it */, {
+    key: 'weft', uniforms: u, vPars: GLSL_RIBBON + `out vec2 vAt; uniform vec4 uWay[${WEFT_POINTS}]; /* and the radius there */`,
     vMain: /* glsl */ `
-      vec3 P[2];
-      for (int k = 0; k < 2; k++) {
-        float t = clamp(position.x + float(k) * .01, 0., 1.);
-        float x = mix(uW0.x, uW0.y, t);
-        /* from the edge of the cloth to the shuttle; loose at first, then drawn straight; the reed pushes the far part home */
-        float z = max(uW0.z * mix(1. - pow(1. - t, 1.7), t, uW1.y), -uReed * .001 - .0002);
-        float y = ${CLOTH_Y.toFixed(3)} - uW1.z * smoothstep(0., .20, -z) + .0004;
-        z += uW0.w * sin(t * 6.3) * sin(t * 3.14159) * .6; y += abs(uW0.w) * .3 * sin(t * 12.6) * (1. - t);
-        P[k] = vec3(x, y, z);
-      }
-      if (uW1.w < .5) { P[0] = vec3(0., -9., 0.); P[1] = P[0] + vec3(1.,0.,0.); }
-      jPos = jRibbon(P[0], P[1] - P[0] + vec3(1e-6, 0., 0.), position.y, uW1.x); vShow = 1.;`,
-    fPars: GLSL_RIBBON_FRAG + 'uniform vec3 uWCol;',
-    fColor: 'diffuseColor.rgb = uWCol * mix(1., .85, uDim); diffuseColor.a = jCover(); if (diffuseColor.a < .004) discard;',
+      int i = int(position.z + .5); vec3 P = uWay[i].xyz;
+      vec3 T = normalize(uWay[min(i + 1, ${WEFT_POINTS - 1})].xyz - P + 1e-7) + normalize(P - uWay[max(i - 1, 0)].xyz + 1e-7);
+      jLeastPx = 1.1; jPos = jRibbon(P, T, position.y, uWay[i].w); vAt = jPos.xz;`,
+    fPars: GLSL_RIBBON_FRAG + GLSL_HOLE + 'uniform vec4 uRow; uniform vec3 uWCol; in vec2 vAt;',
+    // at the edge of the cloth the lifted threads have closed over it already: there it runs under them, as it will in the cloth
+    fColor: 'if (vAt.y > 0. && abs(vAt.x) < uWidth * .5 && uRow.z < .5) { float q = vAt.x / uPitch + uClothN.x * .5, i = floor(q); if (abs(q - i - .5) < .36 && jHole(i, uRow.y) > .5) discard; }\n' +
+      'diffuseColor.rgb = uWCol * mix(1., .85, uDim); diffuseColor.a = jCover(); if (diffuseColor.a < .004) discard;',
     fNormal: 'normal = jRibN(normalize(vViewPosition));',
     fEmissive: 'totalEmissiveRadiance += uWCol * .22 * uGlow;',
+    fOut: 'outgoingLight -= totalSpecular * .8;', // silk shines in its own colour: a white gloss under the warm sun would turn the blue to purple
   })
-  const mesh = new THREE.Mesh(ribbonGeometry(40, 1), mat)
-  mesh.frustumCulled = false; mesh.renderOrder = 12; mesh.name = 'gen_weft'
+  const mesh = new THREE.Mesh(ribbonGeometry(WEFT_POINTS, 1), mat)
+  mesh.frustumCulled = false; mesh.name = 'gen_weft'
   return {
     mesh,
-    frame(p, dir, hw, sx, sz, reed, color, pitch) {
-      u.uWCol.value.copy(silk(color))
-      // The thread always runs from the edge where it was last beaten in to the shuttle. Once beaten, the new line belongs to the cloth.
-      const beaten = p >= 0.75
-      const start = beaten ? dir * hw : -dir * hw
-      const inBox = beaten || p < 0.38
-      const end = sx - Math.sign(sx - start) * 0.09
-      const drawn = beaten ? 0 : THREE.MathUtils.smoothstep(p, 0.54, 0.62)
-      const z = p > 0.55 && !beaten ? -0.2065 : Math.min(sz, 0)
-      const slack = inBox ? 0 : 0.006 * THREE.MathUtils.smoothstep(p, 0.38, 0.45) * (1 - drawn)
-      u.uW0.value.set(start, end, z, slack)
-      u.uW1.value.set(Math.max(0.0003, Math.min(0.0016, pitch * 0.4)), drawn, inBox ? 0.008 : 0.022 * (1 - THREE.MathUtils.smoothstep(p, 0.6, 0.75)), 1)
+    frame(p, dir, hw, color, pitch, dry) {
+      u.uWCol.value.copy(silk(color)); const r = weftRadius(pitch), wide = TURN.r * pitch
+      weftPath(p, dir, hw, pitch, dry, path, full).forEach((q, i) => u.uWay.value[i].set(q[0], q[1], q[2], r + (wide - r) * full[i]))
     },
   }
 }

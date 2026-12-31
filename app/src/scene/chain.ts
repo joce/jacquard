@@ -14,6 +14,12 @@ const G1X = layout.railX0, RAILY = layout.railY
 const HIGH_Y = 2.9
 /** cards between the prism's lower inner corner and the front bar */
 const A1 = 8.5
+/** length of chain between prism and high bar against the straight line */
+const SLACK = 1.018
+/** a card on the front bar tips over when about so much of it is past the bar (after the first whole card) */
+const TIP = 1.45
+/** joints on either side of a bar that give way when a joint passes over it */
+const NEAR = 8
 /** from this many cards on, the chain runs through the cradle */
 export const LONG = 38
 /** cards drawn at most: sixteen folds. Longer chains have their seam deep in the folds. */
@@ -97,27 +103,72 @@ function rigid(n: number, at: (i: number) => P2, w: (i: number) => number, round
   }
 }
 
+/** a bar the chain lies on: k = joint nearest to it, side +1 where the bar touches the outer face, prism/outTo = ends of the stretch that gives way */
+export interface Bar { G: P2; k: number; side: number; R: number; prism: number; outTo: number; lift: number; wires: Set<number> }
+/**
+ * Keeps the cards round joint k out of the bar. The statics balance ONE card on the bar; when a joint passes, its neighbour has to
+ * rest on the wood too: the joint then rides a little above the bar, with both cards touching it. Port of _clear in film/loomlib/chain.py.
+ */
+function clear(b: Bar, N: number, at: (material: number) => P2, rounds = 400): void {
+  const { G, k, side, R } = b, back = side < 0 ? Math.max(3, k - b.prism) : Math.max(NEAR, k - b.outTo), on = side > 0 ? NEAR : Math.max(NEAR, b.outTo - k), m = back + on + 1
+  const P: P2[] = [], w: number[] = [], lo = back - (side > 0 ? 6 : 3), hi = back + 3
+  for (let i = 0; i < m; i++) {
+    const q = mod(k + i - back, N), p = at(q); P.push(p)
+    w.push(i === 0 || i === m - 1 || (k + i - back - b.prism) * side >= 0 ? 0 : q === b.lift ? 0.1 : b.wires.has(q) && Math.hypot(p[0] - G[0], p[1] - G[1]) > 1.2 * L ? 0 : 1)
+  }
+  for (let it = 0; it < rounds; it++) {
+    let worst = 0
+    for (let i = lo; i < hi; i++) {
+      const a = P[i], c = P[i + 1]; let dx = c[0] - a[0], dy = c[1] - a[1]; const q = Math.max(1e-9, Math.hypot(dx, dy)); dx /= q; dy /= q
+      const t = ((G[0] - a[0]) * dx + (G[1] - a[1]) * dy) / q
+      if (!(t > 0 && t < 1)) continue
+      let nx = dy * side, ny = -dx * side
+      if (side > 0 && i < back - 1 && nx < 0) { nx = -nx; ny = -ny }      // a fold that swings under the front bar: back into the cradle
+      const cut = R - ((G[0] - a[0]) * nx + (G[1] - a[1]) * ny); if (cut <= 0) continue
+      worst = Math.max(worst, cut); const s = w[i] * (1 - t) ** 2 + w[i + 1] * t * t; if (s <= 0) continue
+      const ea = (cut * w[i] * (1 - t)) / s, ec = (cut * w[i + 1] * t) / s; a[0] -= nx * ea; a[1] -= ny * ea; c[0] -= nx * ec; c[1] -= ny * ec
+    }
+    for (let i = lo; i <= hi; i++) { const x = P[i][0] - G[0], y = P[i][1] - G[1], q = Math.hypot(x, y); if (q < R && q > 1e-9 && w[i]) { worst = Math.max(worst, R - q); P[i][0] = G[0] + (x / q) * R; P[i][1] = G[1] + (y / q) * R } }
+    if (it === 0 && worst < 1e-6) return
+    for (let i = 0; i + 1 < m; i++) {
+      const a = P[i], c = P[i + 1], dx = c[0] - a[0], dy = c[1] - a[1], q = Math.max(1e-9, Math.hypot(dx, dy)), s = w[i] + w[i + 1]; if (!s) continue
+      worst = Math.max(worst, Math.abs(q - L) * 0.2); const e = (q - L) / q / s
+      a[0] += dx * e * w[i]; a[1] += dy * e * w[i]; c[0] -= dx * e * w[i + 1]; c[1] -= dy * e * w[i + 1]
+    }
+    if (worst < 2e-5) break
+  }
+}
+
 interface Cradle { high: P2; A2: number; sp: number; drop: number }
 const cradles = new Map<number, Cradle>()
 function cradle(N: number): Cradle {
   let c = cradles.get(N)
   if (!c) {
-    const drop = (HIGH_Y - RAILY) / L, tx = CYL.x - CYL.half, ty = CYL.y + CYL.half
+    const drop = (HIGH_Y - RAILY) / L + 0.3 /* the way round the bar takes a little more than the height */, tx = CYL.x - CYL.half, ty = CYL.y + CYL.half
     let m = 40, width = 0, high: P2 = [0, 0], A2 = 0
-    for (let i = 0; i < 8; i++) { width = Math.min(Math.abs(layout.railX1 - layout.railX0), L + 0.03 + m * 0.005); high = [G1X - width, HIGH_Y]; A2 = (Math.hypot(tx - high[0], ty - high[1]) * 1.012) / L; m = N - 2 - A1 - A2 - 1 - drop }
-    c = { high, A2, sp: (width - L) / m, drop }; cradles.set(N, c)
+    for (let i = 0; i < 8; i++) { width = Math.min(Math.abs(layout.railX1 - layout.railX0), TIP * L + 0.03 + m * 0.005); high = [G1X - width, HIGH_Y]; A2 = (Math.hypot(tx - high[0], ty - high[1]) * SLACK) / L; m = N - 2 - A1 - A2 - 1 - drop }
+    c = { high, A2, sp: (width - TIP * L) / m, drop }; cradles.set(N, c)
   }
   return c
 }
 /** where the high bar has to stand for a chain of N cards (undefined: no bar needed) */
 export const highBar = (N: number): P2 | undefined => (N < LONG ? undefined : cradle(N).high)
 
-/** card on the bar whose end, r beyond it, is one card from the wire R */
-function triangle(r: number, R: P2): [P2, P2] {
-  const C: P2 = [G1X, RAILY + BAR_R], x = R[0] - C[0], y = R[1] - C[1], q = Math.hypot(x, y)
-  const ca = Math.min(1, Math.max(-1, (r * r + q * q - L * L) / (2 * Math.max(r, 1e-9) * q))), u = Math.min(1, r / (0.35 * L)), TAU = Math.PI * 2
-  const ang = Math.PI + (((Math.atan2(y, x) % TAU) + TAU) % TAU + Math.acos(ca) - Math.PI) * u * u * (3 - 2 * u)
-  return [C, [Math.cos(ang), Math.sin(ang)]]
+/** way of a wire from the front bar along the rails, t cards after it passed the bar: pushed by the stiff cards, then packed */
+const along = (t: number, sp: number): number => (t < TIP ? t * L : TIP * L + (t - TIP) * sp)
+/**
+ * 1 < t < 2: one card between the wire R and the card that lies on the front bar. The two lie flat and push the wire along, until the
+ * card on the bar tips over by its own weight and the joint b between them drops into the cradle.
+ */
+function over(t: number, sp: number): { R: P2; a: P2; b: P2 } {
+  const r = (t - 1) * L, rho = Math.hypot(r, BAR_R), reach = Math.acos(BAR_R / rho), flat = Math.PI / 2 + reach, TAU = Math.PI * 2
+  let u = Math.min(1, Math.max(0, (t - TIP + 0.05) / 0.24)); u = u * u * (3 - 2 * u)
+  const R: P2 = [G1X - along(t, sp), RAILY + BAR_R], x = R[0] - G1X, y = R[1] - RAILY, q = Math.hypot(x, y)
+  const low = (((Math.atan2(y, x) % TAU) + TAU) % TAU) + Math.acos(Math.min(1, Math.max(-1, (rho * rho + q * q - L * L) / (2 * rho * q)))), w = flat + (low - flat) * u
+  const b: P2 = [G1X + rho * Math.cos(w), RAILY + rho * Math.sin(w)]
+  if (u < 1) R[0] = b[0] - Math.sqrt(L * L - (b[1] - R[1]) ** 2)      // the wire gives way to the card
+  const k = L / Math.max(r, 1e-9), cx = G1X + BAR_R * Math.cos(w - reach), cy = RAILY + BAR_R * Math.sin(w - reach)
+  return { R, a: [b[0] + (cx - b[0]) * k, b[1] + (cy - b[1]) * k], b }
 }
 const mod = (a: number, n: number): number => ((a % n) + n) % n
 
@@ -128,8 +179,10 @@ export interface Shape {
   free: Float32Array
   /** wires on the rails */
   rods: P2[]
+  /** the bars it lies on (none for a short chain) */
+  bars: Bar[]
 }
-export const newShape = (n: number): Shape => ({ x: new Float64Array(n).fill(NaN), y: new Float64Array(n).fill(NaN), free: new Float32Array(n), rods: [] })
+export const newShape = (n: number): Shape => ({ x: new Float64Array(n).fill(NaN), y: new Float64Array(n).fill(NaN), free: new Float32Array(n), rods: [], bars: [] })
 
 /**
  * Chain of N cards (N >= 8). `turn` = quarter turns made: its whole part is the number of the card pressed on the needles,
@@ -140,7 +193,7 @@ export function solveChain(N: number, turn: number, travelMm: number, out: Shape
   const cor = prismCorners(travelMm, Math.max(0, (turn - n) * 90))
   // keep the numbers small: only their value modulo N matters
   turn -= n; n = mod(n, N); turn += n
-  out.rods.length = 0
+  out.rods.length = 0; out.bars.length = 0
   const put = (k: number, p: P2[]): void => { const m = p.length - 1; for (let i = 0; i <= m; i++) { const q = mod(k + i, N); out.x[q] = p[i][0]; out.y[q] = p[i][1]; const w = Math.min(1, Math.max(0, Math.min(i, m - i) - 0.5) / 4); out.free[q] = w * w * (3 - 2 * w) } }
   const corners = (order: number[], table: Record<number, number>, s: number): void => { for (const q of order) { const k = mod(n + table[q], N); out.x[k] = cor[q][0]; out.y[k] = cor[q][1]; out.free[k] = 0; if (q === s) break } }
 
@@ -167,14 +220,14 @@ export function solveChain(N: number, turn: number, travelMm: number, out: Shape
   const fold = N >= 64 ? 12 : 6
   const isRod = (k: number): boolean => { const q = mod(k, N); return q % fold === 0 && (q === 0 || N - q >= fold >> 1) }
   const rk: number[] = [], pos = new Map<number, P2>()
-  for (let k = ai + 1; k < a1; k++) if (isRod(k) && k > ki + lay.drop) { pos.set(k, [k > k1 - 1 ? G1X - (k1 - k) * L : G1X - L - (k1 - 1 - k) * lay.sp, RAILY + BAR_R]); rk.push(k) }
+  for (let k = ai + 1; k < a1; k++) if (isRod(k) && k > ki + lay.drop) { pos.set(k, k1 - k > 1 && k1 - k < 2 && k === a1 - 2 ? over(k1 - k, lay.sp).R : [G1X - along(k1 - k, lay.sp), RAILY + BAR_R]); rk.push(k) }
   const r0 = rk[0], r1 = rk[rk.length - 1], G1: P2 = [G1X, RAILY]
 
   const front = memo((s: number) => {
     const J = n + EXIT[s], mIn = J - a1, mOut = a1 - 1 - r1, R = pos.get(r1)!
     let a: P2, b: P2
     if (mOut === 0) { b = R; a = [b[0] + L, b[1]] }
-    else if (mOut === 1) { const [C, d] = triangle((1 - f1) * L, R); a = [C[0] - f1 * L * d[0], C[1] - f1 * L * d[1]]; b = [C[0] + (1 - f1) * L * d[0], C[1] + (1 - f1) * L * d[1]] }
+    else if (mOut === 1) { const o = over(Math.max(k1 - r1, 1 + 1e-6), lay.sp); a = o.a; b = o.b }
     else [a, b] = seesaw(G1, -1, f1, (q) => hang(q, cor[s], mIn, true).at0, (q) => hang(q, R, mOut, true).at0, 100, 300)
     return [hang(a, cor[s], mIn).p, hang(R, b, mOut).p]
   })
@@ -197,6 +250,11 @@ export function solveChain(N: number, turn: number, travelMm: number, out: Shape
   // the cards that lie across the two bars may slide a little, so that every card keeps its width while a wire lands on the rails
   for (const k of [a1, a1 - 1, ai, ai + 1]) out.free[mod(k, N)] = 0.06
   corners([1, 2, 3], EXIT, se); corners([0, 3, 2], ENTRY, si)
+  const wires = new Set(rk.map((k) => mod(k, N)))
+  out.bars.push({ G: G1, k: f1 < 0.5 ? a1 : a1 - 1, side: 1, R: BAR_R, prism: n + EXIT[se], outTo: r1 - 1, lift: -1, wires }, { G: lay.high, k: fi < 0.5 ? ai : ai + 1, side: -1, R: BAR_R + CARD.thick, prism: n + ENTRY[si] - N, outTo: r0 + 1, lift: mod(r0, N), wires })
+  const pts: P2[] = Array.from({ length: N }, (_, i): P2 => [out.x[i], out.y[i]])
+  for (const b of out.bars) clear(b, N, (q) => pts[q])
+  for (let i = 0; i < N; i++) { out.x[i] = pts[i][0]; out.y[i] = pts[i][1] }
   for (let k = ai - 1; k <= a1; k++) if (isRod(k)) { const q = mod(k, N); out.free[q] = 0; out.rods.push([out.x[q], out.y[q]]) }
 }
 function memo<T>(f: (s: number) => T): (s: number) => T { const m = new Map<number, T>(); return (s) => { if (!m.has(s)) m.set(s, f(s)); return m.get(s)! } }
@@ -255,6 +313,7 @@ export class Chain {
       this.at[i][0] = x[i] + dx * k + this.ox[i] * o; this.at[i][1] = y[i] + dy * k * 0.6 + this.oy[i] * o
     }
     rigid(this.n, (i) => this.at[i], (i) => f[i], 10, true)
+    for (const b of this.shape.bars) clear(b, this.n, (q) => this.at[q], 150)      // the sway must not push a card into a bar either
     return true
   }
   /** joint j counted from the pressed card `base`, sway included */

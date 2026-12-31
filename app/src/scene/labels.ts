@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import type { LoomRuntime } from '../core/contract'
 import { cylinderTravel, griffe, hookState, reed as reedAt, shuttle as shuttleAt } from '../core/cycle'
+import { reedBehind } from './beat'
 import type { Cards } from './cards'
 import type { Named } from './cameras'
 import { CLOTH_Y, colOffset, COL_SPAN, colZ, COMBER_Y, CYL, eyeY, HOOK_DZ, layout, LINGO_Y, MACH, MAIL_Y, mailZ, MM, MX, MY, MZ, rowX } from './dims'
@@ -9,7 +10,7 @@ import type { Harness } from './harness'
 import type { Model } from './model'
 
 export type Hit = { hook: number; card?: number } | { part: string; card?: number } | null
-export interface PickContext { cam: THREE.PerspectiveCamera; w: number; h: number; loom: LoomRuntime; view: Named; cutCol: number; harness: Harness; cards: Cards; model: Model; phase: number; width: number; ins: { left: number; right: number; top: number; bottom: number } }
+export interface PickContext { cam: THREE.PerspectiveCamera; w: number; h: number; loom: LoomRuntime; view: Named; cutCol: number; harness: Harness; cards: Cards; model: Model; phase: number; /** of the pattern, without the selvage */ width: number; /** of the selvage at one side */ edge: number; ins: { left: number; right: number; top: number; bottom: number } }
 
 const v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3()
 const project = (c: PickContext, p: THREE.Vector3): { x: number; y: number; z: number } => { v.copy(p).project(c.cam); return { x: (v.x * 0.5 + 0.5) * c.w, y: (0.5 - v.y * 0.5) * c.h, z: v.z } }
@@ -20,7 +21,7 @@ function anchors(c: PickContext): Record<string, [number, number, number]> {
   const p = c.phase, h = griffe(p), s = cylinderTravel(h) * MM, col = c.view === 'hooks' ? c.cutCol : 0, z = colZ(col)
   const bits = Array.from({ length: 8 }, (_, r) => c.loom.raised(col * 8 + r))
   const up = Math.max(0, bits.indexOf(true)), hs = hookState(p, up + 1, bits[up], false)
-  const cx = CYL.x - s, hw = c.width / 2, rd = c.loom.dry ? 0 : reedAt(p) * MM
+  const cx = CYL.x - s, hw = c.width / 2, rd = reedBehind(c.loom.dry ? 0 : reedAt(p))
   const front = c.view === 'hooks' ? z : MZ + 0.2
   const J = c.cards.joints, k = Math.min(9, c.cards.slots - 2) * 4 // a card on the strand that comes in over the top
   return {
@@ -92,6 +93,8 @@ export function pickAt(c: PickContext, x: number, y: number): Hit {
   // cloth and warp: the plane of the fell
   if (Math.abs(d.y) > 1e-4 && c.view !== 'hooks' && c.view !== 'cards') {
     const t = (CLOTH_Y - o.y) / d.y, hx = o.x + d.x * t, hz = o.z + d.z * t, hw = c.width / 2
+    // the selvage belongs to no hook
+    if (t > 0 && Math.abs(hx) >= hw && Math.abs(hx) < hw + c.edge && hz > -1.75 && hz < layout.breast.z && c.view !== 'loom') return { part: hz >= 0 ? 'cloth' : hz > -0.35 ? 'shed' : 'warp' }
     if (t > 0 && Math.abs(hx) < hw && hz > -1.75 && hz < layout.breast.z) {
       const pitch = c.width / L.ends, px = project(c, a.set(hx, CLOTH_Y, hz)), qx = project(c, b.set(hx + pitch, CLOTH_Y, hz)), wide = Math.hypot(px.x - qx.x, px.y - qx.y)
       const end = Math.min(L.ends - 1, Math.max(0, Math.floor((hx + hw) / pitch)))

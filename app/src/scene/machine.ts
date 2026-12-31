@@ -1,6 +1,7 @@
-/** Hooks, needles and springs: 400 of each, posed in the vertex shader from the cards and the phase. */
+/** Hooks, needles and springs: 400 of each and eight spare hooks for the selvage, posed in the vertex shader from the cards and the phase. */
 import * as THREE from 'three'
-import { MACH, HOOKS, MX } from './dims'
+import { SPARE_COLUMN } from '../core/edge'
+import { MACH, MX } from './dims'
 import { bound, instanced, patch, tubeGeometry } from './common'
 
 const V = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z)
@@ -58,7 +59,7 @@ function wires(name: string, geo: THREE.BufferGeometry, body: string, mat: THREE
   const m = patch(new THREE.MeshStandardMaterial({ transparent: true, ...mat }), {
     key: `wire-${name}`, uniforms, vPars: COMMON_V, vMain: HEAD + body, fPars: COMMON_F, fColor: F_COLOR, fEmissive: F_GLOW, fOut: 'outgoingLight *= vK.y;',
   })
-  const mesh = new THREE.Mesh(instanced(geo, HOOKS), m)
+  const mesh = new THREE.Mesh(instanced(geo, 400), m)
   bound(mesh, 0, 2.87, -0.35, 0.45)
   mesh.name = `gen_${name}`
   mesh.userData.first = uniforms.uFirst
@@ -130,7 +131,7 @@ export function buildMachine(): Machine {
         const inner = i >= 2
         m.visible = !inner || cut > 0.02
         m.userData.first.value = c0 * 8
-        m.geometry.instanceCount = Math.min(50 - c0, inner ? (cut > 0.5 ? 9 : 50) : 50) * 8
+        m.geometry.instanceCount = i === 0 ? (SPARE_COLUMN + 1 - c0) * 8 : Math.min(50 - c0, inner ? (cut > 0.5 ? 9 : 50) : 50) * 8
       })
     },
   }

@@ -2,12 +2,14 @@
 import * as THREE from 'three'
 import type { LoomRuntime, SceneApi, ViewName } from '../core/contract'
 import { frame as cycleFrame } from '../core/cycle'
+import { edgeThreads, SPARE_COLUMN, spareUp } from '../core/edge'
 import { buildCards, type Cards } from './cards'
+import { reedBehind, reedLayout, shuttleRaise, sleyAngle } from './beat'
 import { Director, SHOTS, type Named } from './cameras'
 import { catchAngle } from './catch'
 import { turnAt } from './chain'
 import { buildCloth, type Cloth } from './cloth'
-import { installSunMask, silk, sunMaskGLSL, U } from './common'
+import { installSunMask, patch, silk, sunMaskGLSL, U } from './common'
 import { CLOTH_Y, colZ, layout, LM, MACH, MM } from './dims'
 import { buildHarness, type Harness } from './harness'
 import { labelAnchors, pickAt, type Hit, type PickContext } from './labels'
@@ -15,8 +17,10 @@ import { buildLinkage, type Linkage } from './linkage'
 import { buildMachine, type Machine } from './machine'
 import { loadLightmaps, loadModel, type Model } from './model'
 import { Post } from './post'
+import { buildReed, type Reed } from './reed'
 import { buildRoom, type Room } from './room'
 import { buildSection, type Section } from './section'
+import { buildThreads, type Threads } from './threads'
 import { buildWeft, type Weft } from './weft'
 
 const D2R = Math.PI / 180
@@ -52,9 +56,10 @@ class LoomScene implements SceneApi {
   private loom!: LoomRuntime
   private dir = new Director()
   private post!: Post; private room!: Room; private model!: Model; private machine!: Machine; private harness!: Harness
-  private cards!: Cards; private cloth!: Cloth; private weft!: Weft; private section!: Section; private linkage!: Linkage
-  private state = new Uint8Array(8 * 50 * 4)
-  private stateTex = new THREE.DataTexture(this.state, 8, 50, THREE.RGBAFormat, THREE.UnsignedByteType)
+  private cards!: Cards; private cloth!: Cloth; private weft!: Weft; private section!: Section; private linkage!: Linkage; private reed!: Reed; private threads!: Threads
+  /** the 400 hooks, and the eight spare ones that weave the selvage */
+  private state = new Uint8Array(8 * (SPARE_COLUMN + 1) * 4)
+  private stateTex = new THREE.DataTexture(this.state, 8, SPARE_COLUMN + 1, THREE.RGBAFormat, THREE.UnsignedByteType)
   private w = 1440; private h = 900; private dpr = 1
   private q = 1; private mode: 'auto' | 'low' | 'medium' | 'high' = 'auto'; private scale = 1
   private times: number[] = []; private settle = 0;
@@ -89,12 +94,12 @@ class LoomScene implements SceneApi {
     this.room = await buildRoom(r, this.scene)
     this.model = await loadModel((f) => onProgress(0.05 + 0.5 * f))
     this.baked = await loadLightmaps(this.model)
-    this.prepareModel()
-    this.machine = buildMachine(); this.harness = buildHarness(); this.cards = buildCards(); this.cloth = buildCloth(); this.weft = buildWeft()
+    this.prepareModel(); this.hangReed(); this.dressBeam()
+    this.machine = buildMachine(); this.cards = buildCards(); this.cloth = buildCloth(); this.harness = buildHarness(this.cloth.uniforms.uRow); this.weft = buildWeft(this.cloth.uniforms); this.threads = buildThreads(this.cloth, this.harness.ends)
     const cardMesh = this.cards.group.getObjectByName('gen_cards') as THREE.Mesh<THREE.InstancedBufferGeometry>
     this.section = buildSection({ mesh: cardMesh.geometry, uniforms: this.cards.uniforms })
     this.linkage = buildLinkage()
-    this.scene.add(this.room.group, this.model.group, this.machine.group, this.harness.group, this.cards.group, this.cloth.group, this.weft.mesh, this.section.group, this.linkage.group)
+    this.scene.add(this.room.group, this.model.group, this.machine.group, this.harness.group, this.cards.group, this.cloth.group, this.weft.mesh, this.threads.group, this.section.group, this.linkage.group)
     this.post = new Post(r)
     this.q = this.top = this.guess()
     this.applyQuality()
@@ -122,9 +127,9 @@ class LoomScene implements SceneApi {
    */
   private async warmUp(progress: (f: number) => void): Promise<void> {
     const r = this.r, cam = this.dir.cam, pause = () => new Promise((ok) => setTimeout(ok, 0))
-    this.warming = true
+    this.warming = true; this.threads.show(true)
     this.resize(this.w, this.h, this.dpr); this.update(0.001)
-    const spare = new THREE.Group(); spare.add(...this.harness.variants(), ...this.machine.variants())
+    const spare = new THREE.Group(); spare.add(...this.harness.variants(), ...this.machine.variants(), ...this.threads.variants())
     const parts: THREE.Object3D[] = this.post.variants()
     for (const g of [...this.scene.children, spare]) if (g.children.length > 1) parts.push(...g.children); else parts.push(g)
     try {
@@ -148,12 +153,14 @@ class LoomScene implements SceneApi {
         progress(0.75 + (0.25 * (i + 1)) / names.length)
         await pause()
       }
-    } finally { this.scene.remove(spare); this.warming = false }
+    } finally { this.scene.remove(spare); this.warming = false; this.threads.show(false) }
   }
 
   // ---------------------------------------------------------------- model
   /** parts on the weaver's side of the machine, taken away for the cutaway */
   private fronts: THREE.Object3D[] = []
+  /** the yarn in the shuttle: the same as the line it leaves behind */
+  private quill: THREE.MeshStandardMaterial | null = null
   private prepareModel(): void {
     const inMachine = (o: THREE.Object3D | null): boolean => { for (; o; o = o.parent) if (/^(Griffe|AntiTwistGrid|Cylinder|NeedleBoard|NeedleRack|SpringBox|RestBoard)/.test(o.name)) return true; return false }
     this.model.group.traverse((o) => { if (/^(MachineFrameFront|GriffeFront|CylinderFront|CardBattenFront|Hammer|Catch|LoomFrameStandFront)/.test(o.name)) this.fronts.push(o) })
@@ -170,7 +177,9 @@ class LoomScene implements SceneApi {
       }
       if (inSley(m)) {
         const c = (m.material as THREE.MeshStandardMaterial).clone(); c.clippingPlanes = [this.shedPlane]; c.side = THREE.DoubleSide; m.material = cap(c)
+        if ((m.material as THREE.Material).name === 'steel') m.visible = false // these blades know nothing of the warp; reed.ts draws them where the threads leave room
       }
+      if (!inSley(m) && m.parent?.name === 'Shuttle' && (m.material as THREE.Material).name === 'weft') m.material = this.quill = (m.material as THREE.MeshStandardMaterial).clone()
       if (inMachine(m)) {
         const src = m.material as THREE.Material
         let c = clones.get(src)
@@ -179,6 +188,23 @@ class LoomScene implements SceneApi {
       }
     }
   }
+  /** the winding on the warp beam takes the colour, the width and the threads of the warp in use */
+  private winding: THREE.Mesh | null = null; private ends: THREE.Mesh[] = []
+  private dressBeam(): void {
+    const m = this.model.meshes.find((q) => (q.material as THREE.Material).name === 'warp'); if (!m) return
+    this.winding = m
+    // closed at both ends, also when the warp is narrower than the beam
+    for (const s of [-1, 1]) {
+      const e = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.0994, 72), new THREE.MeshStandardMaterial({ color: '#b98a35', roughness: 0.75, side: THREE.DoubleSide }))
+      e.rotation.y = (s * Math.PI) / 2; e.receiveShadow = true; e.name = 'gen_winding_end'; e.userData.side = s; this.ends.push(e); this.model.parts.WarpBeam?.add(e)
+    }
+    m.material = patch((m.material as THREE.MeshStandardMaterial).clone(), {
+      key: 'winding', uniforms: {}, vMain: 'jPos = position; jNor = normal; vBeamX = (modelMatrix * vec4(position, 1.)).x;', vPars: 'out float vBeamX;',
+      fPars: 'in float vBeamX; uniform vec3 uWarpColor;',
+      fColor: 'float bx = vBeamX / uPitch, bw = fwidth(bx); diffuseColor.rgb = uWarpColor * mix(1., .72 + .56 * sqrt(max(0., 1. - pow(2. * abs(fract(bx) - .5), 2.))), 1. - smoothstep(.25, .6, bw));',
+    })
+  }
+  private hangReed(): void { this.reed = buildReed(this.shedPlane); this.model.parts.Sley?.add(this.reed.mesh) }
   private animate(name: string, fn: (o: THREE.Object3D, rest: { p: THREE.Vector3; q: THREE.Quaternion }) => void): void {
     const o = this.model.parts[name]; if (!o) return
     const r = this.model.rest.get(o)!; o.position.copy(r.p); o.quaternion.copy(r.q); fn(o, r)
@@ -193,7 +219,10 @@ class LoomScene implements SceneApi {
     if (this.deckDirty) {
       this.deckDirty = false
       this.harness.sync(L); this.cloth.sync(L); this.cards.sync(L)
-      U.uPitch.value = L.threadPitch * MM; U.uWidth.value = L.ends * L.threadPitch * MM; U.uWarpColor.value.copy(silk(L.deck.warp))
+      U.uPitch.value = L.threadPitch * MM; U.uWidth.value = (L.ends + 2 * edgeThreads(L.threadPitch)) * L.threadPitch * MM /* with the selvage */; U.uWarpColor.value.copy(silk(L.deck.warp))
+      if (this.winding) this.winding.scale.x = U.uWidth.value / 0.72
+      for (const e of this.ends) { e.position.x = (e.userData.side * U.uWidth.value) / 2; (e.material as THREE.MeshStandardMaterial).color.copy(U.uWarpColor.value).multiplyScalar(0.8) }
+      const lay = reedLayout(L.ends, L.threadPitch * MM); this.reed.set(lay); U.uReedLay.value.set(lay.spacing, lay.offset, lay.squeeze, U.uReedLay.value.w)
       this.chooseColumn()
     }
     // Time lapse: when the picks run faster than the eye should be asked to follow, phases are spread evenly over the frames and blended.
@@ -215,7 +244,8 @@ class LoomScene implements SceneApi {
     const rising = p < 0.47
     U.uTime.value = this.time
     U.uCyc.value.set(c.griffe, c.cylTravel, rising ? 1 : 0, p)
-    U.uReed.value = c.reed
+    const behind = reedBehind(c.reed)
+    U.uReedLay.value.w = behind
     // Beat and landing: small shivers that die away.
     if (L.phase < this.lastPhase - 0.3 || picks !== 0) this.landAge = 0
     this.lastPhase = L.phase; this.lastPick = L.pickCount
@@ -251,11 +281,16 @@ class LoomScene implements SceneApi {
       this.state[o] = used && L.raised(h) ? 255 : 0; this.state[o + 1] = used && L.hole(next, h) ? 255 : 0
       this.state[o + 2] = h === this.hlShown ? this.hlAmt * 255 : 0; this.state[o + 3] = used ? 255 : 0
     }
+    // The selvage weaves plain by the running count of picks; after a tread without the shuttle the same shed opens again.
+    for (let r = 0; r < 8; r++) {
+      const o = (SPARE_COLUMN * 8 + r) * 4
+      this.state[o] = spareUp(r, L.pickCount) ? 255 : 0; this.state[o + 1] = spareUp(r, L.pickCount + (L.dry ? 0 : 1)) ? 255 : 0
+    }
     this.stateTex.needsUpdate = true
 
     // Big moving parts
 
-    let lift = 0; for (let h = 0; h < H; h++) if (this.state[h * 4]) { lift = Math.max(0, c.griffe - MACH.idleLift); break }
+    const lift = Math.max(0, c.griffe - MACH.idleLift) // some of the spare hooks always go up
     this.animate('Griffe', (o) => { o.position.y += c.griffe * MM })
     this.animate('AntiTwistGrid', (o) => { o.position.y += lift * MM })
     this.animate('CardBatten', (o) => { o.rotation.z = -c.battenDeg * D2R })
@@ -264,13 +299,14 @@ class LoomScene implements SceneApi {
     this.animate('Treadle', (o) => { o.rotation.x = -Math.asin((0.2 - (LM.treadle.drop / 1000) * c.treadle) / (LM.treadle.length / 1000)) })
     this.animate('Hammer', (o) => { o.position.y += c.hammer * MM })
     this.animate('Catch', (o) => { o.rotation.z = -catchAngle(p) })
-    this.animate('Sley', (o) => { o.rotation.x = Math.atan2(c.reed * MM - 0.04, LM.sleyPivotZ * MM - CLOTH_Y) })
+    this.animate('Sley', (o) => { o.rotation.x = sleyAngle(behind) })
     // The shuttle rides on the race, in front of the reed, and waits at the end of the race.
     const hw = U.uWidth.value / 2, sx = L.shuttleDir * 0.525 * (2 * c.shuttle - 1)
-    this.animate('Shuttle', (o) => { o.position.x = sx })
-    this.weft.frame(L.dry ? 0 : p, L.shuttleDir, hw, sx, 0.0235 - c.reed * MM, c.reed * MM, L.weftColor, L.threadPitch)
+    this.animate('Shuttle', (o) => { o.position.x = sx; o.position.y += shuttleRaise(L.threadPitch * MM) })
+    this.quill?.color.copy(silk(L.weftColor))
+    this.weft.frame(p, L.shuttleDir, hw, L.weftColor, L.threadPitch * MM, L.dry)
 
-    this.cloth.frame(L, c.takeup, L.dry ? 0 : L.phase)
+    this.cloth.frame(L, c.takeup, L.dry ? 0 : p)
     const len = this.cloth.length
     this.animate('ClothBeam', (o) => { o.rotation.x += (len / this.cloth.beamRadius) % (Math.PI * 2) })
     this.animate('WarpBeam', (o) => { o.rotation.x += (len / layout.warpBeam.r) % (Math.PI * 2) })
@@ -282,7 +318,7 @@ class LoomScene implements SceneApi {
     const snap = this.reduced || this.lapse > 0.3
     this.animate('CardCradleHigh', (o, r) => { o.position.x = r.p.x + (this.cards.bar ?? layout.railX1) - layout.railX1 })
     this.cards.frame(L, c.cylTravel, turn, Math.max(dt, 0.001), snap, this.hlAmt > 0.3 ? this.hlShown : -1)
-    this.linkage.frame(c.griffe * MM, c.topShaftDeg * D2R, this.model.parts.Treadle, this.time, len)
+    this.linkage.frame(c.griffe * MM, this.model.parts.Treadle)
 
     this.dir.setWoven(L.cloth.length * L.threadPitch * MM, L.pickCount * L.threadPitch * MM, L.threadPitch * MM, this.dir.shotName === 'cloth' && !this.dir.busy ? dt : 1)
     this.dir.update(dt, shake)
@@ -290,7 +326,9 @@ class LoomScene implements SceneApi {
     const cyl = this.model.parts.Cylinder
     this.section.frame(cutZ, this.cut > 0.9 ? 1 : 0, Math.round(this.cutCol), cyl ? cyl.matrixWorld : null, c.griffe)
     for (const o of this.fronts) o.visible = this.cut < 0.3
-    this.harness.frame(this.dir.cam)
+    this.threads.frame(L, { cam: this.dir.cam, height: this.post.size.y, phase: L.dry ? 0 : p, takeup: c.takeup, beamRadius: this.cloth.beamRadius, turn: this.turn })
+    this.weft.mesh.visible = !this.threads.on
+    this.harness.frame(this.dir.cam, this.threads.on ? this.threads.reach : null)
     this.machine.frame(inCut || this.cut > 0 || this.dir.shotName === 'cards' || this.dir.distance < 1.6 && this.dir.lookAt.y > 2.2, this.cut, this.cutCol)
   }
   private isChild(a: string, b: string): boolean { let o = this.model.parts[a]?.parent ?? null; for (; o; o = o.parent) if (o === this.model.parts[b]) return true; return false }
@@ -344,7 +382,7 @@ class LoomScene implements SceneApi {
     return /NVIDIA|GeForce|Radeon RX|Radeon Pro|Apple M\d/i.test(n) ? 2 : /Intel|UHD|Iris|Arc|Vega|Radeon/i.test(n) ? 1 : 1
   }
   private applyQuality(): void {
-    this.machine.setQuality(this.q); this.harness.setQuality(this.q); this.room.setQuality(this.q); this.post.setQuality(this.q)
+    this.machine.setQuality(this.q); this.harness.setQuality(this.q); this.threads.setQuality(this.q); this.room.setQuality(this.q); this.post.setQuality(this.q)
     this.times.length = 0; this.settle = 20
     this.resize(this.w, this.h, this.dpr)
   }
@@ -372,7 +410,7 @@ class LoomScene implements SceneApi {
       else if (this.scale > 0.55) { this.scale *= 0.85; this.resize(this.w, this.h, this.dpr) }
     }
   }
-  get debug() { return { THREE, baked: this.baked, shots: SHOTS, q: this.q, scale: this.scale, info: this.r.info, renderer: this.r, scene: this.scene, dir: this.dir, post: this.post, model: this.model } }
+  get debug() { return { THREE, baked: this.baked, shots: SHOTS, q: this.q, scale: this.scale, info: this.r.info, renderer: this.r, scene: this.scene, dir: this.dir, post: this.post, model: this.model, threads: this.threads } }
 
   resize(w: number, h: number, dpr: number): void {
     this.w = Math.max(1, w); this.h = Math.max(1, h); this.dpr = dpr
@@ -391,7 +429,7 @@ class LoomScene implements SceneApi {
   setClothFace(f: 'upper' | 'under'): void { this.turnGoal = f === 'under' ? 1 : 0 }
 
   // ---------------------------------------------------------------- pointer
-  private ctx(): PickContext { return { cam: this.dir.cam, w: this.w, h: this.h, loom: this.loom, view: this.dir.shotName, cutCol: Math.round(this.cutCol), harness: this.harness, cards: this.cards, model: this.model, phase: this.loom.phase, width: U.uWidth.value, ins: this.dir.insets } }
+  private ctx(): PickContext { return { cam: this.dir.cam, w: this.w, h: this.h, loom: this.loom, view: this.dir.shotName, cutCol: Math.round(this.cutCol), harness: this.harness, cards: this.cards, model: this.model, phase: this.loom.phase, width: this.loom.ends * this.loom.threadPitch * MM, edge: edgeThreads(this.loom.threadPitch) * this.loom.threadPitch * MM, ins: this.dir.insets } }
   private listen(cv: HTMLCanvasElement): void {
     const pts = new Map<number, { x: number; y: number }>(); let pinch = 0
     const on = <K extends keyof HTMLElementEventMap>(k: K, f: (e: HTMLElementEventMap[K]) => void, o?: AddEventListenerOptions) => { cv.addEventListener(k, f, o); this.offs.push(() => cv.removeEventListener(k, f, o)) }
@@ -430,7 +468,7 @@ class LoomScene implements SceneApi {
   onContext(fn: (s: 'lost' | 'restored') => void): void { this.contextFns.add(fn) }
   private guard(cv: HTMLCanvasElement): void {
     const say = (s: 'lost' | 'restored') => { for (const f of this.contextFns) f(s) }
-    const lost = (e: Event): void => { e.preventDefault(); this.lost = true; this.losses++; say('lost') }
+    const lost = (e: Event): void => { e.preventDefault(); this.lost = true; this.losses++; this.release(); say('lost') }
     const back = async (): Promise<void> => {
       const n = this.losses, wasReady = this.ready
       this.room?.relight(); this.cloth?.reset(); this.post?.reset()
@@ -449,19 +487,27 @@ class LoomScene implements SceneApi {
     this.offs.push(() => { cv.removeEventListener('webglcontextlost', lost); cv.removeEventListener('webglcontextrestored', back) })
   }
 
-  dispose(): void {
-    this.offs.forEach((f) => f()); this.offs = []; this.ready = false; this.pickFns.clear()
+  /**
+   * Lets go of everything that three keeps for the graphics card. What is needed again is sent again. Also called when the card has lost it
+   * all: three starts anew then, but the old records stay tied to our geometries and textures, several megabytes each time.
+   */
+  private release(): void {
     const drop = (m: THREE.Material | undefined): void => {
       if (!m) return
       for (const v of Object.values(m)) if ((v as THREE.Texture | null)?.isTexture) (v as THREE.Texture).dispose()
       m.dispose()
     }
-    for (const o of [this.scene, ...(this.machine?.variants() ?? []), ...(this.harness?.variants() ?? [])]) o.traverse((q) => {
+    for (const o of [this.scene, ...(this.machine?.variants() ?? []), ...(this.harness?.variants() ?? []), ...(this.threads?.variants() ?? [])]) o.traverse((q) => {
       const m = q as THREE.Mesh; if (!m.geometry) return
       m.geometry.dispose(); (Array.isArray(m.material) ? m.material : [m.material]).forEach(drop); drop(m.customDepthMaterial)
     })
-    this.stateTex.dispose(); this.cloth?.dispose(); this.cards?.dispose(); this.harness?.dispose()
-    this.room?.sun.shadow.dispose(); this.room?.dispose(); this.scene.clear(); this.post?.dispose()
+    this.stateTex.dispose(); this.cloth?.dispose(); this.cards?.dispose(); this.harness?.dispose(); this.threads?.dispose(); this.reed?.dispose()
+    this.room?.sun.shadow.dispose(); this.room?.dispose(); this.post?.dispose()
+  }
+
+  dispose(): void {
+    this.offs.forEach((f) => f()); this.offs = []; this.ready = false; this.pickFns.clear()
+    this.release(); this.scene.clear()
     // give the context back at once: browsers allow only a few, and drop the oldest without asking
     this.r?.dispose(); this.r?.forceContextLoss()
   }
