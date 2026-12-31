@@ -17,7 +17,65 @@ def wall(g, p0, ux, w, h, mat="plaster", hole=None, n=None):
         g.add(v, np.tile(n, (4, 1)), [np.array([o])], mat)
 
 
-def room(front=True):
+WAY = [((1.9, -3.7), (1.0, -2.2)), ((1.0, -2.2), (0.0, -.75)), ((0.0, -.75), (-1.5, -.55)), ((-1.5, -.55), (-1.55, .75)), ((.9, -1.5), (1.15, .6)), ((1.15, .6), (1.35, 2.5))]      # from the door to the loom, to the table, round to the warp beam and the shelves
+
+
+def tread(x, y):
+    """how much a place of the floor has been walked on, 0..1: most where the weaver stands before the pedal, day after day."""
+    x, y = np.asarray(x, float), np.asarray(y, float); out = np.zeros(np.broadcast(x, y).shape)
+    for (ax, ay), (bx, by) in WAY:
+        dx, dy = bx - ax, by - ay; t = np.clip(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1); d = np.hypot(x - ax - t * dx, y - ay - t * dy) + .05 * np.sin(3.1 * x + 1.7 * y) + .03 * np.sin(8.3 * y - 5 * x)
+        out = np.maximum(out, .55 * np.exp(-(d / .26) ** 2))
+    for cx, cy, rx, ry, k in FEET: out = np.maximum(out, k * np.exp(-(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)))
+    return out
+
+
+FEET = ((-.05, -.54, .36, .30, .85), (-.30, -.42, .11, .18, 1.0), (.20, -.44, .12, .20, .92))      # the place before the pedal; the standing foot; the heel of the working one
+
+
+def old_floor(seed=11):
+    """boards of a workshop floor after sixty years: broad and narrow ones sawn by hand, no two at one height, hollowed, their edges
+    worn round and broken, gaps packed with dust, held by forged nails over the joists. No groove, no even joint."""
+    (x0, x1), (y0, y1) = D.ROOM_X, D.ROOM_Y; f = Geo(202); rng = np.random.default_rng(seed); joists = np.arange(y0 + .22, y1 + .3, .58)
+    waves = lambda t, amp, *scale: sum(amp / (i + 1) * np.sin(t * s * 6.283 + rng.uniform(0, 6.283)) for i, s in enumerate(scale))
+    x = x0 - .09
+    while x < x1 + .03:
+        w = rng.choice((.155, .185, .21, .24, .275)) + rng.uniform(-.012, .012); gap = rng.uniform(.0015, .0055); ends = [y0 - .06]; k = int(rng.integers(2, 6))
+        while k < len(joists) - 1: ends.append(joists[k] + rng.uniform(-.006, .006)); k += int(rng.integers(4, 8))
+        ends.append(y1 + .06)
+        lean, side = rng.uniform(-.0012, .0012), x + w / 2
+        for a, b in zip(ends[:-1], ends[1:]):
+            g0, g1 = rng.uniform(.0006, .0030, 2); a_, b_ = a + g0, b - g1; n = max(8, int((b_ - a_) / .035)); s = np.linspace(a_, b_, n)
+            u = np.array([-1, -.985, -.955, -.90, -.70, -.35, 0, .35, .70, .90, .955, .985, 1.0]); m = len(u); half = w / 2 - gap / 2
+            top, cup, tilt = rng.uniform(-.0022, .0004), rng.uniform(-.0006, .0020), rng.uniform(-.0010, .0010)      # some hollow, a few crowned
+            el, er = (np.clip(waves(s, .0011, 1.3, 4.1, 11.0) + rng.normal(0, .00035, n), -.004, .0008) for _ in range(2)); worn = [np.clip(.0022 + waves(s, .0013, .8, 2.7, 7.0) + rng.normal(0, .0003, n), .0007, .0058) for _ in range(2)]
+            for q_ in (el, er):                          # chips broken out of the edge, now worn smooth
+                for _ in range(int(rng.poisson(1.1 * (b_ - a_)))): q_ -= rng.uniform(.002, .0075) * np.exp(-np.abs((s - rng.uniform(a_, b_)) / rng.uniform(.010, .040)) ** 3)
+            X_ = side + half * u[None] + np.where(u[None] < 0, -el[:, None], er[:, None]) * np.abs(u[None]) ** 9 + waves(s, .0016, .21, .5)[:, None]
+            edge = np.clip((np.abs(u) - .88) / .12, 0, 1) ** 2.2; Z_ = top + cup * (u[None] ** 2 - .4) + tilt * u[None] + lean * u[None] - np.where(u[None] < 0, worn[0][:, None], worn[1][:, None]) * edge[None] + waves(s, .0006, .4, 1.1)[:, None]
+            near = np.minimum(s - a_, b_ - s); Z_ -= (np.clip(1 - near / .030, 0, 1) ** 2 * rng.uniform(.0008, .0028))[:, None]      # worn at the ends too
+            T_ = tread(X_, s[:, None]); Z_ = Z_ - .0078 * T_ ** 1.7 - .0030 * T_ * edge[None]      # hollowed by the clogs
+            P = np.stack([X_, np.broadcast_to(s[:, None], X_.shape), Z_], 2); low = P[:, [0, -1]].copy(); low[..., 2] = -.028
+            V = np.concatenate([low[:, :1], P, low[:, 1:]], 1); M_ = m + 2; du = np.gradient(V, axis=1); dv = np.gradient(V, axis=0); N = np.cross(du, dv); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-12)
+            i, j = np.meshgrid(np.arange(n - 1), np.arange(M_ - 1), indexing="ij"); q = (i * M_ + j).ravel(); F = np.stack([q, q + 1, q + 1 + M_, q + M_], 1)
+            G = np.stack([V[..., 0] - side, V[..., 2] + rng.uniform(-.02, .02), V[..., 1] - (a + b) / 2], 2); W = np.zeros((n, M_)); W[:, 1:-1] = np.maximum(edge[None], np.clip(1 - near / .05, 0, 1)[:, None] ** 2); W[:, [0, -1]] = 1
+            f.add(V.reshape(-1, 3), N.reshape(-1, 3), [F], "floor", grain=G.reshape(-1, 3), wear=W.ravel()); f.p[-1] = np.pad(T_, ((0, 0), (1, 1)), "edge").ravel()
+            for e in (0, n - 1): f.add(V[e], np.tile((0, -1.0 if e == 0 else 1.0, 0), (M_, 1)), [np.arange(M_)[None] if e == 0 else np.arange(M_)[::-1][None]], "floor", grain=G[e], wear=np.ones(M_))
+            for J in [t for t in joists if a_ + .02 < t < b_ - .02] + [a_ + .028, b_ - .028]:
+                for q_ in ((-.72, .72) if w < .23 else (-.78, .02, .78)):
+                    if rng.random() < .06: continue
+                    nx, ny = side + half * q_ + rng.normal(0, .006), J + rng.normal(0, .006); zn = float(np.interp(nx, X_[min(n - 1, int(np.searchsorted(s, ny)))], Z_[min(n - 1, int(np.searchsorted(s, ny)))]))
+                    zn += .0009 * float(tread(nx, ny)); r = rng.uniform(.0030, .0046); t_ = rng.uniform(0, 6.28); f.lathe([(r * 1.45, 0), (r * 1.25, .00012), (0, .00016)], frame((nx, ny, zn)), 14, "dirt")
+                    f.lathe([(r, .00005), (r * .82, .00055), (0, .0007)], frame((nx, ny, zn), (math.cos(t_), math.sin(t_), 0), (-math.sin(t_), math.cos(t_), 0), Z), 7, "iron", 60)
+        x += w + gap
+    f.box((x1 - x0 + .6, y1 - y0 + .4, .02), frame(((x0 + x1) / 2, (y0 + y1) / 2, -.0195)), .001, "dirt")      # dust and lint pressed into the gaps
+    # the clog of the standing foot is modelled on z = 0: lift the floor until the boards touch it there (weaver_geo.LEFT)
+    top = max(float(v[k, 2].max()) for v in f.v if (k := (abs(v[:, 0] + .300) < .045) & (abs(v[:, 1] + .355) < .05) & (v[:, 2] > -.027)).any())
+    for v in f.v: v[:, 2] -= top
+    return f
+
+
+def room(front=True, old=False):
     out = {}
     (x0, x1), (y0, y1), h = D.ROOM_X, D.ROOM_Y, D.ROOM_Z + .14
     g = Geo(201)
@@ -49,7 +107,7 @@ def room(front=True):
             y += L
         x += w
     f.box((x1 - x0 + .6, y1 - y0 + .4, .02), frame(((x0 + x1) / 2, (y0 + y1) / 2, -.045)), .001, "dark")
-    out["RoomFloor"] = f
+    out["RoomFloor"] = old_floor() if old else f
     h = D.ROOM_Z
     c = Geo(203)                                      # French ceiling: two main beams and many joists
     for y in (-1.75, 1.05):
@@ -72,17 +130,11 @@ def room(front=True):
         for z in np.linspace(wz0, tz, 6)[1:-1].tolist() + [(tz + wz1) / 2]:
             w.beam((xw, ya, z), (xw, yb, z), .032, .022, bevel=.003)
     w.box((.30, wy1 - wy0 + .26, .035), frame((x0 - .02, (wy0 + wy1) / 2, wz0 - .055)), .006, "walnut", 1)
+    # the reveal is splayed: 30 mm inside the opening it is wider than the frame. Laths against the wall close the gap all round
+    q = .030
+    for y in (wy0 - q / 2 + .004, wy1 + q / 2 - .004): w.beam((xw - .012, y, wz0 - q), (xw - .012, y, wz1 + q), q, .024, up=Y, bevel=.002, mat="walnut")
+    for z in (wz0 - q / 2 + .004, wz1 + q / 2 - .004): w.beam((xw - .012, wy0 - q, z), (xw - .012, wy1 + q, z), .024, q, bevel=.002)
     out["RoomWindow"] = w
-    k = Geo(205)                                      # what is seen outside
-    k.add([(-7, 9, -2), (-7, -11, -2), (-7, -11, 9), (-7, 9, 9)], np.tile(X, (4, 1)), [np.arange(4)[None]], "sky")
-    rf = Geo(206); r2 = np.random.default_rng(12); y = -9.0
-    while y < 8:
-        w2 = r2.uniform(1.2, 2.6); hh = r2.uniform(.9, 1.7); xx = -6.4 + r2.uniform(0, .5)
-        pts = [(y, -2), (y + w2, -2), (y + w2, hh), (y + w2 / 2, hh + r2.uniform(.25, .5)), (y, hh)]
-        rf.plate(pts, .1, frame((xx, 0, 0), Y, Z, X), .01, "roofs")
-        cy = y + w2 * r2.uniform(.2, .8); rf.box((.2, .22, .7), frame((xx, cy, hh + .35)), .01, "roofs")
-        y += w2 + r2.uniform(-.1, .3)
-    out["RoomSky"] = k; out["RoomRoofs"] = rf
     return out
 
 

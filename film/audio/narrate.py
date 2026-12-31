@@ -62,7 +62,7 @@ def cut(x: np.ndarray, sr: int, a: float, b: float, pre: float = 0.04, post: flo
     """Audible part a..b with a little air and soft edges. Returns audio and the seconds of air before a."""
     i, j = max(0, int((a - pre) * sr)), min(len(x), int((b + post) * sr))
     y = x[i:j].copy()
-    f1, f2 = min(len(y), int(0.02 * sr)), min(len(y), int(0.08 * sr))
+    f1, f2 = min(len(y), int(min(0.02, pre + 0.005) * sr)), min(len(y), int(min(0.08, post + 0.01) * sr))
     y[:f1] *= np.sin(np.linspace(0, np.pi / 2, f1)) ** 2
     y[-f2:] *= np.cos(np.linspace(0, np.pi / 2, f2)) ** 2
     return y, a - i / sr
@@ -215,13 +215,17 @@ def lay_out(x: np.ndarray, sr: int, words: list[dict], spans: list, plan: dict, 
     gaps += [defaults["sentence"]] * (len(sents) - 1 - len(gaps))
     beat = plan.get("onset_every")
     parts, t, out_words, out_sents = [], 0.0, [], []
+    # the air around a sentence stops in the middle of the silence next to it: else a scrap of the next word is heard twice
+    middle = [0.0] + [max(b, (b + a) / 2) for (_, b), (a, _) in zip(fine, fine[1:])] + [len(x) / sr]
     for k, ((i, j), (a, b)) in enumerate(zip(sents, fine)):
-        y, air = cut(x, sr, a, b)
+        y, air = cut(x, sr, a, b, max(0.0, min(0.04, a - middle[k])), max(0.0, min(0.12, middle[k + 1] - b)))
         q = 1.0
         if slots:
-            t, room = slots[k]
+            t, room, then = slots[k]
             q = max(1.0, (b - a) / room)
-            if q > 1.0:
+            if q == 1.0 and b - a < then:  # a little slower, so that the words stay near their place in the picture
+                q = max(0.93, (b - a) / then)
+            if q != 1.0:
                 y, air = faster(y, sr, q), air / q
                 if q > 1.10:
                     print(f"  {name} sentence {k + 1} is {100 * (q - 1):.0f}% too long for the picture and was sped up")
@@ -258,8 +262,16 @@ def main() -> None:
     ap.add_argument("--voice", choices=list(VOICES), default=next(iter(VOICES)))
     ap.add_argument("--out", type=Path, default=HERE, help="where narration/ and timing.json go")
     ap.add_argument("--fit", action="store_true", help="keep the shots and sentence starts of the present timing.json")
+    ap.add_argument("--shots", help="with --fit: only these, as s01,s02; to do parts at the same time, each with its own --out")
+    ap.add_argument("--moves", type=Path, help="with --fit: json {line: [seconds each sentence starts later, ...]} where a voice needs more room")
     args = ap.parse_args()
     old = {s["id"]: s for s in json.loads((HERE / "timing.json").read_text("utf-8"))["shots"]} if args.fit else {}
+    for lid, by in (json.loads(args.moves.read_text("utf-8")) if args.moves else {}).items():
+        line = next(l for s in old.values() for l in s["lines"] if l["id"] == lid)
+        for k, d in enumerate(by):
+            for e in ("start", "end"):
+                line["sentences"][k][e] += d
+        line["start"] = line["sentences"][0]["start"]
     from voice import SR, Voice
 
     script = json.loads((FILM / "script.json").read_text("utf-8"))
@@ -273,6 +285,9 @@ def main() -> None:
     frame = lambda t: math.ceil(t * fps - 1e-6) / fps
     shots, film_t, spoken, talk = [], 0.0, 0, 0.0
     for shot in script["shots"]:
+        if args.fit and args.shots and shot["id"] not in args.shots.split(","):
+            film_t += old[shot["id"]]["duration"]
+            continue
         sp = plan["shots"].get(shot["id"], {})
         t = sp.get("head", 1.0)
         lines = []
@@ -307,7 +322,7 @@ def main() -> None:
                 starts = [z["start"] for z in then["sentences"]] + [follow]
                 if len(starts) != len(sentences_of(words)) + 1:
                     sys.exit(f"{lid}: the text has other sentences than timing.json, --fit is not possible")
-                slots = [(a - t, b - a - 0.15) for a, b in zip(starts, starts[1:])]
+                slots = [(a - t, b - a - 0.15, z["end"] - z["start"]) for a, b, z in zip(starts, starts[1:], then["sentences"])]
             r = lay_out(x, RATE, words, spans, lp, plan["defaults"], slots, lid)
             wav = polish(r["audio"], RATE)
             sf.write(out / f"{lid}.wav", wav.astype(np.float32), RATE, subtype="PCM_16")
@@ -338,7 +353,8 @@ def main() -> None:
         "fps": fps, "voice": {"name": args.voice, **voice} if not args.takes else {"name": str(args.takes)}, "duration": round(film_t, 4), "frames": round(film_t * fps),
         "wordsPerMinute": round(60 * spoken / talk), "shots": shots}
     CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CACHE.write_text(json.dumps(paces, ensure_ascii=False, indent=0), "utf-8")
+    if not args.shots:
+        CACHE.write_text(json.dumps(paces, ensure_ascii=False, indent=0), "utf-8")
     (args.out / "timing.json").write_text(json.dumps(timing, indent=1, ensure_ascii=False), "utf-8")
     print(f"film {film_t:.1f} s = {film_t / 60:.2f} min, {spoken} words, {timing['wordsPerMinute']} wpm inside lines")
     for s in shots:

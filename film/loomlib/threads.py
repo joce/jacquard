@@ -57,6 +57,11 @@ def _instancer(src):
     return ng
 
 
+def for_the_shutter(ob):
+    """nothing you can see: Cycles blurs a mesh whose points move from frame to frame only if some modifier bends it. (Cloud has its nodes.)"""
+    if bpy.context.scene.render.engine == "CYCLES" and "for the shutter" not in ob.modifiers: q = ob.modifiers.new("for the shutter", "DISPLACE"); q.direction, q.strength, q.mid_level = "X", 1e-7, 0.0
+
+
 class Cloud:
     def __init__(self, name, src, n, collection, idx=None, seed=0):
         self.n = n
@@ -103,7 +108,7 @@ class Tubes:
         from . import mats
         me.materials.append(mats.get(mat))
         self.ob = bpy.data.objects.new(name, me)
-        collection.objects.link(self.ob)
+        collection.objects.link(self.ob); for_the_shutter(self.ob)
         self._along = False
 
     def values(self, **kw):
@@ -118,6 +123,10 @@ class Tubes:
         """linear colour per tube (n, 3)."""
         c = np.broadcast_to(np.asarray(rgb, F32)[:, None, :], (self.n, self.k * self.sides, 3))
         self.me.attributes["tint"].data.foreach_set("vector", np.ascontiguousarray(c).ravel())
+
+    def put(self, v):
+        """vertices worked out elsewhere: [n, k, sides, 3]."""
+        self.me.vertices.foreach_set("co", np.ascontiguousarray(v, dtype=F32).ravel()); self.me.update()
 
     def update(self, P, r=None):
         P = np.asarray(P, float)

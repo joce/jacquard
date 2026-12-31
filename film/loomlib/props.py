@@ -7,6 +7,15 @@ from .light import LAMP_AT
 from .mesh import Geo, X, Y, Z, frame, unit, along
 
 
+
+def _curve(P, n):
+    """a smooth line through points (Catmull-Rom), for turned and thrown shapes."""
+    P = [np.asarray(p, float) for p in P]; Q = [2 * P[0] - P[1]] + P + [2 * P[-1] - P[-2]]; o = []
+    for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:]):
+        for u in np.arange(n) / n:
+            o.append(tuple(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3)))
+    return o + [tuple(P[-1])]
+
 def _turn(a):
     return np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
 
@@ -20,15 +29,35 @@ def lamp():
     """brass oil lamp with a glass chimney on an iron bracket, on the front right post."""
     g = Geo(301); x, y, z = LAMP_AT; b = z - .125
     M = frame((x, y, b))
-    g.lathe([(0, -.012), (.030, -.012), (.034, -.006), (.030, 0), (.016, .006), (.014, .014), (.030, .024), (.043, .042), (.043, .054), (.030, .070), (.016, .076), (.016, .088), (.021, .090), (.021, .098), (.010, .100), (0, .100)], M, 40, "brass", 50)
-    g.lathe([(.018, .092), (.0225, .100), (.030, .125), (.031, .142), (.024, .172), (.018, .205), (.0175, .265)], M, 40, "clear", 80)
-    g.tube([(.655, y, b - .10), (.70, y, b - .10), (.76, y, b - .085), (x, y, b - .035), (x, y, b - .010)], .005, 10, "iron")
-    g.tube([(.655, y, b + .03), (.70, y, b + .025), (.76, y, b - .005), (.80, y, b - .045)], .004, 10, "iron")
+    g.lathe([(0, -.012)] + _curve([(.030, -.012), (.034, -.006), (.030, 0), (.016, .006), (.014, .014), (.030, .024), (.043, .042), (.043, .054), (.030, .070), (.016, .076)], 5) + [(.016, .088), (.021, .090), (.021, .098), (.010, .100), (0, .100)], M, 40, "brass", 50)
+    g.lathe(_curve([(.018, .092), (.0225, .100), (.030, .125), (.031, .142), (.024, .172), (.018, .205), (.0175, .265)], 7), M, 40, "clear", 80)
+    g.tube(_curve([(.655, y, b - .10), (.70, y, b - .10), (.76, y, b - .085), (x, y, b - .035), (x, y, b - .010)], 8), .005, 10, "iron")
+    g.tube(_curve([(.655, y, b + .03), (.70, y, b + .025), (.76, y, b - .005), (.803, y, b - .055)], 8), .004, 10, "iron")
     g.box((.006, .035, .20), frame((.654, y, b - .035)), .001, "iron")
     g.lathe([(.036, -.014), (.040, -.014), (.040, -.010), (0, -.010)], M, 32, "iron")
     f = Geo(302)
-    f.lathe([(0, -.012), (.0045, -.006), (.0062, .002), (.0045, .014), (.0018, .026), (0, .034)], frame(LAMP_AT), 16, "flame", 80)
+    f.lathe(_curve([(0, -.012), (.0045, -.006), (.0062, .002), (.0045, .014), (.0018, .026), (0, .034)], 6), frame(LAMP_AT), 16, "flame", 80)
     return g, f
+
+
+STONE_Z, IRON_Z, BRAKE_X = .400, .475, .440           # middle of the stone, of the small iron; inner end of the winding
+
+
+def brake_eyes(): return STONE_Z + .0900 + .0262, IRON_Z + .025 + .0262      # heights of the middles of their iron eyes
+
+
+def warp_brake_film():
+    """stones and small irons of the warp brake with their eyes. The ropes are laid of three strands: ropework.brake, build.py. The stone
+    hangs at the back, where the beam turns upwards when the warp draws on it, the small iron in front keeps the rope pressed on the wood."""
+    from . import ropework as RW
+    from .loom import iron_eye
+    g = Geo(303); y, z, r = D.WARP_BEAM; top, low = brake_eyes()
+    for s in (-1, 1):
+        (a, b) = RW.brake(s, y, z, r - .012, s * BRAKE_X, top, low)[2]
+        prof = _curve([(.030, -.100), (.058, -.094), (.074, -.070), (.079, -.030), (.0775, .020), (.066, .062), (.046, .083), (.020, .090)], 6)
+        g.lathe([(0, -.100)] + prof + [(0, .090)], frame((a[0], a[1], STONE_Z)), 60, "stone", 60); g.lathe([(.0175, -.0004), (.0170, .0009), (0, .0011)], frame((a[0], a[1], STONE_Z + .090)), 24, "lead", 60)      # the eye is run in with lead
+        iron_eye(g, frame(a), RW.BSCALE); iron_eye(g, frame(b), RW.BSCALE); g.box((.05, .035, .05), frame((b[0], b[1], IRON_Z)), .004, "iron")
+    return g
 
 
 def warp_brake():
@@ -36,12 +65,12 @@ def warp_brake():
     g = Geo(303); y, z, _ = D.WARP_BEAM
     for s in (-1, 1):
         x = s * .465; r = D.WARP_BEAM[2] - .012 + .006
-        p = [(x + s * .012 * (q / (2 * math.pi) - 1), y + r * math.cos(q), z + r * math.sin(q)) for q in np.linspace(math.pi, 5 * math.pi, 70)]
+        p = [(x + s * .012 * (q / (2 * math.pi) - 1), y + r * math.cos(q), z + r * math.sin(q)) for q in np.linspace(math.pi, 5 * math.pi, 160)]
         p = [(p[0][0], y - r, .34)] + p[::1] + [(p[-1][0], y - r - .0, .52), (p[-1][0], y - r, .50)]
         g.tube(p, .0055, 8, "rope")
         v = np.random.default_rng(3 + s)
-        prof = [(0, -.10), (.055, -.10), (.075, -.07), (.078, .02), (.058, .075), (.02, .09), (0, .09)]
-        g.lathe(prof, frame((p[0][0], y - r, .26)), 11, "stone", 20)
+        prof = _curve([(.030, -.100), (.058, -.094), (.074, -.070), (.079, -.030), (.0775, .020), (.066, .062), (.046, .083), (.020, .090)], 6)
+        g.lathe([(0, -.100)] + prof + [(0, .091)], frame((p[0][0], y - r, .26)), 60, "stone", 60)
         g.box((.05, .035, .05), frame((p[-1][0], y - r, .475)), .004, "iron")
     return g
 
@@ -83,6 +112,20 @@ def quill(g, M, mat, r=.0065):
     g.lathe([(.0016, -.052), (.0032, -.052), (.0034, -.046), (r * .8, -.038), (r, -.02), (r, .014), (.0034, .040), (.0030, .052), (.0016, .052)], M, 14, mat, 40)
 
 
+def quills_in(rng, half=(.116, .166), r=.0065, l=.052):
+    """bobbins lying in the tray in three layers: none reaches through the wall, none through its neighbour. (x, y, z, turn)"""
+    out = []; s = np.linspace(-l, l, 15)
+    for layer, want in enumerate((15, 12, 6)):
+        mine = []
+        for _ in range(3000):
+            if len(mine) >= want: break
+            a = rng.normal(0, .22); u = np.array([math.cos(a), math.sin(a)]); room = np.array(half) - r - .0015 - l * np.abs(u)
+            c = rng.uniform(-room, room); P = c + s[:, None] * u
+            if all(np.linalg.norm(P[:, None] - Q[None], axis=2).min() > 2.12 * r for Q in mine):
+                mine.append(P); out.append((c[0], c[1], .008 + r + .0004 + layer * 2.02 * r, a))
+    return out
+
+
 def table():
     """work table by the window: quills in a tray, bobbins, a jug, a knife, squared paper."""
     g = Geo(320); q = Geo(321); rng = np.random.default_rng(4)
@@ -97,14 +140,17 @@ def table():
     g.box((.24, .34, .008), T @ frame((0, 0, .004)), .001, "wood_light", 1)
     for s in (-1, 1):
         g.box((.008, .34, .035), T @ frame((s * .12, 0, .0175)), .0015, "wood_light", 1); g.box((.24, .008, .035), T @ frame((0, s * .17, .0175)), .0015, "wood_light", 0)
-    for i in range(44):
-        a = rng.normal(0, .25); u, v = _turn(a)
-        P = T @ frame((rng.uniform(-.09, .09), rng.uniform(-.105, .105), .015 + .012 * (i // 18)), -Z, v, u)
-        quill(q, P, "weft" if rng.random() < .72 else "wood_light")
+    for x, y, z, a in quills_in(rng):
+        u, v = _turn(a); quill(q, T @ frame((x, y, z), -Z, v, u), "weft" if rng.random() < .72 else "wood_light")
     # jug and cup
-    g.lathe([(0, 0), (.045, 0), (.062, .03), (.066, .07), (.050, .125), (.036, .150), (.042, .175), (.039, .176), (.032, .150), (0, .02)], M @ frame((.14, .34, top)), 40, "clay", 85)
-    h = [(.045 + .040 * math.sin(k), 0, .115 + .045 * math.cos(k)) for k in np.linspace(.25, 2.9, 12)]
-    g.tube(h, .0055, 8, "clay", False, M @ place(.14, .34, top, 2.2))
+    J = M @ frame((.14, .34, top))                       # an earthenware jug: thrown on a wheel, so every line of it is a curve
+    out = _curve([(.041, .0015), (.050, .010), (.0615, .034), (.0665, .062), (.0635, .090), (.0525, .118), (.0405, .140), (.0365, .153), (.0385, .166), (.0435, .1765)], 7)
+    lip = [(.0435 - .0022 + .0022 * math.cos(b), .1765 + .0022 * math.sin(b)) for b in np.linspace(0, math.pi, 9)][1:]
+    inn = _curve([(.0391, .1765), (.0345, .165), (.0325, .153), (.0365, .140), (.0485, .118), (.0590, .090), (.0600, .062), (.050, .030), (.030, .012)], 5)
+    g.lathe([(0, 0), (.036, 0), (.0395, .0004)] + out + lip + inn[1:] + [(0, .009)], J, 72, "clay", 85)
+    h = _curve([(.0385, 0, .1600), (.058, 0, .1690), (.0800, 0, .1560), (.0850, 0, .1290), (.0760, 0, .1010), (.0600, 0, .0880)], 7)
+    r = np.interp(np.linspace(0, 1, len(h)), [0, .12, .5, .88, 1], [.0082, .0062, .0056, .0062, .0085])
+    path = (M @ place(.14, .34, top, 2.2) @ np.c_[np.array(h), np.ones(len(h))].T).T[:, :3]; g.tube(path, r, 14, "clay", flat=.72)
     # scissors-like weaver's nippers and a spare shuttle are on the sheet of squared paper
     g.box((.34, .26, .0008), M @ place(.02, .13, top + .0006, -.14), .0002, "paper", 0)
     return g, q
@@ -148,6 +194,6 @@ def winder():
     return g
 
 
-def everything():
+def everything(film=False):
     a, f = lamp(); r, c = rack(); t, q = table()
-    return {"PropLamp": a, "PropLampFlame": f, "PropWarpBrake": warp_brake(), "PropRack": r, "PropRackCards": c, "PropTable": t, "PropQuills": q, "PropStool": stool(), "PropWinder": winder()}
+    return {"PropLamp": a, "PropLampFlame": f, "PropWarpBrake": warp_brake_film() if film else warp_brake(), "PropRack": r, "PropRackCards": c, "PropTable": t, "PropQuills": q, "PropStool": stool(), "PropWinder": winder()}

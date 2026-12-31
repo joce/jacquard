@@ -10,774 +10,762 @@
 {
 "shot": "s02",
 "t": 29.542,
-"seconds": 3.288,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 32.83,
-"seconds": 3.288,
+"t": 32.729,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 36.117,
-"seconds": 3.288,
+"t": 35.917,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 39.405,
-"seconds": 3.288,
+"t": 39.104,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 42.693,
-"seconds": 3.288,
+"t": 42.292,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 45.981,
-"seconds": 3.288,
+"t": 45.479,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 49.269,
-"seconds": 3.288,
+"t": 48.667,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 52.557,
-"seconds": 3.288,
+"t": 51.854,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 55.845,
-"seconds": 3.288,
+"t": 55.042,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 59.133,
-"seconds": 3.288,
+"t": 58.229,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s02",
-"t": 62.421,
-"seconds": 3.288,
+"t": 61.417,
+"seconds": 3.188,
+"what": "bar"
+},
+{
+"shot": "s02",
+"t": 64.604,
+"seconds": 3.188,
 "what": "bar"
 },
 {
 "shot": "s03",
-"t": 65.708,
+"t": 67.792,
 "seconds": 9.37,
 "what": "plain weave"
 },
 {
 "shot": "s03",
-"t": 75.078,
+"t": 77.162,
 "seconds": 9.03,
 "what": "flower"
 },
 {
 "shot": "s03",
-"t": 84.108,
-"seconds": 8.892,
+"t": 86.192,
+"seconds": 8.891,
 "what": "draw cords"
 },
 {
 "shot": "s04",
-"t": 93.0,
+"t": 95.083,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 96.191,
+"t": 98.274,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 99.382,
+"t": 101.465,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 102.573,
+"t": 104.656,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 105.764,
+"t": 107.847,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 108.955,
+"t": 111.038,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 112.146,
+"t": 114.229,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 115.337,
+"t": 117.42,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 118.528,
+"t": 120.611,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 121.719,
+"t": 123.802,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 124.91,
+"t": 126.993,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s04",
-"t": 128.101,
+"t": 130.184,
 "seconds": 3.191,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 219.36,
-"seconds": 2.356,
+"t": 221.443,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 221.716,
-"seconds": 2.356,
+"t": 223.68,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 224.072,
-"seconds": 2.356,
+"t": 225.917,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 226.427,
-"seconds": 2.356,
+"t": 228.153,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 228.783,
-"seconds": 2.356,
+"t": 230.39,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 231.139,
-"seconds": 2.356,
+"t": 232.627,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 233.495,
-"seconds": 2.356,
+"t": 234.864,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 235.85,
-"seconds": 2.356,
+"t": 237.1,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 238.206,
-"seconds": 2.356,
+"t": 239.337,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 240.562,
-"seconds": 2.356,
+"t": 241.574,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 242.918,
-"seconds": 2.356,
+"t": 243.811,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 245.273,
-"seconds": 2.356,
+"t": 246.048,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 247.629,
-"seconds": 2.356,
+"t": 248.284,
+"seconds": 2.237,
 "what": "bar"
 },
 {
 "shot": "s06",
-"t": 249.985,
-"seconds": 1.682,
+"t": 250.521,
+"seconds": 2.237,
+"what": "bar"
+},
+{
+"shot": "s06",
+"t": 252.758,
+"seconds": 1.659,
 "what": "the single push"
 },
 {
 "shot": "s07",
-"t": 251.667,
+"t": 254.417,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 254.01,
+"t": 256.76,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 256.353,
+"t": 259.103,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 258.696,
+"t": 261.446,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 261.04,
+"t": 263.79,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 263.383,
+"t": 266.133,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 265.726,
+"t": 268.476,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 268.069,
+"t": 270.819,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 270.413,
+"t": 273.163,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 272.756,
+"t": 275.506,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 275.099,
+"t": 277.849,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 277.442,
+"t": 280.192,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 279.786,
+"t": 282.536,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 282.129,
+"t": 284.879,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 284.472,
+"t": 287.222,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 286.815,
+"t": 289.565,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 289.159,
+"t": 291.909,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 291.502,
+"t": 294.252,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 293.845,
+"t": 296.595,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 296.188,
+"t": 298.938,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s07",
-"t": 298.532,
+"t": 301.282,
 "seconds": 2.343,
 "what": "bar"
 },
 {
 "shot": "s09",
-"t": 342.917,
+"t": 349.875,
 "seconds": 2.351,
 "what": "bar"
 },
 {
 "shot": "s09",
-"t": 345.268,
+"t": 352.226,
 "seconds": 2.351,
 "what": "bar"
 },
 {
 "shot": "s09",
-"t": 347.619,
+"t": 354.577,
 "seconds": 2.351,
 "what": "bar"
 },
 {
 "shot": "s09",
-"t": 349.97,
+"t": 356.929,
 "seconds": 2.351,
 "what": "bar"
 },
 {
 "shot": "s09",
-"t": 352.321,
+"t": 359.28,
 "seconds": 2.351,
 "what": "bar"
 },
 {
 "shot": "s09",
-"t": 354.673,
+"t": 361.631,
 "seconds": 2.351,
 "what": "bar"
 },
 {
 "shot": "s09",
-"t": 357.024,
+"t": 363.982,
 "seconds": 2.351,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 359.375,
-"seconds": 2.802,
+"t": 366.333,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 362.177,
-"seconds": 2.802,
+"t": 369.146,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 364.979,
-"seconds": 2.802,
+"t": 371.958,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 367.781,
-"seconds": 2.802,
+"t": 374.771,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 370.583,
-"seconds": 2.802,
+"t": 377.583,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 373.385,
-"seconds": 2.802,
+"t": 380.396,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 376.188,
-"seconds": 2.802,
+"t": 383.208,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 378.99,
-"seconds": 2.802,
+"t": 386.021,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 381.792,
-"seconds": 2.802,
+"t": 388.833,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 384.594,
-"seconds": 2.802,
+"t": 391.646,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 387.396,
-"seconds": 2.802,
+"t": 394.458,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 390.198,
-"seconds": 2.802,
+"t": 397.271,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 393.0,
-"seconds": 2.802,
+"t": 400.083,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 395.802,
-"seconds": 2.802,
+"t": 402.896,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 398.604,
-"seconds": 2.802,
+"t": 405.708,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 401.406,
-"seconds": 2.802,
+"t": 408.521,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 404.208,
-"seconds": 2.802,
+"t": 411.333,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 407.01,
-"seconds": 2.802,
+"t": 414.146,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 409.813,
-"seconds": 2.802,
+"t": 416.958,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s10",
-"t": 412.615,
-"seconds": 2.802,
+"t": 419.771,
+"seconds": 2.812,
 "what": "bar"
 },
 {
 "shot": "s11",
-"t": 424.377,
-"seconds": 1.525,
+"t": 440.313,
+"seconds": 2.117,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 425.902,
-"seconds": 1.497,
+"t": 442.43,
+"seconds": 2.063,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 427.399,
-"seconds": 1.468,
+"t": 444.493,
+"seconds": 2.009,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 428.868,
-"seconds": 1.44,
+"t": 446.502,
+"seconds": 1.955,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 430.308,
-"seconds": 1.412,
+"t": 448.457,
+"seconds": 1.901,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 431.719,
-"seconds": 1.383,
+"t": 450.358,
+"seconds": 1.847,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 433.102,
-"seconds": 1.355,
+"t": 452.206,
+"seconds": 1.794,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 434.457,
-"seconds": 1.326,
+"t": 453.999,
+"seconds": 1.74,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 435.783,
-"seconds": 1.298,
+"t": 455.739,
+"seconds": 1.686,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 437.081,
-"seconds": 1.269,
+"t": 457.424,
+"seconds": 1.632,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 438.35,
-"seconds": 1.241,
+"t": 459.056,
+"seconds": 1.578,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 439.59,
-"seconds": 1.212,
+"t": 460.634,
+"seconds": 1.524,
 "what": "pick"
 },
 {
 "shot": "s11",
-"t": 440.803,
-"seconds": 1.184,
-"what": "pick"
-},
-{
-"shot": "s11",
-"t": 441.986,
-"seconds": 1.155,
-"what": "pick"
-},
-{
-"shot": "s11",
-"t": 443.142,
-"seconds": 1.127,
-"what": "pick"
-},
-{
-"shot": "s11",
-"t": 444.268,
-"seconds": 1.098,
-"what": "pick"
-},
-{
-"shot": "s11",
-"t": 445.367,
+"t": 462.158,
 "seconds": 0.55,
 "what": "stop"
 },
 {
 "shot": "s12",
-"t": 445.917,
+"t": 462.708,
 "seconds": 3.376,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 449.293,
+"t": 466.085,
 "seconds": 3.376,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 452.67,
+"t": 469.461,
 "seconds": 3.376,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 456.046,
+"t": 472.837,
 "seconds": 3.376,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 459.423,
+"t": 476.214,
 "seconds": 3.376,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 462.799,
+"t": 479.59,
 "seconds": 3.376,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 466.176,
+"t": 482.967,
 "seconds": 3.376,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 469.552,
+"t": 486.343,
 "seconds": 2.476,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 472.028,
+"t": 488.819,
 "seconds": 2.476,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 474.505,
+"t": 491.296,
 "seconds": 2.476,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 476.981,
+"t": 493.772,
 "seconds": 2.476,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 479.458,
+"t": 496.249,
 "seconds": 2.476,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 481.934,
+"t": 498.725,
 "seconds": 2.476,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 484.411,
+"t": 501.202,
 "seconds": 2.476,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 503.012,
-"seconds": 21.738,
+"t": 519.803,
+"seconds": 21.739,
 "what": "reveal"
 },
 {
 "shot": "s12",
-"t": 503.012,
+"t": 519.803,
 "seconds": 2.129,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 505.141,
-"seconds": 2.087,
+"t": 521.932,
+"seconds": 2.088,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 507.229,
-"seconds": 2.087,
+"t": 524.02,
+"seconds": 2.088,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 509.316,
-"seconds": 2.087,
+"t": 526.107,
+"seconds": 2.088,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 511.404,
-"seconds": 2.087,
+"t": 528.195,
+"seconds": 2.088,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 513.491,
-"seconds": 2.087,
+"t": 530.282,
+"seconds": 2.088,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 515.578,
+"t": 532.37,
 "seconds": 2.192,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 517.77,
+"t": 534.562,
 "seconds": 2.38,
 "what": "bar"
 },
 {
 "shot": "s12",
-"t": 520.15,
+"t": 536.942,
 "seconds": 4.6,
 "what": "last chord"
 }

@@ -3,7 +3,7 @@
 How did the Jacquard loom work? Two answers, built from one carefully researched model of the machine:
 
 - **A playable loom** (`app/`): punch any number of cards, run the loom, and watch the cloth grow thread by thread, in 3D in the browser.
-- **A film** (`film/`): *The Loom That Reads*, an animated explanation of the mechanism, made entirely with Blender and Python. Work in progress.
+- **A film** (`film/`): *The Loom That Reads*, an animated explanation of the mechanism, nine minutes long, made entirely with Blender and Python.
 
 A hole in a card lifts a warp thread; no hole leaves it down. Every cloth shown, in both, is computed from its cards by that rule.
 
@@ -17,7 +17,9 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5180. So far it has been tested in Chrome on a desktop only.
+Then open http://localhost:5180. So far it has been tested in Chrome only: on a desktop, and in its simulated phone.
+
+`npm run build` writes plain files that work from any folder of a web site.
 
 `npm test` runs the unit tests, `npm run e2e` drives the app in an installed Chrome.
 
@@ -31,9 +33,9 @@ Then open http://localhost:5180. So far it has been tested in Chrome on a deskto
 | `app/` | The playable loom: TypeScript, three.js, Vite |
 | `film/loomlib/` | The loom and its workshop, modelled in Blender 5.3 by script |
 | `film/patterns/` | The silk designs, drawn in code and turned into punched cards |
-| `film/audio/` | Narration, score and loom sounds, all synthesised |
+| `film/audio/` | Narration timing, score and loom sounds, all synthesised |
 
-The film's Python side uses [uv](https://docs.astral.sh/uv/). Narration needs the Kokoro speech model files in `film/models/`, which are not in the repository.
+The film's Python side uses [uv](https://docs.astral.sh/uv/). Narration needs the Kokoro speech model files in `film/models/`, which are not in the repository. The finished film is spoken by an ElevenLabs voice instead, fitted to the same timing with `film/audio/narrate.py --takes FOLDER --fit`; those recordings are not in the repository either.
 
 ## Credits
 

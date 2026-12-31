@@ -32,3 +32,25 @@ def thicken(name, by):
     me = bpy.data.objects[name].data
     n = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("normal", n)
     v = np.empty_like(n); me.vertices.foreach_get("co", v); me.vertices.foreach_set("co", v + n * by); me.update()
+
+
+def tint(name, rgb, spec=None):
+    """multiplies the colour of one of the loom's materials (and of its tiled or ghost variants) in this file only."""
+    for m in bpy.data.materials:
+        if m.node_tree is None or m.name.split("@")[0].split("~")[0].split(".")[0].split(" ")[0] != name: continue
+        b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None: continue
+        N, L = m.node_tree.nodes, m.node_tree.links; i = b.inputs["Base Color"]
+        x = N.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1
+        A_, B_, R_ = [q for q in x.inputs if q.type == "RGBA"][0], [q for q in x.inputs if q.type == "RGBA"][1], [q for q in x.outputs if q.type == "RGBA"][0]
+        if i.is_linked: L.new(i.links[0].from_socket, A_)
+        else: A_.default_value = i.default_value
+        B_.default_value = (*rgb, 1); L.new(R_, i)
+        if spec is not None: b.inputs["Specular IOR Level"].default_value = spec
+
+
+def flat(name, hexcol, metal=0.0, rough=.5):
+    """a plain material of the shots' own; the name must begin with "film "."""
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name); b = bsdf(m)
+    b.inputs["Base Color"].default_value = mats.srgb(hexcol); b.inputs["Metallic"].default_value = metal; b.inputs["Roughness"].default_value = rough
+    return m

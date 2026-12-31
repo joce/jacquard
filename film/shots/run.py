@@ -4,6 +4,7 @@ from pathlib import Path
 t0 = time.time()
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sid, quality, lst, secs, mode = sys.argv[sys.argv.index("--") + 1:]
+if quality == "final": secs = max(float(secs), 220)      # building the loom takes 18 s: longer turns waste less
 try:
     S = importlib.import_module("shots." + sid).SHOT(sid, quality)
     fr = [int(x) for x in Path(lst).read_text().split(",")]

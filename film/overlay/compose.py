@@ -11,6 +11,9 @@ from overlay import film
 from overlay.canvas import Canvas
 
 
+TRUE = ("true",)                                      # qualities rendered in Cycles
+
+
 @lru_cache(None)
 def clock(sid): return Clock(sid)
 
@@ -19,11 +22,17 @@ def load(p):
     return skia.Image.open(str(p)) if p.exists() else None
 
 
+def finished(p, seed):
+    """a picture from Cycles with the finish of overlay/grade.py."""
+    if not p.exists(): return None
+    import numpy as np; from PIL import Image; from overlay.grade import finish
+    q = finish(np.asarray(Image.open(p).convert("RGB")), seed=seed); return skia.Image.fromarray(np.ascontiguousarray(np.dstack([q, np.full(q.shape[:2], 255, np.uint8)])), colorType=skia.kRGBA_8888_ColorType)
+
+
 @lru_cache(None)
 def pedal_table(quality):
-    """the pedal of s08 at every phase of the pick: used as an inset elsewhere."""
-    d = FILM / "renders" / quality / "s08"
-    return [(json.loads((d / f"{p.stem[:5]}.json").read_text())["state"]["phase"] % 1, p) for p in sorted(d.glob("?????_treadle.png"))]
+    """the pedal at 400 phases of the pick (shots/pedal.py): used as an inset in s05 and s07."""
+    return [(int(p.stem) / 400, p) for p in sorted((FILM / "renders" / ("pedal_true" if quality in TRUE else "pedal")).glob("?????.png"))]
 
 
 def frame(sid, f, quality="draft", size=(960, 540), step=1, draw=True):
@@ -31,14 +40,16 @@ def frame(sid, f, quality="draft", size=(960, 540), step=1, draw=True):
     d = FILM / "renders" / quality / sid; g = f
     while g > 0 and not (d / f"{g:05d}.png").exists(): g -= 1
     pic = load(d / f"{g:05d}.png")
+    if pic is not None and quality in TRUE: pic = finished(d / f"{g:05d}.png", clock(sid[:3]).f0 + f)      # the photographic finish goes under the lettering
     if pic is None:
         pic = skia.Surface(*size).makeImageSnapshot()
     j = d / f"{g:05d}.json"; data = json.loads(j.read_text()) if j.exists() else {"views": {}, "state": {}}
-    v = Canvas(pic, data, g / FPS, *size); fn = getattr(film, sid, None)
+    v = Canvas(pic, data, g / FPS, *size); fn = getattr(film, sid, None); v.true = quality in TRUE
     if draw and fn:
         kw = {}
         if "images" in inspect.signature(fn).parameters:
             kw["images"] = {p.stem.split("_", 1)[1]: load(p) for p in d.glob(f"{g:05d}_*.png")}
+            if sid == "s08" and "loom" not in kw["images"]: q_ = d.parent / "s08l" / f"{g:05d}.png"; kw["images"]["loom"] = finished(q_, f + 5) if quality in TRUE else load(q_)
         if "pedal" in inspect.signature(fn).parameters:
             tab = pedal_table(quality)
             if tab: kw["pedal"] = lambda p: load(min(tab, key=lambda q: abs(q[0] - p))[1])

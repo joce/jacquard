@@ -4,7 +4,7 @@
   uv run python render.py --shot all ...           every shot, one after the other
   uv run python render.py --shot s05 --data        only write the anchor data (no pictures, no GPU queue)
 """
-import argparse, subprocess, sys, time
+import argparse, os, subprocess, sys, time
 from pathlib import Path
 
 FILM = Path(__file__).resolve().parent
@@ -21,7 +21,7 @@ def main():
     p.add_argument("--procs", type=int, default=1, help="Blenders side by side in one turn (most of the time is spent on the CPU)"); p.add_argument("--list", help="exact frames, comma separated")
     a = p.parse_args()
     for sid in shots() if a.shot == "all" else a.shot.split(","):
-        n = Clock(sid).frames; d = FILM / "renders" / a.quality / sid
+        n = Clock(sid[:3]).frames; d = FILM / "renders" / a.quality / sid
         lo, hi = (int(x) if x else y for x, y in zip((a.frames or ":").split(":"), (0, n)))
         want = [int(x) for x in a.list.split(",")] if a.list else list(range(lo, min(hi, n), a.step))
         ext = ".json" if a.data else ".png"
@@ -30,7 +30,7 @@ def main():
                 (d / f"{f:05d}{ext}").unlink(missing_ok=True)
         fails = 0; t0 = time.time()
         while left := [f for f in want if not (d / f"{f:05d}{ext}").exists()]:
-            lst = FILM / "build" / "director" / f"todo_{sid}_{a.quality}{'_data' if a.data else ''}.txt"
+            lst = FILM / "build" / "director" / f"todo_{sid}_{a.quality}{'_data' if a.data else ''}_{os.getpid()}.txt"
             lst.parent.mkdir(parents=True, exist_ok=True); lst.write_text(",".join(map(str, left)))
             cmd = [BLENDER, "-b", "--factory-startup", "-noaudio", "-P", str(FILM / "shots" / "run.py"), "--",
                    sid, a.quality, str(lst), str(a.batch), "data" if a.data else "render"]
@@ -43,7 +43,7 @@ def main():
             for l in out.splitlines():
                 if l.startswith(("[", "Traceback", "  File")) or "Error" in l:
                     print(l, flush=True)
-            if "[run] done" in out and "[par] one" not in out:
+            if "[run] done" in out and "[par] one" not in out and len([f for f in want if not (d / f"{f:05d}{ext}").exists()]) < len(left):
                 fails = 0
             else:
                 fails += 1; print(f"[render] {sid}: batch failed ({fails})", flush=True)

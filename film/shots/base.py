@@ -15,6 +15,9 @@ try:
     from loomlib import light as LT, build, pose as PO, mats
     from loomlib.threads import Cloud, Tubes, proto_collection
     from loomlib.mesh import Geo, frame, X, Y, Z
+    from loomlib import mesh as _mesh
+    D.RAIL_TILT = math.tan(math.radians(3))
+    _mesh.FACETS = 3.0                               # before anything is built
 except ImportError:
     bpy = None
 
@@ -23,7 +26,7 @@ GOLD, MADDER, BLUE = "#E3A93B", "#B8352A", "#1D3E73"
 
 
 def quality(name):
-    q = {"draft": dict(size=(960, 540), samples=16), "test": dict(size=(960, 540), samples=8), "cyc": dict(size=(960, 540), samples=32, engine="CYCLES"), "good": dict(size=(1920, 1080), samples=32), "still": dict(size=(1920, 1080), samples=24), "cut2": dict(size=(1280, 720), samples=16), "final": dict(size=(1920, 1080), samples=48, engine="CYCLES")}
+    q = {"draft": dict(size=(960, 540), samples=16), "test": dict(size=(960, 540), samples=8), "cyc": dict(size=(960, 540), samples=32, engine="CYCLES"), "good": dict(size=(1920, 1080), samples=32), "still": dict(size=(1920, 1080), samples=24), "cut2": dict(size=(1280, 720), samples=16), "final": dict(size=(1920, 1080), samples=24), "small": dict(size=(640, 360), samples=8), "look": dict(size=(1920, 1080), samples=96, engine="CYCLES"), "true": dict(size=(1920, 1080), samples=64, engine="CYCLES"), "floor": dict(size=(1920, 1080), samples=40, engine="CYCLES")}
     return q.get(name, q["test"])
 
 
@@ -54,7 +57,7 @@ class Shot:
     clip = (.02, 60.0)
 
     def __init__(self, sid, qual):
-        self.id, self.q, self.c = sid, qual, Clock(sid)
+        self.id, self.q, self.c = sid, qual, Clock(sid[:3])
         self.qv = quality(qual); self.tpose = 0.0
         self.dir = FILM / "renders" / qual / sid; self.dir.mkdir(parents=True, exist_ok=True)
         self.views, self.anchors, self.state, self._last = {}, {}, {}, {}
@@ -66,6 +69,12 @@ class Shot:
         """name of the set (scene) used at time t. A change of set rebuilds the file."""
         return "main"
 
+    def day_scene(self, name):
+        """a set lit by the window and rendered in Cycles."""
+        return (self.engine_of(name) or self.qv.get("engine", "EEVEE")) == "CYCLES" and (self.id[:3] in ("s01", "s02", "s03", "s04", "s07", "s08", "s09", "s11") or (self.id == "s12" and name in self.DAY_SETS))
+
+    DAY_SETS = ("loom",)
+
     def engine_of(self, name):
         """another renderer for one set, or None for the usual one of this quality."""
         return None
@@ -75,7 +84,7 @@ class Shot:
 
     # -- scene
     def setup(self, name="main"):
-        self.set = name; self.L = None; self._posed = None; build.reset(); mats.MODE = "tiled" if (self.engine_of(name) or self.qv.get("engine", "EEVEE")) == "EEVEE" else "procedural"; sc = self.sc = bpy.context.scene
+        self.set = name; self.L = None; self._posed = None; build.reset(); mats.DEEP = (.26, .42, .56) if self.day_scene(name) else (1, 1, 1); mats.MODE = "tiled" if (self.engine_of(name) or self.qv.get("engine", "EEVEE")) == "EEVEE" else "procedural"; sc = self.sc = bpy.context.scene
         sc.render.fps = FPS
         eng = self.engine_of(name) or self.qv.get("engine", "EEVEE"); LT.settings(eng, self.qv["samples"] * (2 if eng == "CYCLES" and self.qv.get("engine", "EEVEE") == "EEVEE" else 1), self.qv["size"])
         e = sc.eevee; e.use_raytracing = False; e.shadow_resolution_scale = 1.0 if self.q == "final" else .5
@@ -120,10 +129,27 @@ class Shot:
             for o in bpy.data.collections[LT.COLL].objects:      # a whiter sun, so that blue stays blue beside gold
                 if o.name.startswith("Sun"): o.data.color = LT.kelvin(5000)
             self.area("CoolRim", (1.35, 1.75, 3.75), (-.05, .25, 2.85), 34 * k, .8, (.62, .78, 1)); self.area("ClothKey", (-.55, -1.15, 1.95), (0, -.12, 1.0), 7 * k, .35, (.90, .95, 1))
+        if not eev: self.true_day(); return
         if baked:
             bake.use_light(L)
         elif eev and self.fake_bounce:                   # EEVEE has no bounced light: an even glow stands in for it
             LT.world((.42, .36, .31), .42 * k)
+
+    TRUE = {"KeySoft": .12, "FillFront": .12, "RimBack": .12, "RimCool": 1.0, "LampLight": .14, "Sky": 1.4}      # what is left of the helping lamps
+    TRUE_EXPOSURE = {"s08": -.50, "s10": -.50, "s11": -.45, "s01": -.40}
+
+    def true_day(self):
+        """Cycles follows the light round the room by itself: the window does the work, the lamps that help the fast renderer almost go out."""
+        for n, k in self.TRUE.items():
+            if n in bpy.data.objects: bpy.data.objects[n].data.energy *= k
+        if "Sky" in bpy.data.objects: bpy.data.objects["Sky"].data.color = LT.kelvin(6300)
+        c = bpy.data.collections.get("CoolRimReceivers")
+        if c:                                            # iron shows what is round it: a large pale surface before it, like the bright room behind the camera
+            o = LT.lamp("IronFill", "AREA", (1.3, -2.6, 3.0), (0, .3, 2.75), energy=95, color=LT.kelvin(5600), size=2.6); o.light_linking.receiver_collection = c
+        o = bpy.data.objects.get("LampLight")
+        if o: o.data.color = LT.kelvin(2750); o.visible_transmission = o.visible_glossy = False      # else it is seen as an oval through the glass
+        b = next(n for n in self.sc.world.node_tree.nodes if n.type == "BACKGROUND"); b.inputs[1].default_value *= .5
+        self.sc.view_settings.exposure += self.TRUE_EXPOSURE.get(self.id[:3], -.30)
 
     def dim(self, room=1.0, sun=None):
         """turns the workshop down (or up) for this frame."""
@@ -146,7 +172,7 @@ class Shot:
                 n.outputs[0].default_value = m["e0"] * room
 
     def foot_light(self):
-        self.area("Foot", (-.75, -1.5, 1.15), (.10, -.1, .15), 26, .5, (1, .82, .60))
+        self.area("Foot", (-.75, -1.5, 1.15), (.10, -.1, .15), 26 if self.sc.render.engine != "CYCLES" else 13, .5, (1, .82, .60))
 
     def section_light(self, c, w=.6, key=1.0):
         LT.section_light(tuple(c), w, key)
@@ -245,27 +271,49 @@ class Shot:
         """a 3D point that the overlay may point at."""
         self._marks[name] = (np.asarray(p, float), float(vis))
 
-    TOP = ("Hooks", "Needles", "Springs", "Cards", "Lacing", "CardWires", "NeckCords")
-    LOW = ("Warp", "Mails", "Leashes", "Lingoes", "Yarn", "YarnWarp", "YarnWeft")
+    TOP = ("Hooks", "Needles", "Springs", "Cards", "Lacing", "CardWires", "NeckCords", "NeckJoints", "HookLoops")
+    LOW = ("Warp", "Mails", "MailJoints", "Leashes", "Lingoes", "LeadJoints", "Yarn", "YarnWarp", "YarnWeft")
 
     def seen(self, top=True, low=True, harness=True):
         """leaves out what the camera cannot see: hidden parts cost nothing."""
-        for names, on in ((self.TOP, top), (self.LOW, low), (("Harness",), harness)):
+        for names, on in ((self.TOP, top), (self.LOW, low), (("Harness", "TwineJoints", "Sleepers"), harness)):
             for n in names:
                 if n in self.L.cloud: self.L.cloud[n].ob.hide_render = not on
 
-    def pose(self, P, **kw):
-        n, p = split(P); key = (round(P, 6), repr(sorted(kw.items())))
+    def far_blue(self, col=None):
+        """colour of the weft in the woven cloth for this picture; None = its own. Seen from far away the gold threads mix
+        into the blue and it looks purple: a wide view needs a purer blue to look like the cloth of the near views."""
+        n = self.L.cloth_mat.node_tree.nodes["weft colour"].outputs[0]; own = self.L.deck.shuttles[0]["color"]; n.default_value = mats.silk(col or own)
+
+    def hush(self, a):
+        """darkens cords, eyes and weights behind the fell (0..1), so that no pale strip stands behind the cloth."""
+        if getattr(self, "_hush", None) == (a, self.set): return
+        self._hush = (a, self.set); PO.by_end(self.L, [n for n in PO.END_PARTS if n != "Warp"], dim=np.full(len(self.L.end_x), float(a)))
+
+    def pose(self, P, reed=None, **kw):
+        """P: running phase. reed: None = the loom's usual cycle (beat on a half-closed shed); or a phase of its own for the
+        reed, .60 = held back .. .75 = beating: the weaver's hand may wait until the shed has closed. Only the weaver
+        moves the reed, so its moment is free; all its positions still come from cycle.py."""
+        n, p = split(P); key = (round(P, 6), reed, repr(sorted(kw.items())))
         if key == getattr(self, "_posed", None) and self.set == getattr(self, "_posed_set", None):
             return self.L                                # nothing has moved: do not send it all again
         self._posed, self._posed_set = key, self.set
-        return PO.pose(self.L, p, n, **kw)
+        if reed is None or p < .5:
+            return PO.pose(self.L, p, n, **kw)
+        from loomlib import cloth as CL
+        old, beat = cycle.frame, CL.BEAT
+        cycle.frame = lambda q: {**old(q), "reed": cycle.reed(min(max(reed, .60), .75))}; CL.BEAT = 0.0 if reed >= .75 - 1e-6 else 2.0
+        try:
+            return PO.pose(self.L, p, n, **kw)
+        finally:
+            cycle.frame, CL.BEAT = old, beat
 
     # -- one frame
     def do(self, f, pictures=True):
         if self.which(f / FPS) != self.set:
             self.setup(self.which(f / FPS))
         t0 = time.time(); self.views, self._marks, self._proj, self.state = {}, {}, {}, {}
+        self._posed = None                               # the last pose may have been a sub-frame of the picture before
         self.at(f / FPS, f)
         self.tpose += time.time() - t0
         for v, (c, (W, H)) in self.views.items():
@@ -279,6 +327,8 @@ class Shot:
                     d[n] = [round(.5 + lens * q[0] / -q[2], 5), round(.5 - lens * asp * q[1] / -q[2], 5), round(vis, 3), round(-q[2], 4)]
             out["views"][v] = d
         if pictures:
+            self._shutter(f)
+            if not self.views: raise RuntimeError(f"frame {f}: no camera, nothing to draw")
             for v, (c, (W, H)) in sorted(self.views.items(), key=lambda x: x[0] == "main"):
                 name = f"{f:05d}.png" if v == "main" else f"{f:05d}_{v}.png"
                 still = (getattr(self, "_posed", None), tuple(round(x, 5) for row in c.matrix_basis for x in row), W)      # an inset in which nothing has moved is copied, not drawn again
@@ -287,12 +337,41 @@ class Shot:
                     shutil.copyfile(old[1], self.dir / name); continue
                 self._last[v] = (still, self.dir / name)
                 self.sc.camera = c; r = self.sc.render; r.resolution_x, r.resolution_y = W, H; r.resolution_percentage = 100
-                self.on_view(v); LT.pixel_size()
+                self.on_view(v); PO.edge_follows(self.L) if self.L is not None else None; LT.pixel_size(); r.use_motion_blur = getattr(self, "_steps", 0) > 0 and v == "main"      # small pictures stay sharp: cheaper
                 tmp = self.dir / f"tmp_{name}"
+                if r.engine == "CYCLES": self.sc.cycles.seed = f      # fresh noise in every picture: a fixed one would stand still like dirt on the lens
                 r.filepath = str(tmp); bpy.ops.render.render(write_still=True); tmp.replace(self.dir / name)
         (self.dir / f"{f:05d}.json").write_text(json.dumps(out, separators=(",", ":")))
 
     def on_view(self, v): ...
+
+    # -- the shutter: Blender asks for the scene at several moments inside the frame (EEVEE motion blur)
+    shutter = .5                                     # part of a frame during which the shutter is open
+
+    def blur(self, steps):
+        """call in at(): this frame is drawn at `steps` moments (0 = sharp, the default). at() must be a pure function of t."""
+        self._steps = int(steps) if self.q != "proof" else 0 if self.id in ("s01", "s08", "s11", "s12") else min(int(steps), 3)      # low-res check film: no blur on the big loom, it costs four times the time
+
+    def jump(self, a, b):
+        """True if there is a cut inside the scene between these two moments: then the shutter stays shut there."""
+        return False
+
+    def _shutter(self, f):
+        r = self.sc.render; n = getattr(self, "_steps", 0); r.use_motion_blur = n > 0; H = bpy.app.handlers.frame_change_pre
+        for h in [h for h in H if getattr(h, "__name__", "") == "_film_blur"]: H.remove(h)
+        if not n:
+            return
+        r.use_lock_interface = True; r.motion_blur_shutter = self.shutter; r.motion_blur_position = "CENTER"; self.sc.eevee.motion_blur_steps = n
+
+        def _film_blur(sc, *a):
+            x = clamp(sc.frame_current_final - 1000, f - .5, f + .5) / FPS
+            if x >= 0 and self.which(x) == self.set and not self.jump(f / FPS, x):
+                keep = (self.views, self._marks, self._proj, self.state, self._steps); self.views, self._marks, self._proj, self.state = {}, {}, {}, {}
+                try:
+                    with PO.shutter(self.L): self.at(x, f)
+                finally:
+                    self.views, self._marks, self._proj, self.state, self._steps = keep
+        H.append(_film_blur); self.sc.frame_set(1000 + f)
 
 
 def deck(name):

@@ -16,9 +16,12 @@ from . import cycle, dims as D, linkage as K
 
 L = D.CARD_PITCH * D.MM
 BAR_R = 0.012
+TIP = 1.45                     # a card on the front bar tips over when about so much of it is past the bar (after the first whole card)
+NEAR = 8                       # joints on either side of a bar that give way when a joint passes over it
 G1 = np.array([D.RAIL_X0, D.RAIL_Z])
 HIGH_Z = 2.900                 # the high bar stands straight above the end of the folds
 A1 = 8.5                       # cards between the prism's lower inner corner and the front bar
+SLACK = 1.018                  # length of chain between prism and high bar against the straight line
 LONG = 38
 LEAN_X, LEAN_Z = 0.075, 2.60   # short loops lean outwards on a bar so that they clear the harness
 
@@ -152,13 +155,13 @@ _ENTRY_JOINT = {0: 2, 3: 3, 2: 4}
 
 def layout(N):
     """constants of the cradle for a chain of N cards."""
-    m, drop = 40, (HIGH_Z - D.RAIL_Z) / L
+    m, drop = 40, (HIGH_Z - D.rail_z(D.RAIL_X1)) / L + .3      # the way round the bar takes a little more than the height
     for _ in range(8):                            # cards in the cradle and place of the high bar depend on each other
-        width = min(abs(D.RAIL_X1 - D.RAIL_X0), L + 0.03 + m * 0.005)
+        width = min(abs(D.RAIL_X1 - D.RAIL_X0), TIP * L + 0.03 + m * 0.005)
         high = np.array([D.RAIL_X0 - width, HIGH_Z])
-        A2 = np.hypot(*(np.array([-0.2025, 2.950]) - high)) * 1.012 / L
+        A2 = np.hypot(*(np.array([-0.2025, 2.950]) - high)) * SLACK / L
         m = N - 2 - A1 - A2 - 1 - drop            # cards between the first and the last place on the rails
-    return dict(high=high, A2=A2, sp=(width - L) / m, drop=drop)
+    return dict(high=high, A2=A2, sp=(width - TIP * L) / m, drop=drop)
 
 
 def fold_of(N):
@@ -166,15 +169,71 @@ def fold_of(N):
     return D.FOLD if N >= 64 else 6
 
 
-def _triangle(G, r, R):
-    """direction of the card on bar G whose end, r beyond the bar, is one card from the wire R; the lower solution."""
-    C = G + np.array([0, BAR_R])
-    dd = R - C
-    q = math.hypot(*dd)
-    ca = np.clip((r * r + q * q - L * L) / (2 * max(r, 1e-9) * q), -1, 1)
-    u = min(1.0, r / (.35 * L))                   # it starts flat, as the wire left it
-    ang = math.pi + (math.atan2(dd[1], dd[0]) % (2 * math.pi) + math.acos(ca) - math.pi) * u * u * (3 - 2 * u)
-    return C, np.array([math.cos(ang), math.sin(ang)])
+def _along(t, sp):
+    """way of a wire from the front bar along the rails, t cards after it passed the bar: pushed by the stiff cards, then packed."""
+    return t * L if t < TIP else TIP * L + (t - TIP) * sp
+
+
+def _over(t, sp):
+    """1 < t < 2: one card between the wire R and the card that lies on the front bar. The two lie flat and push the wire along, until
+    the card on the bar tips over by its own weight and the joint b between them drops into the cradle. -> R, a, b"""
+    r = (t - 1) * L; rho = math.hypot(r, BAR_R); reach = math.acos(BAR_R / rho)
+    flat = math.pi / 2 + reach
+    u = min(1.0, max(0.0, (t - TIP + .05) / .24)); u = u * u * (3 - 2 * u)
+    x = D.RAIL_X0 - _along(t, sp); R = np.array([x, D.rail_z(x) + BAR_R]); dx, dz = R - G1; q = math.hypot(dx, dz)
+    low = math.atan2(dz, dx) % (2 * math.pi) + math.acos(min(1.0, max(-1.0, (rho * rho + q * q - L * L) / (2 * rho * q))))
+    w = flat + (low - flat) * u
+    b = G1 + rho * np.array([math.cos(w), math.sin(w)])
+    if u < 1:                                     # the wire gives way to the card
+        for _ in range(4):
+            R[0] = b[0] - math.sqrt(L * L - (b[1] - R[1]) ** 2); R[1] = D.rail_z(R[0]) + BAR_R
+    C = G1 + BAR_R * np.array([math.cos(w - reach), math.sin(w - reach)])
+    return R, b + (C - b) * (L / max(r, 1e-9)), b
+
+
+def _clear(out, G, k, side, R, wires, prism, out_to, lift=()):
+    """keep the cards round joint k out of the bar at G. The statics above balance ONE card on the bar; when a joint passes, its
+    neighbour has to rest on the wood too: the joint then rides a little above the bar, with both cards touching it.
+    side = +1: the bar lies on the outer side of the cards. R: radius of the bar, with the card's thickness where its inner face touches.
+    out_to: how far the chain gives way on the side of the cradle. prism: the joint that sits on the prism, it and all beyond it stay. lift: a wire that the chain is just taking off the rails, it may rise a little. Cards keep their length; the joints NEAR on either side move, the rest of the chain stays."""
+    N = len(out); back = max(3, k - prism) if side < 0 else max(NEAR, k - out_to); on = NEAR if side > 0 else max(NEAR, out_to - k)      # as far as the next wire
+    idx = [(k + i) % N for i in range(-back, on + 1)]
+    P = [[float(out[q][0]), float(out[q][1])] for q in idx]; m = len(P); gx, gz = float(G[0]), float(G[1])
+    held = [i for i in range(m) if (k + i - back - prism) * side >= 0]
+    w = [0.0 if i in (0, m - 1) or i in held else .1 if q in lift else 0.0 if (q in wires and math.hypot(P[i][0] - gx, P[i][1] - gz) > 1.2 * L) else 1.0 for i, q in enumerate(idx)]
+    lo, hi = back - (6 if side > 0 else 3), back + 3
+    for it in range(400):
+        worst = 0.0
+        for i in range(lo, hi):
+            a, b = P[i], P[i + 1]
+            dx, dz = b[0] - a[0], b[1] - a[1]; q = math.hypot(dx, dz); dx /= q; dz /= q
+            t = ((gx - a[0]) * dx + (gz - a[1]) * dz) / q
+            if not 0 < t < 1:
+                continue
+            nx, nz = dz * side, -dx * side                         # towards the bar
+            if side > 0 and i < back - 1 and nx < 0:               # a fold that swings under the front bar: back into the cradle
+                nx, nz = -nx, -nz
+            cut = R - ((gx - a[0]) * nx + (gz - a[1]) * nz)
+            if cut > 0:
+                worst = max(worst, cut); s = w[i] * (1 - t) ** 2 + w[i + 1] * t * t
+                if s > 0:
+                    ea, eb = cut * w[i] * (1 - t) / s, cut * w[i + 1] * t / s
+                    a[0] -= nx * ea; a[1] -= nz * ea; b[0] -= nx * eb; b[1] -= nz * eb
+        for i in range(lo, hi + 1):
+            x, z = P[i][0] - gx, P[i][1] - gz; q = math.hypot(x, z)
+            if q < R and w[i]:
+                worst = max(worst, R - q); P[i] = [gx + x / q * R, gz + z / q * R]
+        if it == 0 and worst < 1e-6:
+            return
+        for i in range(m - 1):
+            a, b = P[i], P[i + 1]; dx, dz = b[0] - a[0], b[1] - a[1]; q = math.hypot(dx, dz); s = w[i] + w[i + 1]
+            if s:
+                worst = max(worst, abs(q - L) * .2)
+                e = (q - L) / q / s; a[0] += dx * e * w[i]; a[1] += dz * e * w[i]; b[0] -= dx * e * w[i + 1]; b[1] -= dz * e * w[i + 1]
+        if worst < 2e-5:
+            break
+    for i, q in enumerate(idx):
+        out[q] = P[i]
 
 
 def chain(N, pick, phase):
@@ -225,10 +284,10 @@ def chain(N, pick, phase):
     pos = {}
     for k in range(ai + 1, a1):
         if is_rod(k) and k > ki + lay["drop"]:
-            x = D.RAIL_X0 - L - (k1 - 1 - k) * lay["sp"]
-            if k > k1 - 1:
-                x = D.RAIL_X0 - (k1 - k) * L
-            pos[k] = np.array([x, D.RAIL_Z + BAR_R])
+            if 1 < k1 - k < 2 and k == a1 - 2:
+                pos[k] = _over(k1 - k, lay["sp"])[0]; continue
+            x = D.RAIL_X0 - _along(k1 - k, lay["sp"])
+            pos[k] = np.array([x, D.rail_z(x) + BAR_R])
     rk = sorted(pos)
     r0, r1 = rk[0], rk[-1]
 
@@ -243,8 +302,7 @@ def chain(N, pick, phase):
             b = R
             a = b + np.array([L, 0.0])
         elif m_out == 1:
-            C, d = _triangle(G1, (1 - f1) * L, R)
-            a, b = C - f1 * L * d, C + (1 - f1) * L * d
+            a, b = _over(max(k1 - r1, 1 + 1e-6), lay["sp"])[1:]
         else:
             a, b = _seesaw(G1, -1, f1, lambda a: hang(a, cor[s], m_in, False)[1], lambda b: hang(b, R, m_out, False)[1], 100, 300)
         memo[s] = hang(a, cor[s], m_in)[0], hang(R, b, m_out)[0]
@@ -258,7 +316,7 @@ def chain(N, pick, phase):
 
     same = {}                                     # folds of equal length and width hang alike
     for lo, hi in zip(rk[:-1], rk[1:]):
-        key = hi - lo, round(float(pos[hi][0] - pos[lo][0]), 9)
+        key = hi - lo, round(float(pos[hi][0] - pos[lo][0]), 9), round(float(pos[hi][1] - pos[lo][1]), 9)
         if key not in same:
             same[key] = hang(pos[lo], pos[hi], hi - lo)[0] - pos[lo]
         put(lo, same[key] + pos[lo])
@@ -278,6 +336,9 @@ def chain(N, pick, phase):
     for k, pts in back(si):
         put(k, pts)
     corners_to(_ENTRY_JOINT, si)
+    wires = {k % N for k in pos}
+    _clear(out, G1, a1 if f1 < .5 else a1 - 1, 1, BAR_R, wires, n + _EXIT_JOINT[se], r1 - 1)
+    _clear(out, H, ai if fi < .5 else ai + 1, -1, BAR_R + D.CARD_T * D.MM, wires, n + _ENTRY_JOINT[si] - N, r0 + 1, {r0 % N})
     return out, [(k % N, out[k % N]) for k in range(ai - 1, a1 + 1) if is_rod(k)]
 
 

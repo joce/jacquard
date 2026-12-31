@@ -9,6 +9,7 @@ from .mesh import Geo, X, Y, Z, arc, frame, unit, along
 
 MM = D.MM
 _m = cycle.LOOM["machine"]
+BEND_WD = _m["lowerBendWidth"]
 
 
 def W(u, v, w):
@@ -34,10 +35,28 @@ def cylinder_columns(columns):
     return D.col_w(np.arange(1, 51))[np.asarray(columns) - 1] if columns is not None else D.col_w(np.arange(1, 51))
 
 
+CATCH_W = -226.0                                     # the catch turns in a slot through the front post, on a pin
+
+
+def catch_post(g, v, inset=0.0, sawn=False):
+    """the front post nearest the cards with the slot of the catch in it. v: its height; inset: thinner by this on every side (mm)."""
+    u0, u1, w0, w1 = 8 + inset, 52 - inset, -257 + inset, -212 - inset; m = (u0 + u1) / 2, (w0 + w1) / 2, (v[0] + v[1]) / 2
+    q = lambda a, b, c, d: np.array([(a, c), (b, c), (b, d), (a, d)]) * MM
+    t = Geo(15); t.plate(q(w0 - m[1], w1 - m[1], v[0] - m[2], v[1] - m[2]), (u1 - u0) * MM, None, .0015 if not sawn else .0005, "walnut", [q(CATCH_W - 5.5 - inset - m[1], CATCH_W + 5.5 + inset - m[1], 322 - inset - m[2], 376 + inset - m[2])])
+    a, n, _, wear = t.arrays(); fs = [f for f, _ in t.faces]
+    g.add(a, n, fs, "walnut", frame(W(*np.array(m)[[0, 2, 1]]), Y, Z, X), np.column_stack([a[:, 2], a[:, 0], a[:, 1]]), wear)      # grain along the post
+    if sawn:
+        for z, s in ((v[0], -1), (v[1], 1)):
+            p = [W(a, z + s * .05, b) for a, b in ((u0 + 1, w0 + 1), (u1 - 1, w0 + 1), (u1 - 1, w1 - 1), (u0 + 1, w1 - 1))]
+            g.add(p, np.tile(Z * s, (4, 1)), [np.array([[0, 1, 2, 3] if s > 0 else [3, 2, 1, 0]])], "cut")
+    return g
+
+
 def cheek(g, s, col_top=700, posts=True):
     """one side frame of the machine; s = -1 front (weaver), +1 back."""
     w = sorted((s * 212, s * 257))
-    rng(g, (8, 52), (-60, 640), w, length=2)
+    if s < 0: catch_post(g, (-60, 640))
+    else: rng(g, (8, 52), (-60, 640), w, length=2)
     rng(g, (298, 345), (-60, 640), w, length=2)
     rng(g, (-78, 362), (-79, -19), w, bevel=2.5, length=0)
     rng(g, (-78, 362), (640, 700), w, bevel=2.5, length=0)
@@ -57,9 +76,10 @@ def machine_frame(back=True, front=True):
     g = Geo(12)
     if back:
         cheek(g, 1)
-    # rails across, under the board and on top
+    # rails across: the lower two carry the rest board by its long edges and leave its holes free; the upper two close the frame
+    for u in ((0, 36), (238, 282)):
+        rng(g, u, (-79, -19), (-212, 212), length=1)
     for u in ((8, 52), (298, 345)):
-        rng(g, u, (-79, -22), (-212, 212), length=1)
         rng(g, u, (648, 700), (-212, 212), length=1)
         rng(g, u, (700, 712), (-85, -35), "iron", 1)
     # bearings of the top shaft
@@ -92,8 +112,9 @@ def _side(w):
     return frame((D.OX, D.OY + w * MM, D.OZ), X, Z, -Y)
 
 
-def brancard(front=True):
-    """stand that carries the machine on the estases."""
+def brancard(front=True, joined=True):
+    """stand that carries the machine on the estases. joined: the short braces run into post and beam (the browser model keeps them cut short)."""
+    e = .030 if joined else 0.0
     g = Geo(13); top = D.OZ - .079
     gf = Geo(14)
     for y, gg in ((.0925, gf if front else g), (.6075, g)):
@@ -104,21 +125,23 @@ def brancard(front=True):
                 gg.rod((x, y - .037 , dz), (x, y + .037, dz), .005, "wood_light", 10)
         gg.beam((-.215, y, top - .03), (.26, y, top - .03), .07, .06)
         gg.beam((.205 + .03, y, 2.32), (.52, y, 2.11), .045, .045, bevel=.003)
-        gg.beam((-.165 - .03, y, 2.19), (-.27, y, 2.115), .04, .04, bevel=.003)
+        gg.beam((-.165 - .03 + e, y, 2.19 + e), (-.27 - e, y, 2.115 - e), .04, .04, bevel=.003)
     for x in (-.165, .205):
         g.beam((x, .1275, top - .03), (x, .5725, top - .03), .06, .055)
-        g.beam((x, .1275, 2.16), (x, .5725, 2.16), .05, .05)
+        g.beam((x, .1275, 2.40), (x, .5725, 2.40), .05, .05)      # high up, where the harness is still narrow
     return g, gf
 
 
 BODY = 26.0                                          # mm of plain wood behind the last column in section pieces
 
 
+HOLE_OFF = 0.0                                      # mm: the holes under the hooks stand so much nearer the weaver than the hooks, under their taut cords (the film: joints.TAIL_Y)
 SEG, CHAMFER = 12, 1.0                              # corners of the bored holes and their countersinks; the browser gets 6 and 0
 
 
-def boards(cols, full=True, rows=None, cut=False):
-    """rest board, needle board, spring box, needle rack. cols: w (mm) of the columns present; cut: sawn open at the first one."""
+def boards(cols, full=True, rows=None, cut=False, spare=()):
+    """rest board, needle board, spring box, needle rack. cols: w (mm) of the columns present; cut: sawn open at the first one.
+    spare: w of further columns bored in the rest board only (hooks of the selvage)."""
     out = {}
     cols = np.asarray(cols, float); rows = np.arange(1, 9) if rows is None else np.asarray(rows)
     w0, w1 = (-210, 210) if full else (cols[0], cols[-1] + 3.425 + BODY)
@@ -151,7 +174,7 @@ def boards(cols, full=True, rows=None, cut=False):
             plain(g, F, lo, hi)
 
     # rest board: top at v = 0, holes under the hook feet
-    g = Geo(21); hs = D.HOOK_SIDE
+    g = Geo(21); hs = D.HOOK_SIDE + HOLE_OFF
     if cut:
         b0, b1 = cols[0] - hs, (200 if full else w1)
         F = frame(W(0, 0, 0), Y, -X, Z)               # x = w, y = -u, z = up
@@ -166,7 +189,7 @@ def boards(cols, full=True, rows=None, cut=False):
         _skirt(g, (22.5, 252.5), (-19, 0), (b0, b1), skip=((1, -1),))
     else:
         b0, b1 = (-200, 200) if full else (w0 - 2.2, w1 - 2.2)
-        hu, hw = (U - 5) * MM, (cols - hs) * MM
+        hu, hw = (U - 5) * MM, (np.r_[cols, np.asarray(spare, float)] - hs) * MM
         g.bored(hu, hw, (22.5 * MM, 252.5 * MM, b0 * MM, b1 * MM), .0021, SEG, .019, frame(W(0, 0, 0)), "walnut", "dark", False, chamfer=.0012 * CHAMFER)
         g.bored(hu, -hw[::-1], (22.5 * MM, 252.5 * MM, -b1 * MM, -b0 * MM), .0021, SEG, .002, frame(W(0, -19, 0), X, -Y, -Z), "walnut", "dark", False)
         _skirt(g, (22.5, 252.5), (-19, 0), (b0, b1))
@@ -189,14 +212,19 @@ def boards(cols, full=True, rows=None, cut=False):
         g.cut_face((.295, .345, -h, h), bore(0, .3435, .0029), frame(W(0, vm, w0), X, Z, -Y))
     _skirt(g, (295, 345), (vm - 35, vm + 35), (w0, w1), back=True, skip=((1, -1),) if cut else ())
     out["SpringBox"] = g
-    # rack: wires that carry the loops and one pin through every column of loops
+    # rack: wires that carry the loops, and one thin pin through every row of loops: it stops the needles
     g = Geo(24)
+    e0, e1 = (-184, 184) if full else (w0, w1)
     for v in np.r_[V + 3.4, V[-1] - 3.4]:
-        g.rod(W(263, v, w0), W(263, v, w1), .0006, "wire", 6)
-    for w in cols:
-        g.rod(W(286, V[-1] - 14, w), W(286, V[0] + 14, w), .0007, "brass", 6)
+        g.rod(W(263, v, e0), W(263, v, e1), .0006, "wire", 6)
+    for v in V:                                       # between the two wires of the loop, 1.5 mm above and below
+        g.rod(W(286, v, e0), W(286, v, e1), .0005, "brass", 6)
+    if full:                                          # uprights that hold wires and pins
+        for s in ((1,) if cut else (-1, 1)):
+            for u in (263, 286):
+                rng(g, (u - 4, u + 4), (V[-1] - 13, V[0] + 13), sorted((s * 181, s * 188)), "walnut", .8, 2)
     for v in (V[-1] - 14, V[0] + 14):
-        rng(g, (258, 292), (v - 3, v + 3), (w0, w1), "walnut", .8, 1)
+        rng(g, (258, 295), (v - 3, v + 3), (w0, w1), "walnut", .8, 1)
     out["NeedleRack"] = g
     return out
 
@@ -227,7 +255,24 @@ def _skirt(g, u, v, w, back=False, mat="walnut", skip=()):
 PEG_W = 196.0                                        # |w| of the pegs, outside the columns
 
 
-def griffe(cols, full=True, rows=None):
+STRAP_V, STRAP_W = 490.0, 1.2                       # the bar round which the strap is folded, griffe down
+
+
+def _strap_hook(g):
+    """iron hook that holds the ring of the griffe by its upper wire; its eye carries the buckle in which the strap ends."""
+    c = 436.0; r = 6.05; low = STRAP_V - 14           # c: middle of the ring's upper wire (3.5 thick) ; the hook is 2.5 thick
+    p = [(-8.6, c + 9.5), (-6.9, c + 4.5)] + [tuple(q) for q in arc(0, c, r, 180, 360, 13)] + [(6.3, c + 5), (5.6, c + 12), (3.6, c + 18), (1.9, c + 24)]
+    e = arc(STRAP_W, low, 4.8, -86, 225, 20)
+    g.tube([W(137.5, v, w) for w, v in p + [(STRAP_W + .4, low - 8.5)] + [tuple(q) for q in e]], np.r_[.0013, .0022, np.full(len(p) + len(e) - 1, .0025)] * 1.0, 10, "iron", up=X)
+    q = np.vstack([arc(22, STRAP_V - 3, 3, 0, 90, 5), arc(-22, STRAP_V - 3, 3, 90, 180, 5), arc(-22, low + 3, 3, 180, 270, 5), arc(22, low + 3, 3, 270, 360, 5)])
+    g.tube([W(137.5 + u, v, STRAP_W) for u, v in q], .0022, 10, "iron", True)
+    out = (D.SHAFT_Y + D.DRUM_R + .0015 - D.OY) / MM     # two seams of waxed thread hold the end of the strap, folded round the buckle, to the strap itself (pose._strap_and_rope)
+    for v in (33.0, 45.0):
+        for u in np.arange(-15.6, 16, 5.2):
+            for w, s in ((out + 1.35, 1), (out - 4.35, -1)): g.tube([W(137.5 + u + a, STRAP_V + v, w + s * b) for a, b in ((-1.9, -.5), (-1.3, .25), (0, .45), (1.3, .25), (1.9, -.5))], .00050, 6, "twine")
+
+
+def griffe(cols, full=True, rows=None, hook=False):
     g, gf = Geo(31), Geo(37)                          # gf: the end nearest the weaver, a separate object
     U = D.row_u(np.arange(1, 9) if rows is None else np.asarray(rows)); lean = math.radians(_m["knife"]["leanDeg"])
     deep, thick, top = D.KNIFE_DEEP, D.KNIFE_THICK, _m["knife"]["topV"]
@@ -250,9 +295,9 @@ def griffe(cols, full=True, rows=None):
             a, r = (40, 385), (D.ROLLER_U, D.ROLLER_V)
             pts = np.array([(60, 372), (60, 384), (24, 400), (-30, 436), (-85, 438), (-93, 430), (-85, 422), (-34, 421), (8, 388), (20, 372)])
             g.plate(pts * MM, .008, _side(s * 201), .001, "iron")
-            g.rod(W(D.ROLLER_U, D.ROLLER_V, s * 197), W(D.ROLLER_U, D.ROLLER_V, s * 288), .004, "iron", 14)
-            g.lathe([(.0042, -.007), (.0072, -.007), (.0078, -.006), (.0078, .006), (.0072, .007), (.0042, .007)], along(W(D.ROLLER_U, D.ROLLER_V, s * 270), W(D.ROLLER_U, D.ROLLER_V, s * 284)), 24, "brass")
-            for u in (50, 230):
+            g.rod(W(D.ROLLER_U, D.ROLLER_V, s * 197), W(D.ROLLER_U, D.ROLLER_V, s * 252.5), .004, "iron", 14)
+            g.lathe([(.0042, -.007), (.0072, -.007), (.0078, -.006), (.0078, .006), (.0072, .007), (.0042, .007)], along(W(D.ROLLER_U, D.ROLLER_V, s * 241), W(D.ROLLER_U, D.ROLLER_V, s * 255)), 24, "brass")
+            for u in (72, 230):                           # clear of the posts, which they pass
                 bolt(g, W(u, 340, s * 208), Y * s, .0045)
         for u in ((27, 47), (223, 243)):              # g is the main part again
             rng(g, u, (374, 402), (-206, 206), bevel=2, length=1)
@@ -260,6 +305,7 @@ def griffe(cols, full=True, rows=None):
         # eye that takes the hook of the strap
         g.tube([W(137.5 + 12 * math.cos(a), 424 + 12 * math.sin(a), 0) for a in np.linspace(0, 2 * math.pi, 25)[:-1]], .0035, 8, "iron", True)
         g.box((.05, .05, .003), frame(W(137.5, 413, 0)), .0006, "iron")
+        if hook: _strap_hook(g)
     return g, gf
 
 
@@ -313,6 +359,11 @@ def prism(cols, full=True, rows=None, cut=False):
               grain=[(x, z, 0) for x, z in ex])
         main, g = g, (gf if s < 0 else g)
         g.box((.0596, .003, .0596), frame(W(D.CYL_U, D.CYL_V, s * 215)), .0008, "walnut", 0)
+        if s > 0:                                     # catch and hammer work at the weaver's end only: here a plain plate, which keeps the cards in line, and the axle
+            g.box((.070, .005, .070), frame(W(D.CYL_U, D.CYL_V, 219)), .0015, "iron", 0)
+            for a in range(4): bolt(g, W(D.CYL_U + 21 * (-1) ** a, D.CYL_V + 21 * (-1) ** (a // 2), 221.5), Y, .0032)
+            g.lathe([(.007, .0145), (.012, .0145), (.0135, .013), (.0135, 0), (.007, 0)][::-1], along(W(D.CYL_U, D.CYL_V, 221), W(D.CYL_U, D.CYL_V, 221.2)), 24, "iron")
+            g.rod(W(D.CYL_U, D.CYL_V, 214), W(D.CYL_U, D.CYL_V, 300), .007, "iron", 18); g = main; continue
         for w, t in ((219, 5), (246.5, 5)):           # lantern: two square cheeks and four corner bars
             g.box((.070, t * MM, .070), frame(W(D.CYL_U, D.CYL_V, s * w)), .0015, "iron", 0)
         for k in range(4):
@@ -327,27 +378,23 @@ def prism(cols, full=True, rows=None, cut=False):
 def batten():
     """frame that hangs from two pointed screws and carries the prism; with the swan-necks."""
     g, gf = Geo(34), Geo(39); u = D.CYL_U; pv = D.CYL_V + D.PIVOT_UP
-    gr = K.groove(60) + np.array([u, pv])
-    t = unit(np.gradient(gr, axis=0)); n = np.stack([-t[:, 1], t[:, 0]], 1)
+    outer, slot, gr = K.swan_neck(17.0)
     for s, g in ((-1, gf), (1, g)):
-        w = sorted((s * 254, s * 286))
+        w = sorted((s * 258.5, s * 286))             # clear of the machine's side frame; the swan-neck stands on its inner side
         rng(g, (u - 17, u + 17), (D.CYL_V - 58, pv + 24), w, bevel=2.5, length=2)
         for v in (D.CYL_V, pv):                       # iron bushes
             g.lathe([(.0072, -.002), (.0125, -.002), (.0125, .0015), (.011, .0025), (.0072, .0025)], frame(W(u, v, s * 286), X, Z * -s, Y * s), 24, "brass")
-            g.lathe([(.0072, -.0005), (.0125, -.0005), (.0125, .0025), (.0072, .0025)], frame(W(u, v, s * 254), X, Z * s, -Y * s), 24, "brass")
+            g.lathe([(.0072, -.0005), (.0125, -.0005), (.0125, .0010), (.0072, .0010)], frame(W(u, v, s * 258.5), X, Z * s, -Y * s), 24, "brass")
         # swan-neck: an S-shaped iron bar with a groove cut right through, so the roller is seen
-        rr, wide = 8.3, 17.0
-        outer = np.vstack([gr + n * wide, (gr - n * wide)[::-1]])
-        slot = np.vstack([gr[2:-2] + n[2:-2] * rr, arc(*gr[-3], rr, math.degrees(math.atan2(*n[-3][::-1])), math.degrees(math.atan2(*n[-3][::-1])) - 180, 9)[1:-1],
-                          (gr[2:-2] - n[2:-2] * rr)[::-1], arc(*gr[2], rr, math.degrees(math.atan2(*(-n[2])[::-1])), math.degrees(math.atan2(*(-n[2])[::-1])) - 180, 9)[1:-1]])
-        g.plate(outer * MM, .009, _side(s * 277), .001, "iron", [slot * MM])
+        g.plate(outer * MM, .009, _side(s * 248), .001, "iron", [slot * MM])
         for q in (3, -4):                             # lugs on to the timber
             p = gr[q]
-            rng(g, (p[0] + 12, u - 14), (p[1] - 9, p[1] + 9), sorted((s * 272.5, s * 281.5)), "iron", 1, 0)
+            rng(g, (p[0] + 12, u + 8), (p[1] - 9, p[1] + 9), sorted((s * 243.5, s * 252.5)), "iron", 1, 0)
+            rng(g, (max(p[0] + 13, u - 16), u + 8), (p[1] - 9, p[1] + 9), sorted((s * 252, s * 259)), "iron", 1, 0)
             bolt(g, W(u - 5, p[1], s * 286), Y * s, .004)
             rng(g, (u - 17.5, u + 8), (p[1] - 9, p[1] + 9), sorted((s * 285.5, s * 288)), "iron", .6, 0)
-    rng(g, (u - 14, u + 14), (568, 612), (-256, 256), bevel=2.5, length=1)
-    rng(gf, (u - 12, u + 12), (372, 384), (-256, -222), "iron", 1)
+    rng(g, (u - 14, u + 14), (568, 612), (-262, 262), bevel=2.5, length=1)
+    rng(gf, (u - 12, u + 12), (372, 384), (-260, -222), "iron", 1)
     return g, gf
 
 
@@ -363,19 +410,24 @@ def hammer():
     return g, W(u, v0, HAMMER_W)
 
 
-def catch(lower=False):
+def catch():
     """hook on the fixed frame that holds the upper outer bar of the lantern. Origin: its pivot."""
-    g = Geo(36); pu, pv = K.CATCH_PIVOT; top = D.CYL_V + K.BAR + K.BAR_R      # it rests on the bars
-    x = K.CATCH_U - K.BAR_R * .4
-    poly = [(pu + 9, pv - 4), (pu + 6, pv + 9), (pu - 8, pv + 10), (-30, top + 26), (-70, top + 13), (x - 12, top + 9), (x - 15, top + 2),
-            (x - 2, top - K.CATCH_DEPTH), (x, top - K.CATCH_DEPTH + .5), (x + .5, top), (-46, top + 3), (-14, top + 14), (pu - 8, pv - 8)]
-    g.plate(np.array(poly) * MM, .008, _side(-226), .001, "iron")
-    g.rod(W(pu, pv, -211), W(pu, pv, -234), .0045, "iron", 14)
-    g.lathe([(0, .010), (.008, .010), (.008, .003), (.005, 0)][::-1], along(W(pu, pv, -231), W(pu, pv, -236)), 18, "iron")
+    g = Geo(36); pu, pv = K.CATCH_PIVOT
+    g.plate(K.catch_outline() * MM, .008, _side(CATCH_W), .001, "iron")
+    g.rod(W(pu, pv, -211), W(pu, pv, -258.5), .0045, "iron", 14)              # the pin goes through the post
+    g.lathe([(0, 0), (.008, 0), (.008, .0014), (.0055, .0026), (0, .0028)], frame(W(pu, pv, -257), X, Z, -Y), 18, "iron")
     return g, W(pu, pv, 0)
 
 
-def top_shaft():
+def catch_stump():
+    """the piece of the post that holds the pin of the catch. It hides inside the post and is seen, sawn off, when the front frame is left out."""
+    return catch_post(Geo(16), (314, 384), .4, True)
+
+
+STRAP_END = 2.2                                      # angle on the drum (from +Y, going up) where the strap is nailed on, griffe down
+
+
+def top_shaft(strap=True):
     g = Geo(41); y, z = D.SHAFT_Y, D.SHAFT_Z
     Mx = frame((0, y, z), Y, Z, X)                    # local Z along the shaft
     g.box((.022, .022, .66), Mx @ frame((.215, 0, 0)) if False else frame((.18, y, z), Y, Z, X), .0015, "iron", 2)
@@ -383,8 +435,16 @@ def top_shaft():
         g.lathe([(0, -.014), (.0165, -.014), (.0165, .014), (0, .014)], frame((x, y, z), Y, Z, X), 24, "steel")
     r = D.DRUM_R
     g.lathe([(.011, -.032), (r + .008, -.032), (r + .008, -.026), (r, -.025), (r, .025), (r + .008, .026), (r + .008, .032), (.011, .032)], frame((0, y, z), Y, Z, X), 48, "walnut")
+    if strap:                                         # iron strip with two nails over the end of the strap
+        a = STRAP_END - .13; d = np.array([0, math.cos(a), math.sin(a)]); q = np.array([0, y, z]) + d * (r + .0036)
+        g.box((.046, .011, .0016), frame(q, X, np.cross(d, X), d), .0005, "iron", 0)
+        for x in (-.015, .015): g.lathe([(.0032, 0), (.0028, .0012), (.0012, .0020), (0, .0021)], frame(q + X * x + d * .0008, X, np.cross(d, X), d), 14, "iron", 60)
     R = D.PULLEY_R; P = frame((D.PULLEY_X, y, z), Y, Z, X)
-    g.lathe([(R - .030, -.016), (R + .004, -.016), (R + .006, -.013), (R - .004, 0), (R + .006, .013), (R + .004, .016), (R - .030, .016), (R - .030, -.016)], P, 72, "walnut", 25)
+    if strap:                                         # a deep round groove: the rope lies in it with its middle at ropework.WRAP
+        q = R - .003; groove = [(q - .0070 * math.cos(b), .0070 * math.sin(b)) for b in np.linspace(-math.pi / 2, math.pi / 2, 15)]
+        g.lathe([(R - .030, -.0145), (R - .0285, -.016), (R + .0045, -.016), (R + .006, -.0145), (R + .006, -.0115), (R + .0045, -.0100)] + groove + [(R + .0045, .0100), (R + .006, .0115), (R + .006, .0145), (R + .0045, .016), (R - .0285, .016), (R - .030, .0145), (R - .030, -.0145)], P, 72, "walnut", 25)
+    else:
+        g.lathe([(R - .030, -.016), (R + .004, -.016), (R + .006, -.013), (R - .004, 0), (R + .006, .013), (R + .004, .016), (R - .030, .016), (R - .030, -.016)], P, 72, "walnut", 25)
     g.lathe([(.011, -.024), (.030, -.024), (.030, .024), (.011, .024)], P, 32, "walnut")
     for k in range(6):
         a = math.pi / 3 * k; d = np.array([0, math.cos(a), math.sin(a)]); c = np.array([D.PULLEY_X, y, z])
@@ -398,18 +458,18 @@ def cradle():
     x0, x1 = D.RAIL_X0 + .02, D.RAIL_X1 - .03
     for y in D.RAIL_Y:
         s = -1 if y < .35 else 1
-        g.beam((x0, y, D.RAIL_Z - .017), (x1, y, D.RAIL_Z - .017), .022, .030, bevel=.002)
+        g.beam((x0, y, D.rail_z(x0) - .017), (x1, y, D.rail_z(x1) - .017), .022, .030, bevel=.002)
         # carried by a timber outside the free box
-        yo = y + s * .055
+        yo = y + s * .0685
         for x in (-.60, -1.10):
-            g.beam((x, y + s * .008, D.RAIL_Z - .045), (x, yo + s * .02, D.RAIL_Z - .045), .035, .028, bevel=.002)
+            g.beam((x, y + s * .008, D.rail_z(x) - .045), (x, yo + s * .02, D.rail_z(x) - .045), .035, .028, bevel=.002)
         g.beam((-.60, yo, 1.99), (-.60, yo, D.RAIL_Z - .03), .05, .05, up=Y)
-        g.beam((-.62, yo, 2.10), (-1.10, yo, 2.56), .04, .045, bevel=.003)
-        g.beam((-.58, yo, D.RAIL_Z - .085), (-1.16, yo, D.RAIL_Z - .085), .045, .05, bevel=.003)
+        g.beam((-.62, yo, 2.10), (-1.10, yo, 2.56 + D.rail_z(-1.10) - D.RAIL_Z), .04, .045, bevel=.003)
+        g.beam((-.58, yo, D.rail_z(-.58) - .085), (-1.16, yo, D.rail_z(-1.16) - .085), .045, .05, bevel=.003)
     g.rod((D.RAIL_X0, .06, D.RAIL_Z), (D.RAIL_X0, .64, D.RAIL_Z), .012, "wood_light", 20)
     h = Geo(52)
     for s, y in ((-1, .06), (1, .64)):
-        h.beam((D.RAIL_X1 - .0, y, 2.53), (D.RAIL_X1 - .0, y, 2.945), .04, .04, up=Y)
+        h.beam((D.RAIL_X1 - .0, y, 2.53 + D.rail_z(D.RAIL_X1) - D.RAIL_Z), (D.RAIL_X1 - .0, y, 2.945), .04, .04, up=Y)
     h.rod((D.RAIL_X1, .045, 2.9), (D.RAIL_X1, .655, 2.9), .012, "wood_light", 20)
     return g, h
 
@@ -419,8 +479,8 @@ def coil(r, L, turns, wire, sides=6, per=12):
     return helix(r, L, turns, per, 2)
 
 
-def proto_hook(sides=8):
-    p = hook_path() * MM; g = Geo(61)
+def proto_hook(sides=8, n=9, stand=0.0):
+    p = hook_path(n, stand) * MM; g = Geo(61)
     g.tube(np.column_stack([p[:, 0], 0 * p[:, 0], p[:, 1]]), _m["hookWire"] / 2 * MM, sides, "wire", up=Y)
     return g
 
@@ -453,13 +513,16 @@ def proto_spring(sides=6, per=12, turns=12):
     return g
 
 
-def proto_mail():
-    """glass mail: a rounded oval 27 mm long with three eyes. Origin in the middle eye."""
-    g = Geo(72); n = 48; a = np.arange(n) / n * 2 * math.pi; h = D.MAIL_H / 2; R = .00062; flat = .00022; M = frame((0, 0, 0), X, Z, -Y)
-    outer = np.stack([.0023 * np.cos(a) * (1 - .22 * np.abs(np.sin(a)) ** 4), h * np.sin(a)], 1)
+MAIL_EYE, MAIL_EYE_WIDE = .00085, .0015              # half width of the middle eye
+
+
+def proto_mail(wide=False):
+    """glass mail: a rounded oval 27 mm long with three eyes. Origin in the middle eye. wide: a larger eye in a thinner rim, for thick yarn."""
+    g = Geo(72); n = 48; a = np.arange(n) / n * 2 * math.pi; h = D.MAIL_H / 2; R, flat = (.00027, .00040) if wide else (.00062, .00022); M = frame((0, 0, 0), X, Z, -Y)
+    outer = np.stack([(.0022 if wide else .0023) * np.cos(a) * (1 - .22 * np.abs(np.sin(a)) ** 4), h * np.sin(a)], 1)
     eye = lambda z, rx, rz: np.stack([rx * np.cos(a[::2]), z + rz * np.sin(a[::2])], 1)
     caps = []
-    for p, s in ((outer, 1), (eye(0, .00085, .0021), -1), (eye(.0098, .0007, .0011), -1), (eye(-.0098, .0007, .0011), -1)):
+    for p, s in ((outer, 1), (eye(0, MAIL_EYE_WIDE if wide else MAIL_EYE, .0021), -1), (eye(.0098, .0007, .0011), -1), (eye(-.0098, .0007, .0011), -1)):
         t = np.roll(p, -1, 0) - np.roll(p, 1, 0); t /= np.linalg.norm(t, axis=1)[:, None]; m = np.stack([t[:, 1], -t[:, 0]], 1) * s
         k = len(p); v, nn = [], []
         for q in np.linspace(-math.pi / 2, math.pi / 2, 10):      # the edge is a half round, lifted by `flat` on each side
@@ -473,6 +536,38 @@ def proto_mail():
     e1, e2 = pts[tri[:, 1]] - pts[tri[:, 0]], pts[tri[:, 2]] - pts[tri[:, 0]]; neg = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0] < 0; tri[neg] = tri[neg][:, ::-1]
     for s in (-1, 1):
         g.add(np.column_stack([pts, np.full(len(pts), s * (R + flat))]), np.tile([0, 0, float(s)], (len(pts), 1)), [tri if s > 0 else tri[:, ::-1]], "glass", M)
+    return g
+
+
+def glass_mail(wide=False, fine=0):
+    """the mail of the film (proto_mail is the one of the browser model): a rounded oval 27 mm long with three eyes. Origin in the middle eye. wide: a larger eye in a thinner rim, for thick yarn.
+    fine 1, 2, 3: more corners and small bubbles in the glass, every number its own (for pictures that a few mails fill)."""
+    from . import knots as KN
+    g = Geo(72 + 400 * fine); n, rim = (144, 10) if fine else (32, 5); b = np.arange(n // 2) / (n // 2) * 2 * math.pi; R = .00027 if wide else KN.MAIL_ROUND * MM; flat = KN.MAIL_HALF * MM - R; M = frame((0, 0, 0), X, Z, -Y)
+    outer, *eyes = [q * MM for q in KN.mail_loops(n)]
+    if wide: eyes[0] = np.stack([MAIL_EYE_WIDE * np.cos(b), .0021 * np.sin(b)], 1)
+    caps = []
+    for p, s in ((outer, 1), *((q, -1) for q in eyes)):
+        t = np.roll(p, -1, 0) - np.roll(p, 1, 0); t /= np.linalg.norm(t, axis=1)[:, None]; m = np.stack([t[:, 1], -t[:, 0]], 1) * s
+        k = len(p); v, nn = [], []
+        for q in np.linspace(-math.pi / 2, math.pi / 2, rim):      # the edge is a half round, lifted by `flat` on each side
+            z = R * math.sin(q) + math.copysign(flat, q)
+            v.append(np.column_stack([p - m * R * (1 - math.cos(q)), np.full(k, z)])); nn.append(np.column_stack([m * math.cos(q), np.full(k, math.sin(q))]))
+        i, j = [q.ravel() for q in np.meshgrid(np.arange(rim - 1), np.arange(k), indexing="ij")]; j1 = (j + 1) % k
+        f = np.stack([i * k + j, i * k + j1, (i + 1) * k + j1, (i + 1) * k + j], 1)
+        g.add(np.vstack(v), np.vstack(nn), [f if s > 0 else f[:, ::-1]], "glass", M)
+        caps.append(v[-1][:, :2])
+    pts = np.vstack(caps); tri = np.array(geometry.tessellate_polygon([[Vector((*q, 0)) for q in c] for c in caps]))
+    e1, e2 = pts[tri[:, 1]] - pts[tri[:, 0]], pts[tri[:, 2]] - pts[tri[:, 0]]; neg = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0] < 0; tri[neg] = tri[neg][:, ::-1]
+    for s in (-1, 1):
+        g.add(np.column_stack([pts, np.full(len(pts), s * (R + flat))]), np.tile([0, 0, float(s)], (len(pts), 1)), [tri if s > 0 else tri[:, ::-1]], "glass", M)
+    if fine:                                          # bubbles, drawn long with the glass: hollows, so their faces look inwards
+        rng = np.random.default_rng(fine); at = []; u, v = np.meshgrid(np.arange(9), np.arange(14), indexing="ij"); th, ph = u / 8 * math.pi, v / 14 * 2 * math.pi; S = np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)], -1).reshape(-1, 3)
+        i, j = [q.ravel() for q in np.meshgrid(np.arange(8), np.arange(14), indexing="ij")]; j1 = (j + 1) % 14; F = np.stack([i * 14 + j, i * 14 + j1, (i + 1) * 14 + j1, (i + 1) * 14 + j], 1); edge = np.vstack([outer, *eyes])
+        while len(at) < 9:
+            r = rng.uniform(.045, .13) * MM * (1 if len(at) % 3 else 1.3); c = np.array([rng.uniform(-1.6, 1.6), rng.uniform(-.35, .35), rng.uniform(-10.5, 10.5)]) * MM; q = c[[0, 2]]
+            if np.linalg.norm(edge - q, axis=1).min() < r * 2 + R * .7 or any((abs(q[0] / a) ** 2 + (abs(q[1] - z) / b_) ** 2) < 1.2 for a, b_, z in ((.00085, .0021, 0), (.0007, .0011, .0098), (.0007, .0011, -.0098))) or any(np.linalg.norm(c - o) < 1.5 * MM for o in at): continue
+            at.append(c); e = np.array([r, r * .9, r * rng.uniform(1.0, 2.2)]); g.add(S * e + c, -unit(S / e), [F], "glass")
     return g
 
 
@@ -515,7 +610,7 @@ def _number(g, n, size=4.0):
 def card(holes, seg=12, number=None):
     """a real card with real holes. holes: bool [50, 8]. Outer face on x = 0 looking to +X, row 1 up, column 1 at -Y. Origin: centre."""
     g = Geo(80); half_l, half_w = cycle.LOOM["card"]["length"] / 2 * MM, D.CARD_W / 2 * MM; t = D.CARD_T * MM
-    r, rp = [cycle.LOOM["card"][k] / 2 * MM for k in ("hole", "pegHole")]; rl = .0016
+    r, rp = [cycle.LOOM["card"][k] / 2 * MM for k in ("hole", "pegHole")]; rl = cycle.LOOM["card"]["lacingHole"] / 2 * MM
     p = _m["columnPitch"] / 2 * MM; cols = D.col_w(np.arange(1, 51)) * MM; rows = CARD_ROWS[::-1] * MM
     holes = np.zeros((50, 8), bool) if holes is None else np.asarray(holes, bool)
     y0, y1 = cols[0] - p, cols[-1] + p; z0, z1 = rows[0] - p, rows[-1] + p; g1, g2 = cols[25] + p, cols[26] - p; lz, h = LACE_Z * MM, half_w

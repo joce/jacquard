@@ -62,7 +62,7 @@ def run(verbose=True):
                         kind = "hook on its knife, mm" if k == r else "hook against another knife, mm"
                         need(kind, dist, -.6 if k == r else -.05, (p, r, "hole" if hole else "blank", "next hole" if nxt else "next blank", k))
         # 3. card chain against the prism, the needle board and the harness
-        for N in (8, 13, 24, 37, 40, 96, 480):
+        for N in (8, 13, 24, 37, 40, 46, 96, 136, 480):
             for n in (5, 6, 11):
                 J, _ = CH.chain(N, n, p); nx = np.roll(J, -1, 0)
                 if np.isnan(J).any():
@@ -72,11 +72,14 @@ def run(verbose=True):
                 need("card chain against the wood, mm", float(rect_dist(uv, c, ax, ay, D.HALF_WOOD, D.HALF_WOOD).min()), .2, (p, N, n))
                 g = uv[(uv[:, 1] > D.CYL_V - 35) & (uv[:, 1] < D.CYL_V + 35)]
                 need("card chain against the needle board, mm", float(-g[:, 0].max()), 1.5, (p, N, n))
-                z = P[:, 1]; cord = -.0875 - .005 - np.interp(z, [D.COMBER_Z, D.OZ - .15], [D.CLOTH_W / 2 - .0925, 0]); m = z < D.OZ - .02
+                z = P[:, 1]; cord = -.0875 - .005 - np.interp(z, [D.COMBER_Z, D.OZ - D.NECK], [D.CLOTH_W / 2 - .0925, 0]); m = z < D.OZ - .02
                 if m.any():
                     need("card chain against the harness, mm", float((cord[m] - P[m, 0]).min() * 1000), 4, (p, N, n))
                 e = np.linalg.norm(nx - J, axis=1) * 1000
                 need("card pitch error (minus), mm", -abs(e - 62).max(), -6.5, (p, N, n))
+                if N >= CH.LONG:                                          # the two bars of the cradle; at the high one the inner face touches
+                    for name, G, R in (("front", CH.G1, CH.BAR_R), ("high", CH.layout(N)["high"], CH.BAR_R + D.CARD_T * D.MM)):
+                        d_ = nx - J; t_ = np.clip(((G - J) * d_).sum(1) / (d_ * d_).sum(1), 0, 1); need(f"card chain against the {name} bar, mm", float(np.linalg.norm(J + t_[:, None] * d_ - G, axis=1).min() - R) * 1000, -.3, (p, N, n))
         # 4. shuttle against the shed
         if 0 < f["shuttle"] < 1:
             a = D.sley_angle(f["reed"] * D.MM); y0, z0 = D.SLEY_PIVOT[1:]

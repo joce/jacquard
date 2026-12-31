@@ -193,10 +193,10 @@ def settings(engine="CYCLES", samples=None, size=(1920, 1080), percent=100, moti
         r.engine = "CYCLES"; c = sc.cycles
         p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.refresh_devices()
         for d in p.devices: d.use = d.type == "OPTIX"
-        c.device = "GPU"; c.samples = samples or 48; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.adaptive_min_samples = 16
+        c.device = "GPU"; c.samples = samples or 48; c.use_adaptive_sampling = True; c.adaptive_threshold = .03 if c.samples > 64 else .04; c.adaptive_min_samples = 16
         c.use_denoising = True; c.denoiser = "OPTIX"; c.denoising_input_passes = "RGB_ALBEDO_NORMAL"; c.denoising_prefilter = "FAST"
         c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 4; c.transparent_max_bounces = 6; c.volume_bounces = 0
-        c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.blur_glossy = 1.0
+        c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 3; c.sample_clamp_direct = 6; c.blur_glossy = 1.0
         c.use_light_tree = True
     else:
         r.engine = "BLENDER_EEVEE"; e = sc.eevee

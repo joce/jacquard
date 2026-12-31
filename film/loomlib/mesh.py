@@ -75,6 +75,9 @@ def _box_topology():
 _BP, _BN, _BK, _BQ, _BT = _box_topology()
 
 
+FACETS = 1.0                                         # the film sets 3: round parts are seen filling the picture. The browser model keeps 1.
+
+
 class Geo:
     def __init__(self, seed=0):
         self.v, self.n, self.g, self.w, self.p, self.faces, self.count = [], [], [], [], [], [], 0
@@ -132,6 +135,7 @@ class Geo:
     def lathe(self, prof, M=None, seg=32, mat="walnut", sharp=35, wear=0.0, arc=(0, 2 * math.pi)):
         """profile [(r, z), ...] turned about local Z. Going up with the outside on the right gives outward normals."""
         p = np.asarray(prof, float)
+        if seg > 8: seg = max(seg, min(96, round(seg * FACETS)))      # 6 and 8 are real nuts and square-cut pieces
         full = abs(arc[1] - arc[0] - 2 * math.pi) < 1e-6
         a = np.linspace(arc[0], arc[1], seg + 1)[: seg if full else seg + 1]
         t = unit(np.diff(p, axis=0)); sn = np.stack([t[:, 1], -t[:, 0]], 1)
@@ -158,6 +162,7 @@ class Geo:
 
     def tube(self, path, r, sides=8, mat="iron", closed=False, M=None, up=None, flat=1.0):
         """round wire along a path; r may vary along it; flat < 1 squeezes it along the frame's second axis."""
+        if sides >= 6: sides = max(sides, min(24, round(sides * (1 + (FACETS - 1) / 2))))
         v, n, f = sweep(np.asarray(path, float)[None], r, sides, closed, up, flat)
         caps = []
         if not closed:

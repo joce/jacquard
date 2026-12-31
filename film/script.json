@@ -8,8 +8,8 @@
      "picture": "Extreme macro along the gold warp at the fell; shuttle crosses, reed beats, blue weft locks in. Pull back and climb along the harness cords into the dark towards the machine, where the hooks flash in window light. Title appears as the cards fold past."},
     {"id": "s02", "name": "One pick", "lines": [
       "Start with the cloth. These long threads are the warp. They are stretched tight, and they stay on the loom.",
-      "To weave, you lift some of them. The gap that opens is called the shed. A shuttle carries another thread, the weft, through the gap.",
-      "Then the reed beats it home, the threads come down, and the weft is locked in.",
+      "To weave, you lift some of them. The gap that opens is called the shed. The weaver throws a shuttle through the gap. It carries another thread, the weft.",
+      "Then the threads come down, the reed beats the weft home, and it is locked in.",
       "That is one pick. One line of cloth. And the next line starts with the same question. Which threads go up?"],
      "picture": "From the side, low, with few thick threads (about 24) so every one is legible. Labels: warp, shed, shuttle, weft, reed, one pick."},
     {"id": "s03", "name": "The problem", "lines": [
@@ -35,7 +35,7 @@
      "picture": "THE key scene. Front section view, cylinder left, springs right, everything else fallen away into dark. One hook, one knife, one needle, one spring, a short piece of card on the prism, and a warp thread below on its cord so the consequence is visible. Then both cases side by side for the last line. Madder for the push, gold for the lift."},
     {"id": "s06", "name": "Four hundred hooks", "lines": [
       "One needle, one hook, one choice. Now stack them.",
-      "Eight needles, one above the other, each wrapped around its own hook. The top needle holds the nearest hook, the bottom needle the farthest, and none of them touches a hook that is not its own.",
+      "Eight needles, one above the other, each wrapped around its own hook. The top needle holds the hook nearest the cards, the bottom needle the farthest, and none of them touches a hook that is not its own.",
       "Repeat that fifty times, front to back, and you have four hundred hooks, and four hundred places where a card can say yes or no.",
       "All of them are read at once, in a single push."],
      "picture": "Needles and hooks assemble to 8, the diagonal of eyes traced in light. Orbit as 49 more columns march back into depth. A full card presses: about half the hooks tilt together like grass in wind."},
@@ -49,8 +49,8 @@
       "Now put the whole loom together, and take one pick slowly.",
       "The card has already been read. The choice is made before the foot moves.",
       "Foot down. The chosen hooks rise. Up here, the next card turns into place. Down there, the shed opens.",
-      "The shuttle crosses.",
-      "Foot up. The weights pull the threads back down. The reed beats.",
+      "The weaver throws, and the shuttle crosses.",
+      "Foot up. The weights pull the threads back down, and the weaver swings the reed. It beats the new line home.",
       "And the next card is already against the needles."],
      "picture": "Wide hero shot of the whole loom, then composed insets (machine from the front, shed from the side, treadle) in perfect sync around it. A slim phase ring shows where we are in the pick."},
     {"id": "s09", "name": "One hook, three threads", "lines": [
@@ -62,13 +62,13 @@
       "The design is painted on squared paper. Each column is a hook. Each line is one pick, and so, one card.",
       "To make a card, take one line, and cut it into groups of eight. Stand each group on end. That is one column of holes.",
       "That is why a card never looks like the picture.",
-      "There is one more trick. A large shape punched as one solid block would leave loose threads lying across the cloth. So even inside a flower, each thread is tied down, once every eight picks.",
+      "There is one more trick. A large shape punched as one solid block would leave loose threads lying on top of the cloth. So even inside a flower, each thread is tied down, once every eight picks.",
       "Then the cards are laced edge to edge, the last one to the first. A longer chain makes a longer pattern. There is no limit."],
      "picture": "Point paper on a table under a lamp; one line lifts off, breaks into eights, each group swings upright and drops through as punched holes in a card (falling chads). Zoom into the flower to show the satin tie points. Cards lace into a chain that folds away into the dark."},
     {"id": "s11", "name": "Running", "lines": [
-      "And now, the loom can run.",
+      "And now, the loom can run. The weaver still works the pedal, the shuttle and the reed. The machine only chooses the threads.",
       "Foot. Shuttle. Reed. Card.",
-      "Four hundred and eighty cards. Nearly two hundred thousand choices, each one punched once, and repeated as often as the weaver likes."],
+      "Four hundred and eighty cards. Nearly two hundred thousand choices, each one made once, on a card, and repeated as often as the weaver likes."],
      "picture": "Rhythmic montage cut to the loom's own beat, accelerating: hooks like a field of grass, cards tumbling, shuttle, reed, cloth growing in time lapse until the flowers are whole."},
     {"id": "s12", "name": "Flowers and leaves", "lines": [
       "Joseph Marie Jacquard did not invent the punched card. Bouchon, Falcon and Vaucanson had built the pieces, decades before. In 1804, he put them together into something one weaver could run, and the mechanics of Lyon made it dependable.",

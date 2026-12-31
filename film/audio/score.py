@@ -445,17 +445,19 @@ def s11(s: Score) -> None:
         s.play("pluck", t, m, 0.5, 1.0, 0.0)
     go = calls[3] + (calls[3] - calls[0]) / 3
     stop = end - 0.55
-    n = 16
+    n = 12  # the picture (shots/s11.py) computes the same bars: go, stop, n and ratio must agree
     ratio = 0.72  # length of the last pick against the first
     lens = np.linspace(1, ratio, n)
     lens *= (stop - go) / lens.sum()
     starts = go + np.concatenate([[0], np.cumsum(lens)])
-    chords = BACK_CHORDS[:7] + ["F#s"] + BACK_CHORDS[:7] + ["F#s>F#7"]
+    chords = BACK_CHORDS[:4] + BACK_CHORDS[:7] + ["F#s>F#7"]  # half the tune to find the step, then all of it
+    lapse = 6  # from this bar the picture is a time lapse
+    talk = (s.sent("s11_3", 1, False), s.line("s11_3")["filmEnd"])
     column = 14
     for k in range(n):
         x, b, c, g = starts[k], lens[k], chords[k], k / (n - 1)
         s.mark(x, b, "pick")
-        soft = 0.62 if 2 <= k < 9 else 0.8 + 0.2 * g  # the voice speaks here
+        soft = 0.62 if talk[0] < x + b / 2 < talk[1] else 0.8 + 0.2 * g  # the voice speaks here
         s.play("thump", x + 0.75 * b, 0, (0.55 + 0.35 * g) * soft, 0.5, take=k % 5)
         s.play("wood", x, 42, 0.45 * soft + 0.1 * g, 0.4, -0.1, take=k % 3)
         s.play("tick", x + 0.25 * b, 0, 0.8 * soft, 0.1, -0.45, take=k % 4)
@@ -469,21 +471,24 @@ def s11(s: Score) -> None:
             h = HARNESS[names[min(len(names) - 1, j * len(names) // 8)]]
             for r in {rows[0], rows[-1]} if rows else ():
                 s.play("pluck", x + b * j / 8, h[7 - r] + (12 if len(rows) > 2 and r < 4 else 0), (0.40 + 0.05 * min(3, len(rows) - 1)) * (0.7 + 0.3 * soft + 0.1 * g), 0.7, (3.5 - r) / 5, loose=0.004, take=j % 3)
+        if k >= lapse:  # a second shed of notes between the first: twice the cards, not twice the speed
+            for j in range(8):
+                h = HARNESS[c.split(">")[0 if j < 4 else -1]]
+                s.play("pluck", x + b * (j + 0.5) / 8, h[7 - SATIN[(j + 4) % 8]] + 12, (0.24 + 0.14 * g) * (0.7 + 0.3 * soft), 0.6, -(3.5 - SATIN[(j + 4) % 8]) / 5, loose=0.004, take=j % 3)
         s.bass(x, b * 0.5, c.split(">")[0], (0.55 + 0.2 * g) * soft, attack=0.05, low=True)
         s.bass(x + b * 0.5, b * 0.5, c.split(">")[-1], (0.50 + 0.2 * g) * soft, attack=0.05, low=True)
         s.pad(x, b, c, (0.30 + 0.24 * g) * soft, (2, 4, 5), attack=0.12, air=0.15)
-    lift = [.72, .74, .78, .8, .85, .9, .95]
 
     def sing(first, bars, inst, vel, up, where, shape, **kw):
         for i in range(bars):
             s.tune(starts[first + i], lens[first + i], [BACK[i]], inst, vel, up=up, where=where, shape=[shape[i]], **kw)
-    sing(0, 7, "bow", 0.55, -12, -0.3, lift, players=4, attack=0.07)
-    sing(8, 7, "bow", 0.66, 0, -0.25, [.8, .85, .9, .95, 1, 1.05, 1.1], players=5, attack=0.06)
-    sing(8, 7, "bow", 0.58, 12, 0.3, [.6, .7, .85, .95, 1, 1.08, 1.15], players=5, attack=0.06)
-    sing(8, 7, "piano", 0.5, 12, 0.1, [.8, .85, .9, .95, 1, 1.05, 1.1])
+    sing(0, 4, "bow", 0.55, -12, -0.3, [.76, .8, .85, .9], players=4, attack=0.07)
+    sing(4, 7, "bow", 0.66, 0, -0.25, [.8, .85, .9, .95, 1, 1.05, 1.1], players=5, attack=0.06)
+    sing(4, 7, "bow", 0.58, 12, 0.3, [.6, .7, .85, .95, 1, 1.08, 1.15], players=5, attack=0.06)
+    sing(4, 7, "piano", 0.5, 12, 0.1, [.8, .85, .9, .95, 1, 1.05, 1.1])
     for up, v in ((0, 0.66), (12, 0.6)):
         for j, m in ((0, 66), (4, 70)):
-            s.play("bow", starts[15] + lens[15] * j / 8, m + up, v, lens[15] / 2 + 0.05, 0.1, players=5, attack=0.06)
+            s.play("bow", starts[-2] + lens[-1] * j / 8, m + up, v, lens[-1] / 2 + 0.05, 0.1, players=5, attack=0.06)
     s.play("thump", stop, 0, 1.0, 0.8)
     s.chord("pluck", stop, [35, 47, 54, 59, 66, 71], 0.7, 1.4, 0.004)
     s.chord("bow", stop, [35, 47, 54, 59, 66, 78], 0.62, 0.35, players=4, attack=0.04)

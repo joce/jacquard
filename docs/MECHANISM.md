@@ -116,6 +116,24 @@ In both, **foot down = griffe up. The griffe comes down by its own weight** when
 
 ---
 
+### 1d. How the cords are joined
+
+| Joint | How it is made | Source |
+|---|---|---|
+| Hook to tail cord | The foot of the hook rests on the perforated bottom board. A strong twisted cotton **tail cord** (neck cord, *collet*) is looped on the bend of the hook, a loop drawn tight round the wire. Both its strands go down through the hook's hole in the board | [Bell pp. 28, 71-73] |
+| Tail cord to harness cords | About 280 to 300 mm below the hook, all harness cords of that hook are looped on to the tail cord and drawn fast in one knot | [Bell pp. 71-73] |
+| Harness cord to mail | A doubled twine, the **sleeper**, about 380 mm long. It goes through the upper hole of the mail and is tied **at the mail** with a weaver's knot, ends clipped short. Two strands go up through one hole of the comber board; 100 to 150 mm above the board they are knotted to the single harness cord | [Bell pp. 79-91] |
+| Warp thread | Passes freely through the middle hole. No knot | [Bell p. 43] |
+| Mail to weight | A second doubled twine, the **hanger**, 180 to 200 mm long when doubled (Hooper: a loop of 150 mm). Its bend sits in the lower hole of the mail, so **two** strands run down to the eye of the lead weight, where the ends are knotted and clipped | [Bell pp. 79-91] [Hooper pp. 253-255] |
+| Rope of the treadle | Seen on the loom in Lyon: each rope of the top wheels is tied to an **iron eye** (there the rope is doubled through the eye and knotted above it; iron rods with hooks run on down to the ends of the treadles), and at the wheel its end comes through the wood and hangs out short [Photo-2]. The books read here say only that the cord is "attached to a treadle" [Bell ch. II]. Our choice **[I]**: one rope of three strands down to an eye bolted through the treadle, tied with a round turn and two half hitches, its cut end bound with thread; at the top it goes through the rim of the wheel and is stopped by an overhand knot. The film draws it so (`film/loomlib/ropework.py`); the browser model keeps a plain rope | [Photo-2]; knots **[I]** |
+| Brake ropes of the warp beam | A rope wound about three times round each end of the beam, a heavy load on one end and a small weight on the other, so that it slips a little at every beat [Hooper pp. 90-91]. In [Photo-2] stones hang from knotted ropes. Ours: two and a half turns, a stone at the back (where the beam turns upwards when the warp draws on it), a small iron in front, both with iron eyes and the same knot **[I]** | [Hooper] [Photo-2] |
+
+Bell describes later machines, and his mails are metal. Ours are glass, as in silk harnesses [Hooper].
+
+What the model adds [I]: the loop on the hook is a lark's head; every knot of two twines is a weaver's knot (sheet bend); the bend of the hook stands on the loop of its own cord, 0.75 mm above the board; the tail cord hangs straight down from the front of the wire, so the holes stand 1.7 mm nearer the weaver than the hooks; the lead weight has a ring as its eye. While the weight pulls, the thread lies against the upper end of the glass eye; when the cord lifts, against the lower end. No cord changes its length: at the edge of the cloth, where the cords slant most, a mail rises up to 6 mm less than its hook (`loomlib/knots.py`, `pose.cord_lift`).
+
+---
+
 ## 2. The causal chain
 
 ### HOLE in the card
@@ -358,7 +376,7 @@ In a point tie the thread at the turning point is not doubled [Hooper].
 - **Use the London arrangement for a Lyon loom**: cylinder and cards at the weaver's left, spring box at the right, the 50-hook rows running from the front to the back of the loom. The photographs from the Maison des Canuts agree [Photo-1] [Photo-2].
 - Film consequence: the hook/needle/card section is then seen **from the front** of the loom, and the shed is seen **from the side**. Plan a camera move of 90° between "how the card is read" and "how the shed opens".
 
-A cord that slants to the edge of the cloth lifts its thread slightly less than a vertical one [Bell]. With the dimensions in section 10 the difference is only 2 mm, so it can be ignored.
+A cord that slants to the edge of the cloth lifts its thread slightly less than a vertical one [Bell]. With the dimensions in section 10 the difference grows to 6 mm at the edges of the cloth; the film shows it.
 
 ---
 
@@ -394,6 +412,7 @@ Hooper calls 8-end satin the most used satin for silk. On rich fabrics, the grou
 | Claim | Status | Source |
 |---|---|---|
 | The drawloom needed a second person, the drawboy (*tireur de lacs*), who pulled groups of cords for each line and held them while the weaver worked | Safe | [Hooper] |
+| How the helper pulled: every line of the pattern has one *lac*, a thread laid in loops, one loop round each chosen cord of the *semple*, gathered in a knot. Beside the *semple* stand two thick ropes, tied to the same bar at the bottom, and a thin cord (the *gavassinière*). A *gavassine*, a string about an ell long, has a loop in its middle, closed with a knot round the outer rope and the thin cord; its two ends carry two *lacs*. Handfuls of them were tied together (*ganse*) so that they did not all fall on the helper's hand. The helper faces the cords and draws the *lac*, the chosen cords come out of the row, and they are drawn down by hand. Heavy lines were held down with a lever and fork on a small carriage | Safe (the draw downwards is from the English books) | [Encyclopedie-Lacs] [Encyclopedie-Velours] [Hooper, fig. 105] [Barlow, figs. 115, 120] |
 | **1725**, Basile Bouchon: a perforated **paper roll** pressed by hand on one row of needles | Safe | [Bradbury] |
 | **1728**, Falcon: separate **cards** laced in a chain, several rows of needles, a square prism | Safe. Demoule instead places it "the year after" 1733 **[?]** | [Bradbury] [Demoule] |
 | **About 1745**, Vaucanson: puts the mechanism on **top** of the loom, with upright hooks lifted by a griffe and a perforated paper band on a round cylinder | Safe with "about". Bradbury says 1745, Bell 1746 | [Bradbury] [Bell] |
@@ -492,6 +511,7 @@ One self-consistent set, in mm. I ran the clearances through a short script: rej
 | Hook lift = mail lift | **90** (sources: 76 to 89) | S range |
 | Anti-twist grid | rests at Y = 5, rises 90 | I |
 | Rest board | 19 thick, 230 x 400 | S / I |
+| Tail cord | 1.2 thick, two strands; knot with the harness cords 290 below the board | I / S |
 
 ### 10b. Cylinder and batten
 
@@ -547,6 +567,7 @@ If the roller runs nearer the pivot than the cylinder, scale the groove's sidewa
 | Cloth at the breast beam / fell | 1000 | S from drawing scale |
 | Mails at rest / lifted | 955 / 1045 (half a shed below, half above the cloth line) | S rule |
 | Comber board | 1185 (230 above the mails) | S |
+| Knot of harness cord and sleeper | 125 above the comber board, thread down | S range |
 | Lingoes | 300 long, 3 diameter, tops at 755 | S / I |
 | Rest board of the machine (`Y = 0`) | 2655 (1700 above the mails) | S |
 | Needles | 2895 to 2943 | computed |
@@ -585,6 +606,9 @@ If the roller runs nearer the pivot than the cylinder, scale the groove's sidewa
 - **[Posselt]** E. A. Posselt, *The Jacquard Machine Analyzed and Explained*. https://www.gutenberg.org/ebooks/54193
 - **[ICS]** American School of Correspondence, *Jacquard Machines: Instruction Paper*, 1909. https://www.gutenberg.org/ebooks/50532
 - **[Hooper]** L. Hooper, *Hand-loom Weaving, Plain and Ornamental*. https://archive.org/details/handloomweavingp00hooprich
+- **[Barlow]** A. Barlow, *The History and Principles of Weaving by Hand and by Power*, 1878. https://archive.org/stream/historyprinciple00barl/historyprinciple00barl_djvu.txt
+- **[Encyclopedie-Velours]** *Encyclopédie*, 1st ed., vol. 16, article VELOURS, pp. 882-907. https://fr.wikisource.org/wiki/L%E2%80%99Encyclop%C3%A9die/1re_%C3%A9dition/VELOURS
+- **[Encyclopedie-Lacs]** *Encyclopédie*, plates (about 1770), *Soierie, Lacqs: lacq à l'angloise, lacqs du sample, gavassine et formation d'un lacq*, photograph: https://leboisdebout.com/1362/soierie.jpg ; articles GAVASSINE, GAVASSINIERE, GANSE, LAC: https://www.philippedemoule.fr/cvmt/fr/c17b4cbd_dfae_400e_8302_cdb6b397b2cd.html
 - **[Kohl]** *Geschichte der Jacquard-Maschine*, 1873, pp. 11 to 36, plates IV and V. https://archive.org/details/11155862bsb
 - **[Roret]** Lorentz and Jullien, *Nouveau manuel complet du tisserand* (Encyclopédie Roret), 1844. https://ttm.utbm.fr/files/original/091e63d4fec52db152ddbe6fe1c2da84b3cd3955.pdf (plates unusable in this scan)
 - **[Demoule]** P. Demoule, *L'atelier du canut lyonnais au XIXe siècle*, 2002. Best single source for the Lyon loom, with a scale side view and photographs of a wooden machine. In copyright: use for facts, do not copy its images. https://www2.cs.arizona.edu/patterns/weaving/webdocs/df1_work.pdf

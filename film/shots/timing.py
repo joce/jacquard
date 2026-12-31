@@ -66,6 +66,13 @@ def mix(a, b, k):
     return a + (b - a) * k
 
 
+def in_order(t):
+    """A cue that names the wrong occurrence of a word once made the loom skip two picks: times must rise."""
+    for i, (a, b) in enumerate(zip(t, t[1:])):
+        if b < a:
+            raise ValueError(f"key {i + 1} at {b:.2f} s comes after key {i} at {a:.2f} s: wrong word or wrong occurrence?")
+
+
 class Track:
     """keys (time, value[, curve]); curve shapes the way TO that key: 'heavy' (default), 'smooth', 'line', 'cut'."""
 
@@ -91,7 +98,7 @@ class Flow:
     """keys (time, value): one smooth curve through all keys (monotone cubic), for phases and long camera moves."""
 
     def __init__(self, *keys, ends=(0.0, 0.0)):
-        self.t = [k[0] for k in keys]; v = [k[1] for k in keys]
+        self.t = [k[0] for k in keys]; v = [k[1] for k in keys]; in_order(self.t)
         self.tup = isinstance(v[0], (tuple, list))
         cols = list(zip(*v)) if self.tup else [v]
         self.c = [(list(c), self._slopes(self.t, list(c), ends)) for c in cols]
