@@ -9,7 +9,7 @@ A hole in a card lifts a warp thread; no hole leaves it down. Every cloth shown,
 
 ## Play the loom
 
-Needs Node.js.
+Play it at https://jocelyn.legau.lt/jacquard/, or run it yourself. That needs Node.js.
 
 ```
 cd app
