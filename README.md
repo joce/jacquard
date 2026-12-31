@@ -3,7 +3,7 @@
 How did the Jacquard loom work? Two answers, built from one carefully researched model of the machine:
 
 - **A playable loom** (`app/`): punch any number of cards, run the loom, and watch the cloth grow thread by thread, in 3D in the browser.
-- **A film** (`film/`): *The Loom That Reads*, an animated explanation of the mechanism, nine minutes long, made entirely with Blender and Python.
+- **A film** (`film/`): *The Loom That Reads*, an animated explanation of the mechanism, nine minutes long, made entirely with Blender and Python. Watch it on [YouTube](https://youtu.be/TZpFlw3Tqto).
 
 A hole in a card lifts a warp thread; no hole leaves it down. Every cloth shown, in both, is computed from its cards by that rule.
 
